@@ -12,13 +12,58 @@ uniquement ; ce dépôt-ci sert à compléter la spec quand elle ne suffit pas.
 est régénéré par `tools/match/extract_gui_data.py`). Les tables Blowfish de
 `tools/fw_extract/src/blowfish.c` sont gardées volontairement.
 
-## État
+## Reprise du projet (état au 2026-12-23)
+
+**Deux dépôts**, séparés le 2026-12-23 depuis l'ancien dossier `nioufw`, clonés côte à côte :
+
+```
+git clone https://github.com/gnaghi/kameware
+git clone https://github.com/gnaghi/ds-firmware-reversing
+```
+
+- `kameware` (ex-nioufw) : firmware libre, privé pour l'instant, public à terme. État technique et
+  prochaines étapes : `kameware/CLAUDE.md`.
+- `ds-firmware-reversing` : ce dépôt, privé définitivement.
+- Sur le PC Linux, ils sont dans `~/projets/programmation/DS/firmware/nioufw/`. L'utilisateur veut
+  qu'ils y restent : ce dossier est sauvegardé régulièrement (un retrait par GitHub est possible). Le
+  reste du dossier est une archive. Éviter d'utiliser git sur deux machines synchronisées en même temps.
+- Auteur des commits : `gnaghi`, adresse `noreply` de GitHub (config locale de chaque dépôt, à
+  refaire après un clone).
+
+**Prochaine étape** : faire tourner Kameware dans le melonDS modifié. Ses sources (branche
+`nioufw-remote`) étaient dans `D:/projets/programmation/DS/melonDS` sur le PC Windows ; demander à
+l'utilisateur où les récupérer. Rien n'a tourné depuis le renommage, donc pas d'installation sur console
+avant la réussite des trois séries de tests `emu-*`.
+
+**Installation sur console** (l'utilisateur passera par l'installateur `RECOVERY.NDS`) : la DS Lite
+dont la sauvegarde s'appelle `473601A9` tourne sous nioufw, dont le nouvel installateur ne reconnaît pas
+les signatures.
+1. Mettre à l'abri `NIOUFW/BACKUP/473601A9.BIN` depuis sa carte SD : firmware Nintendo d'origine,
+   aucune copie trouvée sur le PC Linux.
+2. Le copier dans `KAMEWARE/BACKUP/` sur la carte, sinon nioufw serait sauvegardé comme firmware d'origine.
+3. Lancer `RECOVERY.NDS` depuis le menu de la cartouche et ponter SL1 (le bloc de démarrage change).
+
+**Dumps** : aucun ne manque. Les versions v1 à v7 sont dans `../dump/variants/fw1..fw7` du PC (v7 =
+CRC 0x0F1F, version reversée ; les autres lui sont comparées, spec chapitre 12). Seuls l'iQue (CRC
+0xF96D) et la DS coréenne manquent, hors périmètre. Un dump de DS « phat » resterait utile pour sa
+calibration WiFi. Les dumps ne sont dans aucun dépôt : `dump/README.md`.
+
+**Décisions de l'utilisateur** : reversing toujours privé ; tables Blowfish gardées dans les deux
+dépôts ; aucun binaire de firmware ; renommage complet en Kameware (signatures `KAMx`, dossier SD
+`KAMEWARE/`).
+
+**À décider avant de publier `kameware`** : les mentions de sources Nintendo consultées (Marionea,
+BIOS) dans la spec et `recovery.md`. L'historique git deviendra public aussi.
+
+Mettre cette section à jour à chaque fin de session.
+
+## État du reversing
 
 Phase de matching close le 2026-10-04 : 98,1 % des octets de code identiques (2548/2559 fonctions ;
 ARM7 boot et GUI 100 %, ARM9 boot 99,0 %, ARM9 GUI 96,0 %), 11 partiels acceptés
 (`docs/method/partial_matches.md`). Reste ouvert : le relink ARM7 (`docs/method/link/arm7_link_plan.md`).
 
-- Reprise de session : `docs/method/session_handoff.md`.
+- Méthode et historique du matching : `docs/method/session_handoff.md` (écrit avant la séparation).
 - Suivi : `docs/progress.md`, généré par `tools/progress/gen_status.py` depuis les exports Ghidra
   `tools/progress/ghidra_funcs_*.tsv`.
 - Fonctions SDK déjà identifiées : `tools/sdk_match/matches.txt`, ne pas les décompiler.
