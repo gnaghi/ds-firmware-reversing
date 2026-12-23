@@ -1,0 +1,1 @@
+03803aec	NVRAM_AnalyzeCommand	NVRAM_AnalyzeCommand	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libnvram_sp/nvram_sp.c (2.0 buffer limit 0x02400000) with mwccarm 1.2/base (2026-09-24) [match]

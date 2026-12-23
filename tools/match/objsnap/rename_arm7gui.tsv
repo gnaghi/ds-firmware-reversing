@@ -1,0 +1,3 @@
+023003cc	thunk_EXT_FUN_02300900	thunk_WM_sp_init	Linker veneer to WM_sp_init (0x02300900, other ARM7 load segment).
+02304dcc	thunk_FUN_037fdf8c	thunk_OS_ExitThread	Linker veneer to OS_ExitThread (0x037FDF8C, other ARM7 load segment).
+02304dd0	thunk_FUN_037fdf8c	thunk_OS_ExitThread	Linker veneer to OS_ExitThread (0x037FDF8C, other ARM7 load segment).

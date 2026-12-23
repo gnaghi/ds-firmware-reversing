@@ -1,0 +1,1 @@
+023700d0	WMi_CheckStateEx	WMi_CheckStateEx	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwm/wm_system.c with mwccarm 1.2/base (2026-10-01), once the stub stdarg.h follows the CodeWarrior MSL va_start [match]

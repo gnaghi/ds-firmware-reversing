@@ -1,0 +1,187 @@
+# addr	function	lib (sdk/)	object	source (sdk/)	copy (repo)	mode
+02320000	_start	-	crt0.o	NITRO SDK v2.0RC3/build/libraries/init/ARM9/src/crt0.c	src/match/arm9boot/sdk/crt0/crt0.c	arm
+02320264	VBlankIntr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_china.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/ARM9/src/os_china.c	src/match/arm9boot/sdk/libos/os_china.c	thumb
+0232af6c	OS_WaitIrq	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_irqhandler.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_irqHandler.c	src/match/arm9boot/sdk/libos/os_irqHandler.c	thumb
+0232b04c	OSi_IrqCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_irqtable.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_irqTable.c	src/match/arm9boot/sdk/libos/os_irqTable.c	thumb
+0232b0b0	OS_ResetRequestIrqMask	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b0d8	OS_DisableIrqMask	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b100	OS_EnableIrqMask	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b128	OS_SetIrqMask	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b150	OSi_EnterTimerCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b184	OS_SetIrqFunction	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_interrupt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_interrupt.c	src/match/arm9boot/sdk/libos/os_interrupt.c	thumb
+0232b204	OS_GetLockID	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b25c	OS_ReleaseLockID	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b324	OS_TryLockCartridge	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b388	OSi_DoTryLockByWord	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b3f8	OSi_DoUnlockByWord	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b460	OSi_DoLockByWord	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b490	OS_InitLock	NitroSDK-2_2a-050826/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_spinlock.o	NitroSDK-2_2a-050826/NitroSDK/build/libraries/os/common/src/os_spinLock.c	src/match/arm9boot/sdk/libos/os_spinLock.c	thumb
+0232b538	OS_SetSwitchThreadCallback	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b55c	OS_RescheduleThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b5cc	OS_SelectThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b5e4	OS_WakeupThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b62c	OS_SleepThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b66c	OS_ExitThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b760	OS_InitThread	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b854	OSi_RemoveThreadFromList	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b880	OSi_InsertThreadToList	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b8b8	OSi_SearchFreeEntry	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_thread.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_thread.c	src/match/arm9boot/sdk/libos/os_thread.c	thumb
+0232b8d4	OS_InitContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_context.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_context.c	src/match/arm9boot/sdk/libos/os_context.c	thumb
+0232b938	OS_SaveContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_context.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_context.c	src/match/arm9boot/sdk/libos/os_context.c	thumb
+0232b94c	OS_SaveContext	NitroSDK-1_0-040416/lib/ARM9-TEG/Rom/libos.thumb.a	os_context.o	NitroSDK-1_0-040416/build/libraries/os/common/src/os_context.c	src/match/arm9boot/sdk/libos/os_context.c	thumb
+0232b984	OS_LoadContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_context.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_context.c	src/match/arm9boot/sdk/libos/os_context.c	thumb
+0232b998	OS_LoadContext	NitroSDK-1_0-040416/lib/ARM9-TEG/Rom/libos.thumb.a	os_context.o	NitroSDK-1_0-040416/build/libraries/os/common/src/os_context.c	src/match/arm9boot/sdk/libos/os_context.c	thumb
+0232b9c8	OS_GetConsoleType	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_emulator.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_emulator.c	src/match/arm9boot/sdk/libos/os_emulator.c	thumb
+0232b9d8	OS_IsRunOnEmulator	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_emulator.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_emulator.c	src/match/arm9boot/sdk/libos/os_emulator.c	thumb
+0232b9dc	OS_ReceiveMessage	NitroSDK-2_2a-050826/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_message.o	NitroSDK-2_2a-050826/NitroSDK/build/libraries/os/common/src/os_message.c	src/match/arm9boot/sdk/libos/os_message.c	thumb
+0232ba50	OS_SendMessage	NitroSDK-2_2a-050826/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_message.o	NitroSDK-2_2a-050826/NitroSDK/build/libraries/os/common/src/os_message.c	src/match/arm9boot/sdk/libos/os_message.c	thumb
+0232bac8	OSi_DequeueHead	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_mutex.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_mutex.c	src/match/arm9boot/sdk/libos/os_mutex.c	thumb
+0232baec	OSi_UnlockAllMutex	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_mutex.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_mutex.c	src/match/arm9boot/sdk/libos/os_mutex.c	thumb
+0232bb24	DC_StoreAll	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_cache.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/ARM9/src/os_cache.c	src/match/arm9boot/sdk/libos/os_cache.c	thumb
+0232bb50	DC_FlushAll	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_cache.o	NITRO SDK v2.0RC3/build/libraries/os/ARM9/src/os_cache.c	src/match/arm9boot/sdk/libos/os_cache.c	thumb
+0232bb7c	DC_InvalidateRange	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_cache.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/ARM9/src/os_cache.c	src/match/arm9boot/sdk/libos/os_cache.c	thumb
+0232bb98	DC_StoreRange	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_cache.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/ARM9/src/os_cache.c	src/match/arm9boot/sdk/libos/os_cache.c	thumb
+0232bbb4	DC_FlushRange	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_cache.o	NITRO SDK v2.0RC3/build/libraries/os/ARM9/src/os_cache.c	src/match/arm9boot/sdk/libos/os_cache.c	thumb
+0232bbdc	OS_Init	NITRO SDK v2.0RC3/lib/ARM9-TEG/Debug/libos.thumb.a	os_init.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_init.c	src/match/arm9boot/sdk/libos/os_init.c	thumb
+0232bc2c	OS_GetInitArenaLo	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_arena.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_arena.c	src/match/arm9boot/sdk/libos/os_arena.c	thumb
+0232bc7c	OS_GetInitArenaHi	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_arena.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_arena.c	src/match/arm9boot/sdk/libos/os_arena.c	thumb
+0232bd90	OSi_ExceptionHandler	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_exception.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_exception.c	src/match/arm9boot/sdk/libos/os_exception.c	thumb
+0232be18	OSi_SetExContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_exception.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_exception.c	src/match/arm9boot/sdk/libos/os_exception.c	thumb
+0232bea8	OSi_DisplayExContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_exception.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_exception.c	src/match/arm9boot/sdk/libos/os_exception.c	thumb
+0232bf14	OS_InitException	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_exception.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_exception.c	src/match/arm9boot/sdk/libos/os_exception.c	thumb
+0232bf94	OS_GetTick	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_tick.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_tick.c	src/match/arm9boot/sdk/libos/os_tick.c	thumb
+0232c010	OSi_CountUpTick	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_tick.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_tick.c	src/match/arm9boot/sdk/libos/os_tick.c	thumb
+0232c060	OS_InitTick	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_tick.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_tick.c	src/match/arm9boot/sdk/libos/os_tick.c	thumb
+0232c0cc	OS_CancelAlarms	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c120	OSi_ArrangeTimer	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c1d0	OS_CancelAlarm	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c230	OS_SetAlarm	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c280	OSi_InsertAlarm	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c360	OS_InitAlarm	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c390	OSi_SetTimer	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_alarm.c	src/match/arm9boot/sdk/libos/os_alarm.c	thumb
+0232c3fc	OS_InitVAlarm	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_valarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_valarm.c	src/match/arm9boot/sdk/libos/os_valarm.c	thumb
+0232c464	OS_RestoreInterrupts	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_system.c	src/match/arm9boot/sdk/libos/os_system.c	thumb
+0232c490	OS_RestoreInterrupts_IrqAndFiq	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_system.c	src/match/arm9boot/sdk/libos/os_system.c	thumb
+0232c4f0	CTRDGi_UnlockByProcessor	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c50c	CTRDGi_LockByProcessor	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c554	CTRDGi_RestoreAccessCycle	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c580	CTRDGi_ChangeLatestAccessCycle	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c5b4	CTRDG_IsExisting	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c66c	CTRDG_IsPulledOut	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c6a8	CTRDGi_IsBitIDAtInit	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c6d8	CTRDG_IsNumberID	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c700	CTRDGi_InitCommon	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libctrdg.thumb.a	ctrdg.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/ctrdg/common/src/ctrdg.c	src/match/arm9boot/sdk/libctrdg/ctrdg.c	thumb
+0232c798	do_autoload	-	crt0.o	NITRO SDK v2.0RC3/build/libraries/init/ARM9/src/crt0.c	src/match/arm9boot/sdk/crt0/crt0.c	arm
+0232c808	_start_AutoloadDoneCallback	-	crt0.o	NITRO SDK v2.0RC3/build/libraries/init/ARM9/src/crt0.c	src/match/arm9boot/sdk/crt0/crt0.c	arm
+0232c80c	init_cp15	-	crt0.o	NITRO SDK v2.0RC3/build/libraries/init/ARM9/src/crt0.c	src/match/arm9boot/sdk/crt0/crt0.c	arm
+0232c8e8	NitroStartUp	-	crt0.o	NITRO SDK v2.0RC3/build/libraries/init/ARM9/src/crt0.c	src/match/arm9boot/sdk/crt0/crt0.c	arm
+0232c8ec	memcmp	-	-	(rebuilt, no source)	src/match/arm9boot/sdk/libmsl/mem_funcs.c	thumb
+0232d17c	__call_static_initializers	-	-	(rebuilt, no source)	src/match/arm9boot/sdk/libruntime/static_init.c	thumb
+0232d1c4	MTX_Concat22	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libfx.thumb.a	fx_mtx22.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/fx/src/fx_mtx22.c	src/match/arm9boot/sdk/libfx/fx_mtx22.c	thumb
+0232d2c0	FX_DivS32	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libfx.thumb.a	fx_cp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/fx/src/fx_cp.c	src/match/arm9boot/sdk/libfx/fx_cp.c	thumb
+0232d2fc	FX_InvAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libfx.thumb.a	fx_cp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/fx/src/fx_cp.c	src/match/arm9boot/sdk/libfx/fx_cp.c	thumb
+0232d324	FX_GetDivResult	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libfx.thumb.a	fx_cp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/fx/src/fx_cp.c	src/match/arm9boot/sdk/libfx/fx_cp.c	thumb
+0232d36c	FX_MulFunc	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libfx.thumb.a	fx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/fx/src/fx.c	src/match/arm9boot/sdk/libfx/fx.c	thumb
+0232d388	GXx_SetMasterBrightness_	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d3c4	GX_SetGraphicsMode	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d410	GX_DispOn	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d450	GX_DispOff	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d484	GX_VBlankIntr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d4a8	GX_Init	-	gx.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx.c	src/match/arm9boot/sdk/libgx/gx.c	thumb
+0232d568	GX_InitGXState	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gxstate.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gxstate.c	src/match/arm9boot/sdk/libgx/gxstate.c	thumb
+0232d614	disableBankForX_	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libgx.thumb.a	gx_vramcnt.o	NITRO SDK v2.0RC3/build/libraries/gx/src/gx_vramcnt.c	src/match/arm9boot/sdk/libgx/gx_vramcnt.c	thumb
+0232d6e8	GX_VRAMCNT_SetLCDC_	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libgx.thumb.a	gx_vramcnt.o	NITRO SDK v2.0RC3/build/libraries/gx/src/gx_vramcnt.c	src/match/arm9boot/sdk/libgx/gx_vramcnt.c	thumb
+0232d7a0	G2S_GetBG1CharPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d7bc	G2_GetBG1CharPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d7ec	G2S_GetBG0CharPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d808	G2_GetBG0CharPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d838	G2S_GetBG1ScrPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d858	G2_GetBG1ScrPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d88c	G2S_GetBG0ScrPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d8ac	G2_GetBG0ScrPtr	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	gx_bgcnt.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/gx_bgcnt.c	src/match/arm9boot/sdk/libgx/gx_bgcnt.c	thumb
+0232d8e0	G2x_SetBlendBrightness_	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	g2.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/g2.c	src/match/arm9boot/sdk/libgx/g2.c	thumb
+0232d8fc	G2x_SetBlendAlpha_	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libgx.thumb.a	g2.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/gx/src/g2.c	src/match/arm9boot/sdk/libgx/g2.c	thumb
+0232dcdc	MI_SetWramBank	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmi.thumb.a	mi_wram.o	NITRO SDK v2.0RC3/build/libraries/mi/common/src/mi_wram.c	src/match/arm9boot/sdk/libmi/mi_wram.c	thumb
+0232dd28	MI_DmaCopy16	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmi.thumb.a	mi_dma.o	NITRO SDK v2.0RC3/build/libraries/mi/common/src/mi_dma.c	src/match/arm9boot/sdk/libmi/mi_dma.c	thumb
+0232dd68	MI_DmaCopy32	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmi.thumb.a	mi_dma.o	NITRO SDK v2.0RC3/build/libraries/mi/common/src/mi_dma.c	src/match/arm9boot/sdk/libmi/mi_dma.c	thumb
+0232ddac	MIi_CpuClear16	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmi.thumb.a	mi_memory.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mi/common/src/mi_memory.c	src/match/arm9boot/sdk/libmi/mi_memory.c	thumb
+0232ddc4	MIi_CpuCopy16	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmi.thumb.a	mi_memory.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mi/common/src/mi_memory.c	src/match/arm9boot/sdk/libmi/mi_memory.c	thumb
+0232ddf4	MIi_CpuCopy32	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmi.thumb.a	mi_memory.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mi/common/src/mi_memory.c	src/match/arm9boot/sdk/libmi/mi_memory.c	thumb
+0232de0c	MIi_CpuClearFast	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmi.thumb.a	mi_memory.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mi/common/src/mi_memory.c	src/match/arm9boot/sdk/libmi/mi_memory.c	thumb
+0232de58	MIi_CpuCopyFast	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmi.thumb.a	mi_memory.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mi/common/src/mi_memory.c	src/match/arm9boot/sdk/libmi/mi_memory.c	thumb
+0232decc	SND_Init	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_init.o	-	-	thumb
+0232def0	PushCommand_impl	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9boot/sdk/libsnd/snd_interface.c	thumb
+0232df20	SNDi_SetSurroundDecay	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232df38	SNDi_SetTrackParam	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232df5c	SNDi_SetPlayerParam	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232df9c	SND_SetupChannelPcm	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232dfd8	SND_SetChannelVolume	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232dff8	SND_UnlockChannel	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9boot/sdk/libsnd/snd_interface.c	thumb
+0232e014	SND_LockChannel	-	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9boot/sdk/libsnd/snd_interface.c	thumb
+0232e030	SND_SetupAlarm	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232e058	SND_SetupCapture	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232e094	SND_StopTimer	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232e0dc	SND_StartTimer	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_interface.o	-	-	thumb
+0232e154	SND_StopSeq	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9boot/sdk/libsnd/snd_interface.c	thumb
+0232e16c	SND_StartSeq	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9boot/sdk/libsnd/snd_interface.c	thumb
+0232e18c	AllocCommand	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e1b0	RequestCommandProc	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e1d0	InitPXI	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e210	PxiFifoCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e230	SND_CountWaitingCommand	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e24c	SND_CountReservedCommand	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e27c	SND_IsFinishedCommandTag	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e2ac	SND_GetCurrentCommandTag	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e2cc	SND_WaitForCommandProc	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e318	SND_FlushCommand	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e3e0	SND_PushCommand	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e404	SND_AllocCommand	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e470	SND_RecvCommandReply	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e500	SND_CommandInit	-	snd_command.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_command.c	src/match/arm9boot/sdk/libsnd/snd_command.c	thumb
+0232e5b4	SNDi_CallAlarmHandler	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_alarm.c	src/match/arm9boot/sdk/libsnd/snd_alarm.c	thumb
+0232e5e4	SNDi_SetAlarmHandler	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TS/Release/libsnd.thumb.a	snd_alarm.o	-	-	thumb
+0232e60c	SNDi_IncAlarmId	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TS/Release/libsnd.thumb.a	snd_alarm.o	-	-	thumb
+0232e624	SND_AlarmInit	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_alarm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_alarm.c	src/match/arm9boot/sdk/libsnd/snd_alarm.c	thumb
+0232e640	SNDi_InitSharedWork	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_work.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_work.c	src/match/arm9boot/sdk/libsnd/snd_work.c	thumb
+0232e690	SNDi_GetFinishedCommandTag	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_work.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_work.c	src/match/arm9boot/sdk/libsnd/snd_work.c	thumb
+0232e6b4	SND_GetChannelStatus	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_work.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_work.c	src/match/arm9boot/sdk/libsnd/snd_work.c	thumb
+0232e6d8	SND_GetPlayerStatus	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_work.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_work.c	src/match/arm9boot/sdk/libsnd/snd_work.c	thumb
+0232e6fc	SND_AssignWaveArc	NITRO SDK v2.0RC3/lib/NitroSystem/ARM9-TEG/Release/libsnd.thumb.a	snd_bank.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/common/src/snd_bank.c	src/match/arm9boot/sdk/libsnd/snd_bank.c	thumb
+0232e780	PXIi_HandlerRecvFifoNotEmpty	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libpxi.thumb.a	pxi_fifo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/pxi/common/src/pxi_fifo.c	src/match/arm9boot/sdk/libpxi/pxi_fifo.c	thumb
+0232e858	PXI_SendWordByFifo	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libpxi.thumb.a	pxi_fifo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/pxi/common/src/pxi_fifo.c	src/match/arm9boot/sdk/libpxi/pxi_fifo.c	thumb
+0232e8ec	PXI_IsCallbackReady	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libpxi.thumb.a	pxi_fifo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/pxi/common/src/pxi_fifo.c	src/match/arm9boot/sdk/libpxi/pxi_fifo.c	thumb
+0232e918	PXI_SetFifoRecvCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libpxi.thumb.a	pxi_fifo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/pxi/common/src/pxi_fifo.c	src/match/arm9boot/sdk/libpxi/pxi_fifo.c	thumb
+0232e968	PXI_InitFifo	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libpxi.thumb.a	pxi_fifo.o	NITRO SDK v2.0RC3/build/libraries/pxi/common/src/pxi_fifo.c	src/match/arm9boot/sdk/libpxi/pxi_fifo.c	thumb
+0232ea18	CP_RestoreContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libcp.thumb.a	cp_context.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/cp/src/cp_context.c	src/match/arm9boot/sdk/libcp/cp_context.c	thumb
+0232ea58	CP_SaveContext	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libcp.thumb.a	cp_context.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/cp/src/cp_context.c	src/match/arm9boot/sdk/libcp/cp_context.c	thumb
+0232eab0	TP_GetCalibratedPoint	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	tp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/tp.c	src/match/arm9boot/sdk/libspi/tp.c	thumb
+0232eb78	TP_CalcCalibrateParam	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	tp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/tp.c	src/match/arm9boot/sdk/libspi/tp.c	thumb
+0232ed24	TP_WaitRawResult	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	tp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/tp.c	src/match/arm9boot/sdk/libspi/tp.c	thumb
+0232ed58	TP_RequestSamplingAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	tp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/tp.c	src/match/arm9boot/sdk/libspi/tp.c	thumb
+0232ee60	TP_Init	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	tp.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/tp.c	src/match/arm9boot/sdk/libspi/tp.c	thumb
+0232f10c	PMi_SendPxiData	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f150	PM_ForceToPowerOff	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f180	PM_SetBackLight	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f1a0	PM_SetBackLightAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f1f8	PM_GetLEDPattern	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f218	PMi_SetLEDAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f274	PMi_WriteRegisterAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f2f0	PMi_ReadRegisterAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f348	PM_SendUtilityCommandAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f39c	PMi_SendSleepStart	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f41c	PMi_CommonCallback	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NITRO SDK v2.0RC3/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f4b4	PM_Init	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NITRO SDK v2.0RC3/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f52c	PMi_CallCallbackAndUnlock	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f568	PMi_Lock	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libspi.thumb.a	pm.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/spi/ARM9/src/pm.c	src/match/arm9boot/sdk/libspi/pm.c	thumb
+0232f598	RtcWaitBusy	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232f730	RtcHEX2BCD	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232f778	RtcBCD2HEX	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232faa8	RTC_SetAlarmParam	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232fbf8	RTCi_SetRegAdjust	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232fc24	RTCi_SetRegAdjustAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232fd48	RTC_GetDateTimeAsync	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232fda8	RTC_Init	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	external.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/external.c	src/match/arm9boot/sdk/librtc/external.c	thumb
+0232fdf8	RtcSendPxiCommand	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/librtc.thumb.a	internal.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/rtc/ARM9/src/internal.c	src/match/arm9boot/sdk/librtc/internal.c	thumb
+02330910	OS_IrqHandler	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libos.thumb.a	os_irqhandler.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/os/common/src/os_irqHandler.c	src/match/arm9boot/sdk/libos/os_irqHandler.c	thumb
+02330968	OS_IrqHandler_ThreadSwitch	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libos.thumb.a	os_irqhandler.o	NITRO SDK v2.0RC3/build/libraries/os/common/src/os_irqHandler.c	src/match/arm9boot/sdk/libos/os_irqHandler.c	thumb
+02330abc	MIi_DmaSetParams_wait	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmi.thumb.a	mi_dma.o	NITRO SDK v2.0RC3/build/libraries/mi/common/src/mi_dma.c	src/match/arm9boot/sdk/libmi/mi_dma.c	thumb

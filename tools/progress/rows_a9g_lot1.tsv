@@ -1,0 +1,6 @@
+023603fc	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_dslite.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+0236035c	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_dslite.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+02360e34	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_melody_rest.c with mwccarm 1.2/base -opt space -O2 (2026-10-03) [match]
+023663b0	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_chat_room.c with mwccarm 1.2/base -opt space -O2 (2026-10-03) [match]
+02363984	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_chat_draw.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+0236ac5c	-	MATCH: recompiled byte-exact from src/match/arm9gui/user/gui_wm.c with mwccarm 1.2/base -opt speed (2026-10-03) [match]

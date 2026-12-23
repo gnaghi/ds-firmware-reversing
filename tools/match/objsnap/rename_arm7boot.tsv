@@ -1,0 +1,90 @@
+037fb324	Wl_InitRfRegsFromCal	Wl_WakeUpRf	Wake-up half of the WL driver WWakeUp: RF/baseband registers from the calibration data.
+037fb2dc	Wl_EnableRf	Wl_ShutdownRf	Shut-down half of the WL driver WShutdown: leaves the radio in its lowest-power state.
+037fb08c	firmware_flash_read	boot_ReadFirmwareFlash	Reads the firmware flash once the device is idle.
+037fb010	wifi_load_calibration	boot_LoadWifiCalibration	Verifies the WiFi calibration block and initialises the RF from it.
+037fb068	Spi_PollDeviceStatusBusy	boot_WaitFlashReady	Waits until the firmware flash reports the end of the write.
+037fb274	verify_wifi_cal_crc	boot_CheckWifiCalibrationCrc	Checks the CRC16 of the WiFi calibration block.
+037fabfc	rtc_init_status_regs	boot_InitRtcStatus	Resets the RTC interrupt configuration at boot.
+037fac50	Nvram_PostCommandAndWakeup	boot_PostNvramCommand	Fills the NVRAM command block and wakes the worker thread.
+037fac78	Nvram_CommandThread	boot_NvramThread	Worker thread executing the posted NVRAM commands.
+037facd8	Pm_UpdateLedBlink	boot_VBlankLedUpdate	V-blank LED update, then sets the V-blank flag of the IRQ check.
+037fb004	thunk_EXT_FUN_023002ec	thunk_gui_Startup	Linker veneer to gui_Startup (0x023002EC, other ARM7 load segment).
+037fb008	thunk_EXT_FUN_023002ec	thunk_gui_Startup	Linker veneer to gui_Startup (0x023002EC, other ARM7 load segment).
+037fbd18	thunk_EXT_FUN_0230515c	thunk_RND_init	Linker veneer to RND_init (0x0230515C, other ARM7 load segment).
+037fbd1c	thunk_EXT_FUN_0230515c	thunk_RND_init	Linker veneer to RND_init (0x0230515C, other ARM7 load segment).
+037fbd28	thunk_EXT_FUN_02306ee0	thunk_InitCAM	Linker veneer to InitCAM (0x02306EE0, other ARM7 load segment).
+037fbd2c	thunk_EXT_FUN_02306ee0	thunk_InitCAM	Linker veneer to InitCAM (0x02306EE0, other ARM7 load segment).
+037fbd38	thunk_EXT_FUN_0230d1c8	thunk_InitApList	Linker veneer to InitApList (0x0230D1C8, other ARM7 load segment).
+037fbd3c	thunk_EXT_FUN_0230d1c8	thunk_InitApList	Linker veneer to InitApList (0x0230D1C8, other ARM7 load segment).
+037fbd60	thunk_EXT_FUN_0230a3b4	thunk_StartBeaconFrame	Linker veneer to StartBeaconFrame (0x0230A3B4, other ARM7 load segment).
+037fbd64	thunk_EXT_FUN_0230a3b4	thunk_StartBeaconFrame	Linker veneer to StartBeaconFrame (0x0230A3B4, other ARM7 load segment).
+037fbd70	thunk_EXT_FUN_02305d24	thunk_WDisableTmpttPowerSave	Linker veneer to WDisableTmpttPowerSave (0x02305D24, other ARM7 load segment).
+037fbd74	thunk_EXT_FUN_02305d24	thunk_WDisableTmpttPowerSave	Linker veneer to WDisableTmpttPowerSave (0x02305D24, other ARM7 load segment).
+037fbd80	thunk_EXT_FUN_02305e90	thunk_WSetPowerState	Linker veneer to WSetPowerState (0x02305E90, other ARM7 load segment).
+037fbd84	thunk_EXT_FUN_02305e90	thunk_WSetPowerState	Linker veneer to WSetPowerState (0x02305E90, other ARM7 load segment).
+037fbd90	thunk_EXT_FUN_02307810	thunk_WaitLoop_Rxpe	Linker veneer to WaitLoop_Rxpe (0x02307810, other ARM7 load segment).
+037fbd94	thunk_EXT_FUN_02307810	thunk_WaitLoop_Rxpe	Linker veneer to WaitLoop_Rxpe (0x02307810, other ARM7 load segment).
+037fbe28	thunk_EXT_FUN_02305468	thunk_ClearPeriodicTimeOut	Linker veneer to ClearPeriodicTimeOut (0x02305468, other ARM7 load segment).
+037fbe2c	thunk_EXT_FUN_02305468	thunk_ClearPeriodicTimeOut	Linker veneer to ClearPeriodicTimeOut (0x02305468, other ARM7 load segment).
+037fbe38	thunk_EXT_FUN_02305358	thunk_ClearTimeOut	Linker veneer to ClearTimeOut (0x02305358, other ARM7 load segment).
+037fbe3c	thunk_EXT_FUN_02305358	thunk_ClearTimeOut	Linker veneer to ClearTimeOut (0x02305358, other ARM7 load segment).
+037fbe48	thunk_EXT_FUN_0230a398	thunk_StopBeaconFrame	Linker veneer to StopBeaconFrame (0x0230A398, other ARM7 load segment).
+037fbe4c	thunk_EXT_FUN_0230a398	thunk_StopBeaconFrame	Linker veneer to StopBeaconFrame (0x0230A398, other ARM7 load segment).
+037fbe58	thunk_EXT_FUN_0230a520	thunk_DeleteAllTxFrames	Linker veneer to DeleteAllTxFrames (0x0230A520, other ARM7 load segment).
+037fbe5c	thunk_EXT_FUN_0230a520	thunk_DeleteAllTxFrames	Linker veneer to DeleteAllTxFrames (0x0230A520, other ARM7 load segment).
+037fbe68	thunk_EXT_FUN_02304c4c	thunk_ReleaseAllWlHeapBuf	Linker veneer to ReleaseAllWlHeapBuf (0x02304C4C, other ARM7 load segment).
+037fbe6c	thunk_EXT_FUN_02304c4c	thunk_ReleaseAllWlHeapBuf	Linker veneer to ReleaseAllWlHeapBuf (0x02304C4C, other ARM7 load segment).
+037fbee0	thunk_EXT_FUN_02305e30	thunk_WShutdown	Linker veneer to WShutdown (0x02305E30, other ARM7 load segment).
+037fbee4	thunk_EXT_FUN_02305e30	thunk_WShutdown	Linker veneer to WShutdown (0x02305E30, other ARM7 load segment).
+037fbef0	thunk_EXT_FUN_02305e84	thunk_WSetForcePowerState	Linker veneer to WSetForcePowerState (0x02305E84, other ARM7 load segment).
+037fbef4	thunk_EXT_FUN_02305e84	thunk_WSetForcePowerState	Linker veneer to WSetForcePowerState (0x02305E84, other ARM7 load segment).
+037fbf00	thunk_EXT_FUN_02305dc8	thunk_WWakeUp	Linker veneer to WWakeUp (0x02305DC8, other ARM7 load segment).
+037fbf04	thunk_EXT_FUN_02305dc8	thunk_WWakeUp	Linker veneer to WWakeUp (0x02305DC8, other ARM7 load segment).
+037fbf10	thunk_EXT_FUN_02305d00	thunk_WEnableTmpttPowerSave	Linker veneer to WEnableTmpttPowerSave (0x02305D00, other ARM7 load segment).
+037fbf14	thunk_EXT_FUN_02305d00	thunk_WEnableTmpttPowerSave	Linker veneer to WEnableTmpttPowerSave (0x02305D00, other ARM7 load segment).
+037fbf20	thunk_EXT_FUN_02305480	thunk_SetupPeriodicTimeOut	Linker veneer to SetupPeriodicTimeOut (0x02305480, other ARM7 load segment).
+037fbf24	thunk_EXT_FUN_02305480	thunk_SetupPeriodicTimeOut	Linker veneer to SetupPeriodicTimeOut (0x02305480, other ARM7 load segment).
+037fc024	thunk_EXT_FUN_02306e3c	thunk_WlIntrRfWakeup	Linker veneer to WlIntrRfWakeup (0x02306E3C, other ARM7 load segment).
+037fc028	thunk_EXT_FUN_02306e3c	thunk_WlIntrRfWakeup	Linker veneer to WlIntrRfWakeup (0x02306E3C, other ARM7 load segment).
+037fc2e4	thunk_EXT_FUN_023051a4	thunk_WL_WriteByte	Linker veneer to WL_WriteByte (0x023051A4, other ARM7 load segment).
+037fc2e8	thunk_EXT_FUN_023051a4	thunk_WL_WriteByte	Linker veneer to WL_WriteByte (0x023051A4, other ARM7 load segment).
+037fc374	thunk_EXT_FUN_02305958	thunk_WUpdateCounter	Linker veneer to WUpdateCounter (0x02305958, other ARM7 load segment).
+037fc378	thunk_EXT_FUN_02305958	thunk_WUpdateCounter	Linker veneer to WUpdateCounter (0x02305958, other ARM7 load segment).
+037fc5c0	thunk_EXT_FUN_02304f50	thunk_WCheckTxBuf	Linker veneer to WCheckTxBuf (0x02304F50, other ARM7 load segment).
+037fc5c4	thunk_EXT_FUN_02304f50	thunk_WCheckTxBuf	Linker veneer to WCheckTxBuf (0x02304F50, other ARM7 load segment).
+037fc798	thunk_EXT_FUN_02308c50	thunk_IntrCarrierSuppresionSignal	Linker veneer to IntrCarrierSuppresionSignal (0x02308C50, other ARM7 load segment).
+037fc79c	thunk_EXT_FUN_02308c50	thunk_IntrCarrierSuppresionSignal	Linker veneer to IntrCarrierSuppresionSignal (0x02308C50, other ARM7 load segment).
+037fc98c	thunk_EXT_FUN_02304f18	thunk_SetFatalErr	Linker veneer to SetFatalErr (0x02304F18, other ARM7 load segment).
+037fc990	thunk_EXT_FUN_02304f18	thunk_SetFatalErr	Linker veneer to SetFatalErr (0x02304F18, other ARM7 load segment).
+037fca4c	thunk_EXT_FUN_02305370	thunk_SetupUsTimeOut	Linker veneer to SetupUsTimeOut (0x02305370, other ARM7 load segment).
+037fca50	thunk_EXT_FUN_02305370	thunk_SetupUsTimeOut	Linker veneer to SetupUsTimeOut (0x02305370, other ARM7 load segment).
+037fccb0	thunk_EXT_FUN_02306df4	thunk_MultiPollRevicedClearSeq	Linker veneer to MultiPollRevicedClearSeq (0x02306DF4, other ARM7 load segment).
+037fccb4	thunk_EXT_FUN_02306df4	thunk_MultiPollRevicedClearSeq	Linker veneer to MultiPollRevicedClearSeq (0x02306DF4, other ARM7 load segment).
+037fcd20	thunk_EXT_FUN_0230a6a4	thunk_ResetTxqPri	Linker veneer to ResetTxqPri (0x0230A6A4, other ARM7 load segment).
+037fcd24	thunk_EXT_FUN_0230a6a4	thunk_ResetTxqPri	Linker veneer to ResetTxqPri (0x0230A6A4, other ARM7 load segment).
+037fcdd8	thunk_EXT_FUN_02306db0	thunk_CheckKeyTxEndMain	Linker veneer to CheckKeyTxEndMain (0x02306DB0, other ARM7 load segment).
+037fcddc	thunk_EXT_FUN_02306db0	thunk_CheckKeyTxEndMain	Linker veneer to CheckKeyTxEndMain (0x02306DB0, other ARM7 load segment).
+037fce24	thunk_EXT_FUN_02309fd0	thunk_UpdateGameInfoElement	Linker veneer to UpdateGameInfoElement (0x02309FD0, other ARM7 load segment).
+037fce28	thunk_EXT_FUN_02309fd0	thunk_UpdateGameInfoElement	Linker veneer to UpdateGameInfoElement (0x02309FD0, other ARM7 load segment).
+037fce34	thunk_EXT_FUN_023079d4	thunk_MLME_IssueBeaconSendIndication	Linker veneer to MLME_IssueBeaconSendIndication (0x023079D4, other ARM7 load segment).
+037fce38	thunk_EXT_FUN_023079d4	thunk_MLME_IssueBeaconSendIndication	Linker veneer to MLME_IssueBeaconSendIndication (0x023079D4, other ARM7 load segment).
+037fd248	thunk_EXT_FUN_0230c6d0	thunk_RxBeaconFrame	Linker veneer to RxBeaconFrame (0x0230C6D0, other ARM7 load segment).
+037fd24c	thunk_EXT_FUN_0230c6d0	thunk_RxBeaconFrame	Linker veneer to RxBeaconFrame (0x0230C6D0, other ARM7 load segment).
+037fd258	thunk_EXT_FUN_0230ccd4	thunk_RxKeyDataFrame	Linker veneer to RxKeyDataFrame (0x0230CCD4, other ARM7 load segment).
+037fd25c	thunk_EXT_FUN_0230ccd4	thunk_RxKeyDataFrame	Linker veneer to RxKeyDataFrame (0x0230CCD4, other ARM7 load segment).
+037fd268	thunk_EXT_FUN_0230ce0c	thunk_RxMpFrame	Linker veneer to RxMpFrame (0x0230CE0C, other ARM7 load segment).
+037fd26c	thunk_EXT_FUN_0230ce0c	thunk_RxMpFrame	Linker veneer to RxMpFrame (0x0230CE0C, other ARM7 load segment).
+037fd278	thunk_EXT_FUN_0230cc2c	thunk_RxMpAckFrame	Linker veneer to RxMpAckFrame (0x0230CC2C, other ARM7 load segment).
+037fd27c	thunk_EXT_FUN_0230cc2c	thunk_RxMpAckFrame	Linker veneer to RxMpAckFrame (0x0230CC2C, other ARM7 load segment).
+037fd3c0	thunk_EXT_FUN_0230ae80	thunk_TxqBroadCast	Linker veneer to TxqBroadCast (0x0230AE80, other ARM7 load segment).
+037fd3c4	thunk_EXT_FUN_0230ae80	thunk_TxqBroadCast	Linker veneer to TxqBroadCast (0x0230AE80, other ARM7 load segment).
+037fd3d0	thunk_EXT_FUN_0230af0c	thunk_TxqPri	Linker veneer to TxqPri (0x0230AF0C, other ARM7 load segment).
+037fd3d4	thunk_EXT_FUN_0230af0c	thunk_TxqPri	Linker veneer to TxqPri (0x0230AF0C, other ARM7 load segment).
+037fd438	thunk_EXT_FUN_023052b4	thunk_DMA_Read	Linker veneer to DMA_Read (0x023052B4, other ARM7 load segment).
+037fd43c	thunk_EXT_FUN_023052b4	thunk_DMA_Read	Linker veneer to DMA_Read (0x023052B4, other ARM7 load segment).
+037fd6e0	thunk_EXT_FUN_0230a0b4	thunk_MakeBeaconFrame	Linker veneer to MakeBeaconFrame (0x0230A0B4, other ARM7 load segment).
+037fd6e4	thunk_EXT_FUN_0230a0b4	thunk_MakeBeaconFrame	Linker veneer to MakeBeaconFrame (0x0230A0B4, other ARM7 load segment).
+037fde34	OSi_RescheduleThread	OS_RescheduleThread	Reschedules to the highest-priority runnable thread (NitroSDK 2.0 name; the firmware calls it directly).
+037fe934	OS_GetTickLo	OS_IsTickAvailable	TRUE when the tick system is initialised (same code as OS_GetTickLo, which the firmware does not contain).
+037ff9d0	SndAlarmCallback	SND_SendWakeupMessage	Posts the wake-up message to the sound thread (the alarm callback is the one at 0x037FF9A0).
+037ffa9c	SND_StartSeq	SND_Init	Initialises the sound library: command queue, then the sound thread.

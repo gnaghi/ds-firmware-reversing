@@ -1,0 +1,1 @@
+037fa9e4	boot_Arm7Finalize	boot_Arm7Finalize	1	MATCH: recompiled byte-exact from src/match/<part>/user/boot_load.c with mwccarm 1.2/base (2026-10-01); the linker symbol arm7_data_end is declared as a function and cast to u32, like the SDK LCF symbols [match]

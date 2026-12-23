@@ -1,0 +1,2 @@
+02322e08	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_calendar.c with mwccarm 2004/b56 -opt space -O1 (2026-10-03) [match]
+02329234	-	MATCH: recompiled byte-exact from src/match/arm9boot/sdk/libnnssnd/output_effect.c with mwccarm 1.2/base (2026-10-03) [match]

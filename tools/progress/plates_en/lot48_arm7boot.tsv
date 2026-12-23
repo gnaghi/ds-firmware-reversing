@@ -1,0 +1,1 @@
+037fdf8c	OS_ExitThread	OS_ExitThread	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libos_sp/os_thread.c with mwccarm 1.2/base (2026-10-02); NITRO SDK 2.0RC3 body (no OSi_ExitThread_Destroy); reached from Part 4 through a veneer, Ghidra had no function here [match]

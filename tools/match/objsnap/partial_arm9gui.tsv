@@ -1,0 +1,7 @@
+0235ad84	PARTIAL: src/match/arm9gui/user/gui_language.c, 36 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+02361fc4	PARTIAL: src/match/arm9gui/user/gui_keyboard.c, 6 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+023640b4	PARTIAL: src/match/arm9gui/user/gui_chat_log.c, 137 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+02364f5c	PARTIAL: src/match/arm9gui/user/gui_chat_log.c, 390 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+0236bc70	PARTIAL: src/match/arm9gui/user/gui_wm.c, 1 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+0236cd18	PARTIAL: src/match/arm9gui/user/gui_acsign_bn.c, 2 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+0236f6bc	PARTIAL: src/match/arm9gui/user/gui_acsign_sha1.c, 781 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]

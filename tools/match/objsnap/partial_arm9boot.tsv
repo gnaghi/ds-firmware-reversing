@@ -1,0 +1,2 @@
+02328f04	PARTIAL: src/match/arm9boot/user/boot_font.c, 79 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]
+0232d164	PARTIAL: src/match/arm9boot/sdk/libruntime/clear.c, 22 bytes differ; same behaviour (tools/match/emucheck_suite.txt, 2026-10-04) [partial]

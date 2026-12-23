@@ -1,0 +1,6 @@
+037feffc	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libos_sp/os_alarm.c with mwccarm 1.2/base [match]
+037fe594	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libos_sp/os_arena.c with mwccarm 1.2/base [match]
+037fe568	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libos_sp/os_arena.c with mwccarm 1.2/base [match]
+037ff650	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libsnd_sp/snd_channel.c with mwccarm 1.2/base [match]
+037ff6b8	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libsnd_sp/snd_channel.c with mwccarm 1.2/base [match]
+037ff724	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/libsnd_sp/snd_channel.c with mwccarm 1.2/base [match]

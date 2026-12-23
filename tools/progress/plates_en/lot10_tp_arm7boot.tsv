@@ -1,0 +1,6 @@
+03803460	TP_ExecSampling	TP_ExecSampling	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sampling.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [match]
+038035fc	TPi_DetectPos	TPi_DetectPos	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sampling.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [match]
+038030dc	TP_ExecuteProcess	TP_ExecuteProcess	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sp.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [match]
+03803248	TP_AnalyzeCommand	TP_AnalyzeCommand	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sp.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [match]
+03803380	TP_Init	TP_Init	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sp.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [match]
+0380304c	SetStability	SetStability	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libtp_sp/tp_sp.c (NitroSDK 3.2 adapted to the 2.0 TP library) with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Tp_CmdSetupStability] [match]

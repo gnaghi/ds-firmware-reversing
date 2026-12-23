@@ -1,0 +1,8 @@
+037fd464	InitBaseBand	InitBaseBand	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlNic.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+037fec3c	WlIntrRfWakeup	WlIntrRfWakeup	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+037ffdc0	MLME_AuthTask	MLME_AuthTask	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/MLME.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_037ffdc0] [match]
+03800dd4	DEV_GetVerInfoReqCmd	DEV_GetVerInfoReqCmd	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/DevCmd.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+03801928	MakeDeAuthFrame	MakeDeAuthFrame	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_03801928] [match]
+03801980	MakeAuthFrame	MakeAuthFrame	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_03801980] [match]
+038019fc	MakeProbeResFrame	MakeProbeResFrame	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+0380442c	RxDisAssFrame	RxDisAssFrame	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/RxCtrl.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]

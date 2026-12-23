@@ -1,0 +1,3 @@
+02329ad4	InitMBlock	InitMBlock	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libnnsfnd/expheap.c with mwccarm 1.2/base (2026-10-02) [previous Ghidra name: FUN_0232af24] (NitroSystem 2.2) [match]
+02329b10	RemoveMBlock	RemoveMBlock	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libnnsfnd/expheap.c with mwccarm 1.2/base (2026-10-02) [previous Ghidra name: FUN_0232af60] (NitroSystem 2.2) [match]
+02329b2c	GetRegionOfMBlock	GetRegionOfMBlock	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libnnsfnd/expheap.c with mwccarm 1.2/base (2026-10-02) [previous Ghidra name: FUN_0232af7c] (NitroSystem 2.2) [match]

@@ -1,0 +1,5 @@
+037fec34	OS_CreateAlarm	OS_CreateAlarm	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libos_sp/os_alarm.c with mwccarm 1.2/base (2026-10-01) (called by RTC_Init) [match]
+037feffc	OS_CreateVAlarm	OS_CreateVAlarm	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libos_sp/os_valarm.c with mwccarm 1.2/base (2026-10-01) (called by TP_Init; was wrongly matched as OS_CreateAlarm on 2026-09-23) [previous Ghidra name: OS_CreateAlarm] [match]
+037ff104	OS_DisableInterrupts	OS_DisableInterrupts	0	MATCH: recompiled byte-exact from src/match/<part>/sdk/libos_sp/os_system.c with mwccarm 1.2/base (2026-10-01) [match]
+037ff130	OS_DisableInterrupts_IrqAndFiq	OS_DisableInterrupts_IrqAndFiq	0	MATCH: recompiled byte-exact from src/match/<part>/sdk/libos_sp/os_system.c with mwccarm 1.2/base (2026-10-01) (masks IRQ and FIQ) [previous Ghidra name: OS_DisableInterrupts] [match]
+037fa998	boot_SyncJumpThread	boot_SyncJumpThread	0	MATCH: recompiled byte-exact from src/match/<part>/user/boot_load.c with mwccarm 1.2/base (2026-10-01) [match]

@@ -1,0 +1,31 @@
+# Behavioural checks (tools/match/emucheck.py) of the ARM9 functions that are not byte-exact.
+# One test per line: arguments of emucheck.py. Run: python tools/match/emusuite.py
+# Stubs: TP_WaitBusy 0x0232EAA0, TP_WaitRawResult 0x0232ED24, TP_RequestSamplingAsync 0x0232ED58,
+# TP_Init 0x0232EE60, RtcWaitBusy 0x0232F598 (ARM7 replies), NVRAM save settings_write.
+--part arm9boot src/match/arm9boot/sdk/libruntime/clear.c __clear --ret none --trials 30 --args buf:300,int:0:300
+--part arm9boot src/match/arm9boot/sdk/libruntime/clear.c __clear --ret none --trials 3 --args val:0,int:0:300
+--part arm9gui src/match/arm9gui/user/gui_acsign_sha1.c acsign_sha1_block --ret none --trials 20 --args buf:128,buf:192,val:192
+--part arm9gui src/match/arm9gui/user/gui_acsign_sha1.c acsign_sha1_block --via 0x0236c8f8 --trials 10 --args zbuf:32,buf:352,buf:600,int:1:600,buf:600,int:1:600,int:0:0xffff
+--part arm9gui src/match/arm9gui/user/gui_acsign_bn.c BN_mod_exp_mont --via 0x0236c9d0 --trials 12 --steps 50000000 --args zbuf:20,buf:128,buf:128
+--part arm9gui src/match/arm9gui/user/gui_alarm.c alarm_message_closed --trials 20 --rand 0x023548A4:4
+--part arm9gui src/match/arm9gui/user/gui_alarm.c alarm_message_closed --trials 2 --set 0x023548A4:ffffffff
+--part arm9gui src/match/arm9gui/user/gui_chat_net.c net_send_info --trials 40 --args int:0:1 --rint 0x0239076C:5~8 0x023909B0:0~1 0x02390824:0~2@2 --rand 0x027FFC80:0x74
+--part arm9gui src/match/arm9gui/user/gui_wm.c xfer_send_data_chunk --ret none --trials 40 --set 0x023909AC:00000102 0x023909C4:00000202 --rand 0x02020000:6000 --rint 0x023909B8:0~5000 0x023909C8:0~5000 0x023909BC:0~5000 0x02390824:0~16@2
+--part arm9gui src/match/arm9gui/user/gui_wm.c wm_set_member_mac --ret none --trials 25 --args int:0:15,buf:6 --rand 0x023908DC:192 --rint 0x0239086C:0~1
+--part arm9gui src/match/arm9gui/user/gui_wm.c wm_set_member_mac --ret none --trials 25 --args int:0:15,zbuf:6 --rint 0x0239086C:0~1
+--part arm9gui src/match/arm9gui/user/gui_wm.c wm_set_member_mac --ret none --trials 25 --args int:0:15,val:0 --rand 0x023908DC:192 --rint 0x0239086C:0~1
+--part arm9gui src/match/arm9gui/user/gui_wm.c wm_set_member_mac --ret none --trials 10 --args int:0:1,zbuf:6 --rand 0x023908DC:192 --set 0x0239094E:000000000000 0x0239086C:01000000
+--part arm9gui src/match/arm9gui/user/gui_language.c language_input --ret none --trials 60 --steps 40000000 --stub 0x02328348:1 0x0232eaa0:0 0x0232f598:0 --rint 0x02333D88:0~0xFFF@2 0x02333D98:0~255@2 0x02333D9A:0~191@2 0x02333D9C:0~255@2 0x02333D9E:0~191@2 0x02333DA0:0~2 0x02373CB4:0~5 --rand 0x02354960:256
+--part arm9gui src/match/arm9gui/user/gui_keyboard.c kbd_draw_key_chars --ret none --trials 6 --steps 60000000 --pre 0x02324c70 --args sbuf:0x40:8=0x02373724~0x02373724/20=0x02540000~0x02540000 --rand 0x02540000:256
+--part arm9gui src/match/arm9gui/user/gui_keyboard.c kbd_draw_key_chars --ret none --trials 6 --steps 60000000 --pre 0x02324c70 --args sbuf:0x40:8=0x02373764~0x02373764/20=0x02540000~0x02540000 --rand 0x02540000:256
+--part arm9gui src/match/arm9gui/user/gui_chat_log.c log_init_screen --ret none --trials 2 --steps 80000000 --set 0x0237D05C:00005102 0x0237D064:00005202 0x0237D068:00008002 0x0237D06C:0000a002
+--part arm9gui src/match/arm9gui/user/gui_chat_log.c log_draw_names --ret none --trials 8 --steps 80000000 --set 0x0237D05C:00005102 0x0237D064:00005202 0x0237D068:00008002 0x0237D06C:0000a002 --pre 0x02364f5c --rand 0x02520000:28672 --rint 0x0237D070:0~8000
+--part arm9boot src/match/arm9boot/user/boot_screen.c logo_anim_interpolate --ret none --trials 40 --args sbuf:128:0=0~60/24=0~60/48=0~60/72=0~60/112=0~4,int:0:70
+--part arm9boot src/match/arm9boot/user/boot_system.c ctrdg_init_module_info --ret none --trials 5 --rand 0x08000000:0xC0
+--part arm9boot src/match/arm9boot/user/boot_font.c font_find_glyph --trials 40 --pre 0x02324c70 --args val:0x023543DC,int:0:0x3100
+--part arm9boot src/match/arm9boot/user/boot_font.c font_find_glyph --trials 40 --pre 0x02324c70 --args val:0x0235443C,int:0:0x3100
+--part arm9boot src/match/arm9boot/user/boot_screen_cell.c logo_anim_draw_scaled --ret none --trials 30 --steps 40000000 --stub 0x0232eaa0:0 0x0232ed24:0 0x0232ed58:0 0x0232ee60:0 0x0232f598:0 --pre 0x02320dd8 --args int:0:12,int:-64:300,int:-64:200,int:0:15,int:0:0x3000
+--part arm9gui src/match/arm9gui/sdk/libcrypto_ossl/bn_exp.c BN_gen_exp_string --trials 30 --ret r0 --args zbuf:1200,val:0x02510000,int:1:8 --set 0x02510000:0001510201000000010000000000000000000000 --rand 0x02510100:4
+--part arm9gui src/match/arm9gui/sdk/libcrypto_ossl/bn_exp.c BN_gen_exp_string --trials 30 --ret r0 --args zbuf:1200,val:0x02510000,int:1:8 --set 0x02510000:0001510204000000040000000000000000000000 --rand 0x02510100:16
+--part arm9gui src/match/arm9gui/sdk/libcrypto_ossl/bn_exp.c BN_gen_exp_string --trials 30 --ret r0 --args zbuf:1200,val:0x02510000,int:1:8 --set 0x02510000:0001510208000000080000000000000000000000 --rand 0x02510100:32
+--part arm9gui src/match/arm9gui/sdk/libcrypto_ossl/bn_exp.c BN_gen_exp_string --trials 20 --ret r0 --args zbuf:1200,val:0x02510000,int:1:6 --set 0x02510000:000151020c0000000c0000000000000000000000 0x02510100:000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 --rint 0x0251012c:1~0xffffffff 0x02510100:0~0xffffffff

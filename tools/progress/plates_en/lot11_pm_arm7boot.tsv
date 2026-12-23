@@ -1,0 +1,5 @@
+03804450	PMi_GetRegister	PMi_GetRegister	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libpm_sp/pm_pmic.c with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Pm_ReadRegister] [match]
+038044d8	PMi_SetRegister	PMi_SetRegister	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libpm_sp/pm_pmic.c with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Pm_WriteRegister] [match]
+038047b0	PM_GetLEDPattern	PM_GetLEDPattern	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libpm_sp/pm_selfBlink.c with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Pm_GetLEDPattern] [match]
+03804664	PMi_DoSleep	PMi_DoSleep	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libpm_sp/pm_sleep.c with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Pm_GoSleepMode] [match]
+03804594	PMi_SwitchUtilityProc	PMi_SwitchUtilityProc	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libpm_sp/pm_utility.c with mwccarm 1.2/base (2026-09-24) [previous Ghidra name: Pm_DoUtility] [match]

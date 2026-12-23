@@ -1,0 +1,6 @@
+0232dff8	SND_LockChannel	SND_UnlockChannel
+0232e014	FUN_0232e014	SND_LockChannel
+0232df20	SND_SetMasterVolume	SNDi_SetSurroundDecay
+0232e500	FUN_0232e500	SND_CommandInit
+0232d4a8	FUN_0232d4a8	GX_Init
+0232d164	FUN_0232d164	__clear

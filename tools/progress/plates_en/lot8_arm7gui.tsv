@@ -1,0 +1,10 @@
+02305518	InitializeAlarm	InitializeAlarm	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlNic.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_037fd318] [match]
+023056cc	WConfigDevice	WConfigDevice	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlNic.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_037fd4cc] [match]
+02306984	InitializeParam	InitializeParam	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlNic.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_037fe784] [match]
+02306e3c	WlIntrRfWakeup	WlIntrRfWakeup	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+023078a0	InitializeMLME	InitializeMLME	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/MLME.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_037ff6a0] [match]
+02308cc4	CarrierSuppresionSignal	CarrierSuppresionSignal	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/DevCmd.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+02309a8c	InitManHeader	InitManHeader	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_0380188c] [match]
+0230d1c8	InitApList	InitApList	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/ApList.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [match]
+0230d1fc	UpdateApList	UpdateApList	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/ApList.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: FUN_03804ffc] [match]03800fdc	MA_MpReqCmd	MA_MpReqCmd	1	MATCH: recompiled byte-exact from src/match/arm7gui/sdk/libwl_sp/MA.c with mwccarm 1.2/base [match] (WL_MAN without KeyAlarm)
+0230ad94	CopyTxFrmToMacBuf	CopyTxFrmToMacBuf	1	MATCH: recompiled byte-exact from src/match/arm7gui/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base [match] (WL_MAN without KeyAlarm)

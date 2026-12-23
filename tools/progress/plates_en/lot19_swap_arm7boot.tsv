@@ -1,0 +1,1 @@
+037ff3fc	MI_SwapWord	MI_SwapWord	0	MATCH: recompiled byte-exact from src/match/<part>/sdk/libmi_sp/mi_swap.c with mwccarm 1.2/base (2026-10-01) [previous Ghidra name: OSi_AtomicSwap32] [match]

@@ -1,0 +1,165 @@
+0	arm7_boot_entry -- Reset handler / crt0 (ARM). IME=0, clears the stack/BSS area [base..top[ (base clamped to 0x03800000), copies .data + clears .bss (boot_init_data_segments), detects the 2 MB RAM mirror, installs arm7_irq_handler @ 0x0380FFFC, resets the state blocks, then jumps to arm7_main in THUMB.
+1	boot_init_data_segments -- Initialises the C segments: walks a table of entries {dest, copyLen, zeroLen} (copies the initialised data from src, then zeroes the tail), finally zeroes the main BSS segment [bssStart..bssEnd[.
+2	boot_detect_ram_mirror -- Detects whether the WRAM is mirrored every 2 MB: writes 0 then 1 at the probe and reads back at (probe - 2 MB); if the value shows through -> result 1 (mirrored), else 2 (not mirrored). Result written at the probe address.
+3	boot_stub_empty -- Empty stub (no operation; slot kept in the boot sequence).
+4	boot_ComputeSyncSeed(a,b,c,d) -- Sets the IPC synchronisation seeds. A BIOS call (SWI 0x1D) provides a hardware seed XOR-combined with the arguments to fill 3 sync words. Exact role of SWI 0x1D to confirm.
+5	boot_SyncJumpThread -- Sync barrier: publishes state 10, waits in a loop for the acknowledgement (== 200), then calls the indirect target function.
+6	boot_Arm7Finalize -- Purges the hardware state before the hand-over: clears RAM areas (SVC_CpuSetFast), stops the 4 DMA channels (MIi_StopDmaChannel), resets registers, then masks every IRQ (OS_SetIrqMask(0xFFFFFFFF)).
+7	boot_LoadArm9Parts -- Loads the 2 ARM9 blocks from flash (offsets in 8-byte words) through the NVRAM thread (Nvram_PostCommandAndWakeup), chains block 1 after the copied header (copyLen = header[+0xC]), publishes the destination bounds then raises a status flag.
+8	boot_LoadGuiPart -- Loads the GUI part from flash (offset in 8-byte words read from header +0x16) through the NVRAM thread, then raises the corresponding status flag.
+9	Reads the 0x2C bytes of the firmware header (flash offset 0) through the NVRAM thread, then publishes the user settings offset (header[0x20] * 8).  [src: nvram.c]
+10	boot_ClearUnusedRam -- Zeroes (SVC_CpuSetFast) the two RAM ranges left free on both sides of the loaded code (low: [loBeg..loEnd[; high: [loEnd+gap..hiEnd[).
+11	Fills the command block (flag + 4 arguments) and wakes the NVRAM thread up.  [src: nvram.c]
+12	Worker thread: executes the posted command (flash read), then sleeps.  [src: nvram.c]
+13	boot_SetStatusFlag(flags) -- Atomic OR of `flags` into the boot status word, under the OS_LockByWord(0xAE)/OS_UnlockByWord lock. Used to publish the loading progress (ARM9/GUI parts) to the ARM9.
+14	arm7_main (THUMB) -- ARM7 main entry point, jumped to from arm7_boot_entry. Three phases. (1) INIT: clears the state RAM, powers the sound amplifier (Pm_SetControlBits + SVC_SetSoundBias 0x10), initialises the RTC status registers (rtc_init_status_regs) and the subsystems (arm7_init_subsystems), early IPC init (0380f618), WiFi calibration (wifi_load_calibration), arena id 8 + periodic tick, SPI_Init(2)/SND_Init(3)/RTC_Init(8), creates the service thread (OS_CreateThread prio 0xE), sets the sync seeds (boot_ComputeSyncSeed), installs the IRQ handlers + enables them, reads the firmware header (boot_ReadFirmwareHeader) and loads the GUI part (boot_LoadGuiPart). (2) SERVICE LOOP: state machine on syncCtx->state (@+0x24) paced by OS_WaitIrq: 3=RUN (watches the IPC flags -> goes to STEP or IDLE), 4=STEP (executes one step through a pointer; return -2 => IDLE + flag), 5=IDLE (waits). (3) HAND-OVER: when the ARM9 parts are loaded, boot_Arm7Finalize then jump to the loaded ARM7 code.
+15	wifi_load_calibration. Orchestrates the loading of the WiFi calibration from flash. First checks the CRC16 of the calibration data (verify_wifi_cal_crc; firmware offsets 0x2A checksum / 0x2C size, see docs/firmware_format). If valid: sets an init flag, reads the RF values (Wl_ReadRfInitFromFlash), resets the RF (Wl_InitRfRegsFromCal), initialises the baseband (Wl_InitBbpFromFlash), pushes the RF data (Wl_RfWriteData), enables the radio (Wl_EnableRf), then releases the flag. Returns true when the CRC was good. Corresponds to the SDK chain FLASH_VerifyCheckSum -> InitBaseBand -> InitRF.
+16	Waits for the WEL bit of the status to drop (end of a write operation).  [src: spi.c]
+17	Flash read preceded by a wait for availability.  [src: spi.c]
+18	Waits for the RF bus (2.4 GHz radio) to be free before an access.
+19	Writes a command/value into an RF (radio) register.
+20	Waits for the baseband (BB) to be ready (busy bit drops).
+21	Writes a baseband (BBP) register.
+22	Reads a baseband (BBP) register.
+23	Writes RF data (transfer of several words to the radio).
+24	Initialises the BBP registers from the calibration stored in flash.
+25	Reads the RF initialisation values from the flash calibration.
+26	Updates a CRC16 (NDS polynomial) with one byte/word.
+27	Checks the CRC of the WiFi calibration data read from flash.
+28	Wl_InitRfRegsFromCal. Short RF register reset sequence: writes 0 into a control register, waits a calibrated delay (boot_WaitByLoopScaled), then writes 0 into a second register. NB: not identified with a single SDK function (distinct from InitRF, which does the complete RF init); firmware-local RF init.
+29	Wl_TaskThread = SDK MainTaskRoutine (Marionea WL, TaskMan.c:136). Main thread of the WL driver. Infinite loop: (1) drains the received message queue through OS_ReceiveMessage NOBLOCK -> Wl_ProcessRecvBlock; (2) with WIRELESS|TIMER1 IRQs masked, takes the current priority TaskPri=NextPri; if the queue EnQ[TaskPri] is empty (==TASK_LAST) steps down one level (NextPri++), else removes the head task (Wl_PopTask) and runs it through its pointer TaskTbl[id].pTaskFunc. TaskMan fields: NextPri@0x10, TaskPri@0x12, CurrTaskID@0x14, TaskTbl@0x90 (8-byte entries: NextId@0, Flag@2, pTaskFunc).
+30	Wl_PostTask = SDK AddTask (Marionea WL, TaskMan.c:291). Enqueues task `taskId` into the priority queue `priority`, with WIRELESS|TIMER1 IRQs masked, if its slot TaskTbl[taskId] is free (Flag@+2==TASK_FREE): Flag=RESERVED, NextId=TASK_LAST, links at the tail (updates DeQ then EnQ[priority]), and lowers NextPri when `priority` is higher. When leaving the IDLE priority, sends a NULL message to wake the main thread up.
+31	Wl_PopTask = SDK DeleteTask (Marionea WL, TaskMan.c:362). Removes the head task of the priority queue `priority` (EnQ[priority]), with WIRELESS|TIMER1 IRQs masked: resets its Flag to TASK_FREE and advances EnQ/DeQ (through NextId). Returns the ID of the removed task, or TASK_LAST when the queue was empty.
+32	Wl_WaitAndProcessTask = SDK LowestIdleTask (Marionea WL, TaskMan.c:416). Lowest-priority task (LOWEST_IDLE_TASK_ID): blocks on OS_ReceiveMessage (BLOCK) waiting for a message, processes it (Wl_ProcessRecvBlock), then re-enqueues itself (Wl_PostTask priority 3, task 0xC). This is the thread's resting point when no task is active.
+33	Wl_ProcessRecvBlock = SDK ExecuteMessage (Marionea WL, TaskMan.c:501). If the message is not NULL, enqueues the received request block into the RequestCmd manager (Wl_EnqueueBlock/NewHeapBuf) then schedules the command-processing task (Wl_PostTask priority 2, task 0xB = REQUEST_CMD_TASK_ID).
+34	Wl_EnqueueBlock = SDK AddHeapBuf (Marionea WL, BufMan.c:342). Appends a block at the tail of the manager's linked list, with WIRELESS IRQs masked. Sets Prev=old Tail, Next=NONE(-1), Flag=bufMan.Flag, BufID=HEAPBUF_ID; increments Count. Structures: block = {Prev@0, Next@4, Flag@8, BufID@0xA}; manager = {Head@0, Tail@4, Count@8, Flag@0xA}.
+35	Wl_DequeueBlock = SDK DeleteHeapBuf (Marionea WL, BufMan.c:408). Removes a block from the manager's linked list (handles the Head / Tail / middle cases), decrements Count, resets Flag=NOUSE, with WIRELESS IRQs masked. Returns 0=OK, 1=invalid BufID, 2=block Flag != manager Flag.
+36	Wl_AllocAndEnqueueBlock = SDK AllocateHeapBuf (Marionea WL, BufMan.c:71). Allocates length+sizeof(header) bytes on the WL heap (OS_AllocFromHeap, or an external callback when heapType==EXT), sets BufID + Flag=NOUSE, then enqueues the block (Wl_InsertBlockIntoQueue/NewHeapBuf). Returns the allocated block, or NULL when length==0 or the allocation fails.
+37	Wl_DequeueAndFreeBlock = SDK ReleaseHeapBuf (Marionea WL, BufMan.c:162). Removes the block from its list (Wl_DequeueBlock/DeleteHeapBuf) then frees it on the WL heap (OS_FreeToHeap, or an external callback). Checks BufID first. Returns the removal status (0=OK).
+38	Wl_EnqueueRecvBlockGuarded = SDK MoveHeapBuf (Marionea WL, BufMan.c:238). Moves a block from one manager (fromMan) to another (toMan), with WIRELESS IRQs masked: DeleteHeapBuf(from) then AddHeapBuf(to). Checks BufID. Returns the status (0=OK).
+39	Wl_ProcessRequestCommand = SDK RequestCmdTask (Marionea WL, WlCmdIf.c:263). Task processing the request commands received from the ARM9. Takes the head request block of the RequestCmd manager; if a command is already running returns code 6 (busy). Decodes the command code (@req+0xc), classifies it by category through thresholds, selects the matching dispatch table (cmdTbl) and sets a busy bit (busyFlag). Validates the bounds (code <= category max; sufficient req/cfm lengths); if OK calls the command handler (function pointer, call through r2) and reads its return code: 0x80 = asynchronous in progress (returns without confirming), 0x81 = done (reschedules), otherwise returns the result. Error codes: 3 = out of table, 4 = insufficient size, 0xD = inconsistent labels. Ends by returning the confirmation block (Wl_SendRecvBlockMessage) and, when requests remain, reschedules itself.
+40	Wl_SendRecvBlockMessage = SDK SendMessageToWmDirect (Marionea WL, WlCmdIf.c:564). Forwards a received block to the consumer's message queue (WM on the ARM9 side). If the saturation flag (@wlBase+DAT) is clear, tries OS_SendMessage: success -> moves the block into the ToWM manager (Wl_EnqueueRecvBlockGuarded/MoveHeapBuf); failure -> removes the block (Wl_DequeueBlock). When saturated, re-enqueues the block and schedules a retransmission task (Wl_PostTask task 0x13).
+41	Wl_SetupMacMode = SDK WStart (Marionea WL, WlNic.c:2676). Starts the MAC according to the mode. Reinitialises the state (Wl_ResetMacState), programs the MAC address (ARM9 routine 0230515c), sets the capability flags (@work+0x7c), configures PHY and timing (Wl_ConfigMacPhyByMode + Wl_ConfigTimingByMode), then according to the mode (@work+0xc: 0=PARENT, 1=CHILD, 2=MP, 3=HOTSPOT, 4) programs the beacon/DTIM/retransmission registers and sets the power state (Wl_SetPowerState: ACT=0x40 in PARENT/CHILD, idle=0x20 otherwise). The CHILD mode computes the beacon sync timing by a 64-bit division of the TSF. Several ARM9 routines (0230xxxx) take part in the start-up.
+42	Wl_ResetMacState = SDK WSetDefaultParameters (Marionea WL, WlNic.c:1200). Resets the MAC registers and state to their default values: sets the power state to idle (Wl_SetPowerState 0x20), zeroes the counters/pointers and the control registers, applies the defaults (@config+0xa4/+0x12). Delegates the shared part to ARM9 routines (02305468, 02305358, 0230a398 in CHILD mode, 0230a520, 02304c4c).
+43	Wl_SetPowerState = SDK WSetPowerState (Marionea WL, WlNic.c:1586). Switches the association/power state of the MAC through the WORK_PARAM.STA field (association class: 0=OFF, 0x10=RESET, 0x20=IDLE, 0x40=STA_CLASS3/ACTIVE). Does nothing when STA already equals the target. If the current state was 0x40 (ACTIVE), leaves it first (ARM9 routine 02305358). Targets: 0 -> 02305e30; 0x10 -> 02305e84(0) + Wl_ResetMacState + 02305dc8; 0x40 -> (if Mode==2: 02305d00) then 02305480(100, wake-up delay). Then writes STA. The thunk_EXT_FUN_0230xxxx are ARM9-side routines (shared area / PXI).
+44	Wl_DispatchMacInterrupts = SDK WlIntr (Marionea WL, WlIntr.c:78). MAC interrupt dispatch loop. While (MREG_ISR & MREG_IMR) != 0, handles every active interrupt bit by calling its handler: 0x80 -> Wl_HandleTimingInterrupt (RF wakeup); 0x40 -> Wl_HandleBeaconMatchInterrupt; (beacon) -> Wl_HandleBeaconInterrupt; (TBTT) -> Wl_HandleTbttInterrupt; (active zone end) -> Wl_HandleConnPhaseInterrupt; 0x08 -> Wl_HandleTxEndInterrupt; 0x04 -> Wl_HandleMpTxInterrupt; 0x01 -> Wl_ProcessRxBuffer; 0x30 -> Wl_HandlePreTbttInterrupt; 0x02 -> Wl_HandleRxEndInterrupt; (MP) -> Wl_SendMpReply. On exit sets an acknowledgement bit. ISR = MREG_ISR (0x04808010), IMR = MREG_IMR (0x04808012).
+45	Wl_HandleBeaconInterrupt (beacon bit of the ISR; logic = beacon-lost detection of WlIntrPreTbtt, WlIntr.c:197). Acknowledges the interrupt. In the ACTIVE state (@work+8==0x40) with the BeaconLostTh threshold armed (@+0x7e) and a matching listen interval (@+0x72==@+0x70), increments the missed-beacon counter (@+0x80); when it exceeds the threshold, resets it to 0 and schedules the MLME Beacon-Lost task (Wl_PostTask prio 1, task 0xD). Then puts the power state back to ACTIVE (@+0x10=1).
+46	Wl_HandleTbttInterrupt = SDK WlIntrTbtt (Marionea WL, WlIntr.c:238). TBTT handler (Target Beacon Transmission Time, beacon sync tick). Acknowledges the interrupt (MISR_TBTT) then acts according to the mode (@work+0xc: 1=PARENT, 2=CHILD, 3=HOTSPOT). PARENT: writes the current V_TSF into the beacon (through 023051a4 on the ARM9 side) and advances the ActiveZone. CHILD/HOTSPOT: handles the power-save Wakeup TBTT according to ListenInterval/DTIM, decrements the listen counters (@+0x72/+0x76), detects the frame timeouts (2 queues) and schedules their retransmission (Wl_PostTask task 0xE), then reopens the TX queues (@0xd). Fields: work@+DAT_2a4, config@+DAT_2a8, txCtrl@+DAT_2ac.
+47	Wl_HandleConnPhaseInterrupt = SDK WlIntrActEnd (Marionea WL, WlIntr.c:455). Active-zone-end handler. Acknowledges the interrupt (MISR_ACTEND, writes 0xD) then advances the small connection-phase machine (field @work+0x1a: 1->2, 2->0). In CHILD mode (@+0xc==2) and outside the ACTIVE state (@+8!=0x40), switches off a power register.
+48	Wl_HandlePreTbttInterrupt = SDK WlIntrPreTbtt (Marionea WL, WlIntr.c:173). Pre-TBTT handler (just before the beacon transmission time). Delegates the beacon-lost check to the ARM9 (routine 02305958), acknowledges the interrupt (writes MISR_PRE_TBTT into MREG_ISR) and puts the power state back to ACTIVE (wakeup register = 0x30).
+49	Wl_HandleTxEndInterrupt = SDK WlIntrTxEnd (Marionea WL, WlIntr.c:855). End-of-transmission handler (bit MISR_TXEND). Acknowledges the interrupt (writes 8), switches the antenna according to the retransmission counter, then walks the 3 TX queues (Beacon/MP/Data): for every busy frame whose transmission is confirmed (status bits set and status field==0), clears the busy state, resets a TX register and increments the success counter.
+50	Wl_HandleMpTxInterrupt = SDK WlIntrMpEnd (Marionea WL, WlIntr.c:1054). MultiPoll end-of-transmission handler (bit MISR_MPEND). Acknowledges the interrupt (writes 4). If the MP sequence is running and the expected replies of the children have arrived, closes it; otherwise retries up to a limit (counter > 0xC) before giving up. Then realigns the microsecond counter / TSF for the next MP window (division then ARM9 routine 02304f50).
+51	Wl_HandleRxEndInterrupt = SDK WlIntrRxEnd (Marionea WL, WlIntr.c:1099). End-of-reception handler (bit MISR_RXEND). Acknowledges the interrupt (writes 2). According to the received frame type (rxType): Beacon -> optional TX flush + RX task (Wl_PostTask task 8); Data -> ICV length check + error counting; MP -> circular RX buffer and antenna bitmap handling. For non-data frames, calls Wl_SendMpReply when a reply is required. Special case code 0x12: delegates to the ARM9 routine 02308c50. Ends with the RX processing task (Wl_PostTask task 0xE).
+52	Wl_ProcessRxBuffer = SDK WlIntrRxEndTask (Marionea WL, WlIntrTask.c). Task processing the circular RX buffer (MAC RAM). Loops while the read pointer BNR (@rxCtrl+4) != CUR (MAC write register): for every received frame, reads its header (status, type, length) through Wl_WrapRxBufferOffset, validates type/length, advances the read pointer (rounded to 4 words + circular wrap), rejects and counts invalid frames. On exit, if data remain (Wl_RxCheckPending) wakes the ARM9 up (02304f18) and reschedules the task (Wl_PostTask task 0xF).
+53	Wl_SendMpReply = SDK RxMpFrame / RxMpAckFrame (Marionea WL, RxCtrl.c:321/635). Sends a MultiPoll reply (MP / MP-ACK) when an MP frame is pending (@work+0x3c): if the MAC is ready (bit 0x10), a reply is due (doReply), in mode 3 or 5 and not already running, counts the addressed children (bits of the AID map field), computes the reply size and triggers the transmission on the ARM9 side (02305370). Otherwise schedules the MP task (Wl_PostTask task 0x10).
+54	Wl_HandleTimingInterrupt = SDK WlIntrRfWakeup (Marionea WL, WlIntr.c:557). RF wakeup interrupt handler (bit 0x80 of the ISR). Acknowledges the interrupt (writes 0x80), then if the current mode is in [3..5] and the microsecond counter falls in the window [beacon .. next] (fields @statep+0x58 / +0x30), forces the RF wakeup bit (0x80) in a control register and clears the corresponding mask bit.
+55	Wl_HandleBeaconMatchInterrupt (bit 0x40 of the ISR). Compares the beacon received in the circular RX buffer (walked through Wl_WrapRxBufferOffset) with the expected pattern (fields @work+0x64...), within time windows (MREG microsecond counter). On a complete match of every byte, acknowledges, updates the connection state (@config+0xa6), sets MAC control bits and notifies the ARM9 (routine 02306df4). Exits early when the state/mode does not match or the time window is over.
+56	Wl_FlushTxQueues = SDK ResetTxqPri (Marionea WL, TxCtrl.c:1239 approx). Flushes/reinitialises the transmission queues: closes the MP then the main queue on the MAC side (ARM9 routine 0230a6a4 x2), zeroes the entries whose frame is no longer being transmitted (status==0), and schedules the TX processing tasks (Wl_PostTask task 0xE when a frame remained, then task 0x14).
+57	Wl_PollAndSendMpReply. With WIRELESS IRQs masked: arms a control register, waits (timeout loop ~100) for a MAC status register to change, then sends the MultiPoll reply (Wl_SendMpReply). Used to answer a parent poll in time in MP mode.
+58	Wl_WrapRxBufferOffset = SDK AdjustRingPointer (Marionea WL, WlIntr.c:1177). Wraps an offset inside the circular RX buffer (MAC RAM): if offset >= end of buffer, subtracts the buffer size to restart from the beginning (wrap-around). Returns the corrected offset. Used by the RX and beacon-match handlers to walk the ring.
+59	Wl_RxCheckPending. Tests whether blocks remain to process in the reception queues (RxData @+0x50 and RxManCtrl @+0x64 of the HeapMan) by asking the ARM9 (routine 02306db0 = block counting). Returns 1 when RX data remain, 0 otherwise.
+60	Wl_RxNotifyArm9. Notifies the ARM9 that received data are available: if the RX block counter (@config+DAT) is non-zero, calls 02309fd0; if status bits (mask 0x7f>>6) are set, calls 023079d4. Both routines are on the ARM9 side (shared area / PXI).
+61	Wl_ConfigMacPhyByMode (MAC/PHY register configuration per mode; equivalent to the setup of the macInitRegs table, see WlNic.c:64). Zeroes the MAC/PHY register block (0xB4 bytes) then loads it according to the current mode (@config+0xc: 0..3). Programs for every mode the retransmission thresholds, the preamble type, the basic rates and various control registers from constants; mode 1 (CHILD) additionally notifies the ARM9 (0230a0b4).
+62	Wl_ConfigTimingByMode (MAC timing register configuration per mode; equivalent to the setup of macTimingRegs, see WlNic.c:103). Zeroes the timing block (0x50 bytes) then picks a reference period according to the current mode (0..3), derives the half-periods and writes them into the timing registers (beacon period, pre-TBTT, TXPE/TXDELAY/RXDELAY and associated counters).
+63	ARM7 IRQ handler (dispatcher). Installed by arm7_boot_entry at 0x0380FFFC. If IME(0x04000208)==0 returns. pending = IE(0x04000210) & IF(0x04000214); isolates the lowest bit, acknowledges it in IF, then calls the handler from the pointer table at DAT_037fd828 (indexed by IRQ number).
+64	OS_SetIrqFunction(intrBit, function) (NitroSDK os_interrupt.c): for every set bit of intrBit (0..24), registers the handler. DMA (i 8-11) and some factors -> OSi_IrqCallbackInfo (DAT_037fdb80, 0xc-byte entries: func/enable/count); otherwise the simple OS_IRQTable (DAT_037fdb88). Dispatched by arm7_irq_handler.
+65	boot_SpinWaitDispatch -- Cooperative wait: indirect call of the dispatch handler (pumps the queue while waiting for a lock/event).
+66	boot_IpcRegisterHandlerEnter(id) -- Registers an IPC handler (id) through an indirect SDK routine (critical section entry).
+67	boot_IpcRegisterHandlerExit(id) -- Unregisters an IPC handler (id) through an indirect SDK routine (critical section exit).
+68	boot_InitMsgQueueOnce -- Initialises the IPC message queue once (flag-guarded): waits for the ready state (0x7F) by pumping boot_SpinWaitDispatch, then arms the queue fields.
+69	OS_CreateThread(OSThread* thread, void(*func)(void*), void* arg, void* stack, u32 stackSize, u32 prio). Confirmed by exact match with NitroSDK os_thread.c. OSThread layout: +0x48=state, +0x50=id, +0x54=priority, +0x68=stackTop, +0x6c=stackBottom, +0x70=stackWarningOffset. Globals: DAT_037fe054=OSi_ThreadInfo.entry[], DAT_037fe058=STACK_CHECKNUM_BOTTOM. Helpers: OSi_SearchFreeEntry (free slot, <0 when full), OSi_InsertThreadToList. Under the OS_DisableInterrupts/RestoreInterrupts critical section.
+70	thread_system_init (singleton through DAT_037fe108): initialises the scheduler. Builds the TCB of the initial/idle thread (stack +0x68/+0x6c, state, priority +0x54=0x10), initialises the thread list (head DAT_037fe138, 0x10 slots). Called by arm7_init_subsystems.
+71	OSi_InsertAlarm (NitroSDK os_alarm.c): inserts an OSAlarm into the queue (DAT_037fec18 = head/tail) sorted by firing time (alarm+0xc = fireTime). Computes fireTime through OS_GetTick + periodic alignment (thunk_FUN_0380494c/03804b54 = 64-bit math). Links: +0x14=next, +0x18=prev. When inserted at the head, arms the hardware timer through FUN_037fec78 (~OSi_SetTimer).
+72	OS_CreateAlarm(OSAlarm* alarm) (NitroSDK os_alarm.c): alarm->handler=0 (offset 0), alarm->tag=0 (offset 8). Initialises an alarm before OS_SetPeriodicAlarm. OSAlarm layout: +0 handler, +8 tag, +0xc fire (64-bit), +0x14 next, +0x18 prev.
+73	OSi_SetTimer (NitroSDK os_alarm.c, static): programs the alarm hardware timer for the next deadline. time=OS_GetTick(); delta = alarm->fire(+0xc/+0x10) - time; writes the counter (DAT_037fece0) and the control 0xc1 = OSi_ALARM_TIMERCONTROL (enable|IRQ|prescaler 64). Called by OSi_InsertAlarm when the alarm becomes the queue head.
+74	(NitroSDK os_alarm.c): alarm->handler=0 (offset 0), alarm->tag=0 (offset 8). Initialises an alarm before OS_SetPeriodicAlarm. OSAlarm layout: +0 handler, +8 tag, +0xc fire (64-bit), +0x14 next, +0x18 prev.  [src: os_alarm.c]
+75	: inserts an OSAlarm into the queue (DAT_037fec18 = head/tail) sorted by firing time (alarm+0xc = fireTime). Computes fireTime through OS_GetTick + periodic alignment (thunk_FUN_0380494c/03804b54 = 64-bit math). Links: +0x14=next, +0x18=prev. When inserted at the head, arms the hardware timer through FUN_037fec78 (~OSi_SetTimer).  [src: os_alarm.c]
+76	OS_WaitIrq(BOOL clear, OSIrqMask mask) (NitroSDK os_interrupt.c). Waits for a bit of 'mask' to be set in OSi_IrqCheckFlag (DAT_037ff1c4, set by arm7_irq_handler). If clear, clears the bits first. Loop: while (mask & checkFlag)==0 -> OS_Halt (FUN_038048ee, SWI 6) then re-checks. Bracketed by OS_DisableInterrupts/RestoreInterrupts. DAT_037ff1c0 = 'irq processing' flag. Used by the arm7_main service loop.
+77	boot_WaitByLoopScaled(cycles) -- Calibrated wait: delegates to the hardware wait routine with cycles/4 (>> 2).
+78	16-bit memory fill (SDK MI).
+79	32-bit memory fill (SDK MI).
+80	32-bit memory copy (SDK MI).
+81	Byte memory fill (SDK MI).
+82	InitPXI. Registers the PXI receive callback of the sound subsystem on tag 7 (indirect call of PXI_SetFifoRecvCallback(7, callback)). The callback processes the sound commands / alarms received from the ARM9 through the IPC FIFO.
+83	Sends one word on the PXI FIFO (ARM7<->ARM9 IPC).
+84	register_handler(id, fn): stores the pointer fn in slot 'id' of the table DAT_03801ffc, and sets (fn!=0) or clears (fn==0) bit 'id' of the enable mask (DAT_03802000+DAT_03802004). Bracketed by a critical section (IRQ off/on through thunk_FUN_037ff104/118). Used by every subsystem init of arm7_main.
+85	RTC driver (real-time clock): return result.
+86	RTC_Init (NitroSDK): ARM7 RTC subsystem init. Registers the PXI callback tag 5=RTC (DAT_038025dc), creates a service thread and arms a periodic alarm (OS_SetPeriodicAlarm). The RTC sits on the dedicated bus 0x04000138 (see rtc_transaction), separate from the SPI bus.
+87	rtc_transaction(cmd, addr, data, len): RTC access by bit-banging the bus 0x04000138 (RTC Realtime Clock Bus, GBATEK). rtc_bus_strobe() for the strobe, FUN_03802b68 sends cmd+addr, then cmd 6 = write (FUN_03802bd8) / cmd 0x86 = read (FUN_03802c68). NB: formerly misnamed spi_transaction (this is the RTC, not generic SPI).
+88	RTC driver (real-time clock): change alarm format12to24.
+89	RTC driver (real-time clock): change alarm format24to12.
+90	RTC driver (real-time clock): write raw free.
+91	RTC driver (real-time clock): read raw free.
+92	RTC driver (real-time clock): write raw adjust.
+93	RTC driver (real-time clock): read raw adjust.
+94	RTC driver (real-time clock): write raw status2.
+95	RTC driver (real-time clock): read raw status2.
+96	RTC driver (real-time clock): write raw status1.
+97	RTC driver (real-time clock): read raw status1.
+98	RTC driver (real-time clock): read raw alarm2.
+99	RTC driver (real-time clock): write raw alarm1.
+100	RTC driver (real-time clock): read raw alarm1.
+101	RTC driver (real-time clock): write raw date time.
+102	RTC driver (real-time clock): read raw date time.
+103	RTC driver (real-time clock): set hour format.
+104	SPI driver (flash/NVRAM): pxi recv dispatch.
+105	SPI driver (flash/NVRAM): send command to thread.
+106	Touch-panel driver (TP): notify command done.
+107	SPI driver (flash/NVRAM): set device busy.
+108	NVRAM driver (SPI flash): notify command done.
+109	NVRAM driver (SPI flash): lock device.
+110	SPI_Init (NitroSDK): ARM7 SPI bus init. Singleton (DAT_03803014). Registers a shared PXI callback (DAT_0380301c) for the 3 devices of the SPI bus: PXI tags 6=TOUCHPANEL, 8=PM (power management), 4=NVRAM (firmware flash). Creates the context (table 0x10 x 0x18) and a service thread (OS_CreateThread through FUN_037fdfcc->...). See include/nitro/spi.
+111	Touch-panel driver (TP): cmd setup stability.
+112	NVRAM driver (SPI flash): cmd read status.
+113	Touch-panel driver (TP): execute process.
+114	Touch-panel driver (TP): analyze command.
+115	Touch-panel driver (TP): exec sampling.
+116	Touch-panel driver (TP): detect pos.
+117	Ready to write when WIP(bit0)=0 AND WEL(bit1)=0 in the status register.  [src: nvram.c]
+118	Ready to read when WIP(bit0)=0.  [src: nvram.c]
+119	Executes an NVRAM command when the SPI device is free; otherwise returns a "busy" result. Dispatches on the command code (field +4 of the context).  [src: nvram.c]
+120	Parser of the NVRAM PXI commands coming from the ARM9: accumulates the words of the message, and on the last word decodes the command (READ_STATUS/READ_ID/READ/ PAGE_WRITE/PAGE_ERASE), checks the flash address bounds, then posts the command to the NVRAM thread (device 1).  [src: nvram.c]
+121	clears the command table (16 u16).  [src: nvram.c]
+122	NVRAM driver (SPI flash): software reset.
+123	RDID command (0x9F): reads 2 identifier bytes into buf[0..1].  [src: nvram.c]
+124	NVRAM driver (SPI flash): chip erase.
+125	PE command (0xDB) + 3 address bytes (24 bits, masked by the geometry).  [src: nvram.c]
+126	PW command (0x0A) + 3 address bytes. Truncates the write at the page boundary (the flash does not wrap on write).  [src: spi.c]
+127	SPI driver (flash/NVRAM): nvram read status.
+128	WRDI command (0x04). NB: the Ghidra decompilation of this function is corrupted ("unreachable" blocks, in_lr artefacts / invalid pointer arithmetic). The clear intent is reconstructed from the flash protocol: a plain WRDI. To re-validate if a hardware trace becomes available.  [src: spi.c]
+129	SPI driver (flash/NVRAM): nvram write enable.
+130	Executes a PMIC command when the SPI bus is free, otherwise returns "busy".  [src: pm.c]
+131	PXI FIFO receive callback: accumulates the words of the message into a buffer, and on the last word decodes the PM command (0x60..0x67) then posts it to the SPI thread (device 3). Returns "busy" when the thread queue is full.  [src: pm.c]
+132	clears the state + the command table.  [src: pm.c]
+133	Composes a PXI word (code + 2 fields) and sends it through the PXI routine.  [src: pm.c]
+134	Power-management driver (PMIC): set control bits.
+135	Power-management driver (PMIC): write register.
+136	Asserts/releases the PMIC chip select (HOLD bit of SPICNT).  [src: pm.c]
+137	Level 1..3 -> combination of backlight bits of the control register.  [src: pm.c]
+138	Sleep sequence: switches backlight/sound off, arms the wake-up sources according to g_pmSleepWakeMask, SVC_Sleep, then restores on wake-up.  [src: pm.c]
+139	Power-management driver (PMIC): get ledpattern.
+140	boot_SystemCmd66_SetState(state) -- PXI command 0x66 (backlight/LED): if state < 0x10, stores the state and resets the sub-counter to 0.
+141	boot_SystemCmd66_SendState -- PXI command 0x66 (backlight/LED): computes the current state (fixed if index < 4, otherwise a blink pattern through a 12-byte table and 64-bit arithmetic) and sends it to the SPI thread (Spi_SendCommandToThread) only when it changed.
+142	boot_AllocSlotAndInitBuffer -- Zeroes a buffer (SVC_CpuSet) then allocates a slot from the 64-bit bitmap (OSi_AllocFromBitmap64) and writes it into field +2 of the buffer.
+143	boot_InitBufferOnce -- Initialises the buffer once (flag-guarded) through boot_AllocSlotAndInitBuffer.
+144	SVC_SetSoundBias -- BIOS stub SWI 0x08 (r0=1): gradual rise of the sound bias to 0x200.
+145	SVC_ResetSoundBias -- BIOS stub SWI 0x08 (r0=0): gradual fall of the sound bias to 0.
+146	BIOS stub SWI 0x0B (CpuSet): memory copy/fill.
+147	SVC_CpuSetFast -- BIOS stub SWI 0x0C: fast memory copy/fill (32-byte blocks).
+148	SVC_GetPitchTable -- BIOS stub SWI 0x1B: sound pitch (frequency) table, NDS7.
+149	SVC_GetVolumeTable -- BIOS stub SWI 0x1C: sound volume table, NDS7.
+150	Compiler helper: 32-bit unsigned division (no check of a zero divisor).
+151	boot_zero_state_blocks -- Zeroes two state blocks (globals @ 0x03807A78 and @ 0x03807A7C: the second over 6 fields +0x04..+0x14).
+152	boot_SpinWaitWhileFlagNonZero -- Safety: if a pointed flag is non-zero, loops forever (the firmware only leaves on a hardware reset).
+153	boot_GetGlobal_3807a78 -- Accessor: returns the pointer of the global @ 0x03807A78.
+154	boot_GetGlobal_3807a7c -- Accessor: returns the pointer of the global @ 0x03807A7C.
+155	SDK: calc_NextCRC(u8 data, u16 total) — WlNic.c:4585. Nibble-wise CRC (16-entry table). Identified by source match.
+156	Internal helper of FLASH_Read: reads one byte at a possibly odd address from a u16 buffer. (Behavioural name — exact SDK symbol not confirmed.)
+157	SDK: InitBaseBand(void) — WlNic.c:3388. Writes the 0x69 BBP registers from the init table in flash (FLASH_Read + BBP_Write).
+158	SDK: InitMac(void) — WlNic.c:3333. Writes the macInitRegs[] table (0x19 address/value pairs) into MAC_REG_BASE. The EMU_MACREG block (copy) is compiled out of the firmware. Identified by source match.
+159	SDK: CalcBbpCRC(void) — WlNic.c. Reads the 0x69 BBP values in flash and accumulates a CRC through calc_NextCRC.
+160	SDK: RF_Write(u32 data) — WlNic.c:3116. data->MREG_RF_DAT, data>>16->MREG_RF_CMD, then WaitLoop_RfAccess (indirect call). Identified by source match.
+161	SDK: BBP_Write(u32 adrs, u32 data) — WlNic.c (Mitsumi WL Marionea driver). data->MREG_BBP_WDAT, adrs|WRITE->MREG_BBP_CMD, waits WaitLoop_BbpAccess. Identified by source match.
+162	SDK: BBP_Read(u32 adrs) — WlNic.c. adrs|READ->MREG_BBP_CMD, waits, returns MREG_BBP_RDAT. Identified by source match.
+163	SDK: WaitLoop_BbpAccess() — WaitLoop.c. BBP access wait loop, called by BBP_Read/BBP_Write.
+164	SDK: FLASH_Read(u32 adrs, u32 size, u8* pBuf) — Flash.c:128. Reads size bytes from the flash mirror in RAM (offset -0x2a = FLASH_ADRS). Identified by source match.

@@ -1,0 +1,16 @@
+0232690c	led_resume	rumble_pattern_resume	Resumes the paused Rumble Pak vibration pattern.
+0232691c	led_pause	rumble_pattern_pause	Pauses the Rumble Pak vibration pattern (motor off).
+02326934	led_stop	rumble_pattern_stop	Stops the Rumble Pak vibration pattern.
+0232694c	led_start	rumble_pattern_start	Starts a Rumble Pak vibration pattern (32 one-bit steps, once or repeated).
+0232699c	led_update	rumble_pattern_update	Per-frame step of the Rumble Pak vibration pattern.
+02326a10	led_init	rumble_pattern_init	Initialises the vibration pattern state and the Rumble Pak access.
+02326458	name_obj_draw	logo_obj_draw	Draws the card's Nintendo logo OBJ on the start-up screen.
+023264ec	name_obj_load	logo_obj_load	Decodes the card's Nintendo logo (ROM header +0xC0) into OBJ characters.
+0232865c	name_decode	logo_decode	Decodes the compressed Nintendo logo of the card header (Huffman, 16-bit difference filter, bit unpacking).
+023286b4	name_stream_init	logo_stream_init	Stream callback of the logo Huffman decoding: open.
+023286b8	name_stream_read_byte	logo_stream_read_byte	Stream callback of the logo Huffman decoding: read one byte.
+023286bc	name_stream_close	logo_stream_close	Stream callback of the logo Huffman decoding: close.
+023286c0	name_stream_read_word	logo_stream_read_word	Stream callback of the logo Huffman decoding: read one word.
+023286dc	name_decode_chars	logo_decode_chars	Decodes the card logo bitmap into bits-per-dot OBJ characters.
+02325760	boot_info_check_menu	boot_info_check_agb_start	Decides whether the GBA cartridge is started at once (no menu).
+02325734	get_console_info	boot_info_get	Boot information (keys, settings and cards at power-on).

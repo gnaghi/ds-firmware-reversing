@@ -1,0 +1,66 @@
+#---------------------------------------------------------------------------------
+# nioufw - Open source Nintendo DS firmware reimplementation
+#
+# ARM7 boot (Part 2) : reconstruction + clean-room runtime (src/arm7/rt)
+# Toolchain : devkitARM (arm7tdmi, ARMv4T). No link target yet:
+# `check` compiles all objects (the linker script / crt0 will come later).
+#---------------------------------------------------------------------------------
+
+ifeq ($(strip $(DEVKITARM)),)
+$(error "Please set DEVKITARM in your environment. export DEVKITARM=/c/devkitPro/devkitARM")
+endif
+
+PREFIX      := $(DEVKITARM)/bin/arm-none-eabi-
+CC          := $(PREFIX)gcc
+AS          := $(PREFIX)gcc
+
+TOPDIR      := $(CURDIR)
+BUILD       := build/arm7
+
+# GCC/as need a writable temporary directory (defaults to C:\WINDOWS
+# on this environment -> denied). Point it to the build directory.
+export TMPDIR := $(TOPDIR)/$(BUILD)
+export TMP    := $(TOPDIR)/$(BUILD)
+export TEMP   := $(TOPDIR)/$(BUILD)
+SOURCES     := arm7/boot arm7/rt
+INCLUDES    := arm7/include
+
+CFILES      := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.c))
+SFILES      := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.s))
+
+ARCH        := -mthumb -mthumb-interwork -mcpu=arm7tdmi
+INCLUDE     := $(foreach dir,$(INCLUDES),-I$(TOPDIR)/$(dir))
+
+# TVOUT=1 : enables the DS-Lite TV video output (docs/analysis/tvout_patch_analysis.md)
+TVOUT       ?= 0
+
+CFLAGS      := -g -Wall -Wextra -O2 -pipe -ffunction-sections -fdata-sections \
+               -fomit-frame-pointer $(ARCH) $(INCLUDE) -DARM7 -DNIOUFW_TVOUT=$(TVOUT)
+ASFLAGS     := -g $(ARCH) -x assembler-with-cpp
+
+OFILES      := $(addprefix $(BUILD)/,$(notdir $(CFILES:.c=.o) $(SFILES:.s=.o)))
+
+VPATH       := $(SOURCES)
+
+.PHONY: all check clean info
+
+all: check
+
+check: $(BUILD) $(OFILES)
+	@echo "== ARM7 : $(words $(OFILES)) objects compiled without NitroSDK =="
+
+$(BUILD):
+	@mkdir -p $(BUILD)
+
+$(BUILD)/%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD)/%.o: %.s
+	$(AS) $(ASFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BUILD)
+
+info:
+	@echo "CFILES: $(CFILES)"
+	@echo "SFILES: $(SFILES)"

@@ -1,0 +1,7 @@
+0380216c	RtcInitialize	RtcInitialize	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+038021bc	RtcPollingAlarm	RtcPollingAlarm	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+038021cc	RtcPollingThread	RtcPollingThread	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+03802268	RtcThread	RtcThread	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+0380245c	RtcReturnResult	RtcReturnResult	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+03802484	RtcPxiCallback	RtcPxiCallback	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]
+03802538	RTC_Init	RTC_Init	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/librtc_sp/control.c (NitroSDK 3.2 adapted to the 2.0 RTC library) with mwccarm 1.2/base (2026-09-24) [match]

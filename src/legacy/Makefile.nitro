@@ -1,0 +1,49 @@
+#! make -f
+#----------------------------------------------------------------------------
+# nioufw - Open source reimplementation of the Nintendo DS firmware
+# NitroSDK build  (OFFICIAL TARGET of the project)
+#
+# Since the firmware is NitroSDK code, the faithful reconstruction is built
+# with the official SDK (and not libnds/devkitARM — see the legacy Makefile).
+#
+# PREREQUISITES (NOT present on the current dev machine):
+#   - NITROSDK_ROOT defined     -> NitroSDK root
+#       export NITROSDK_ROOT=/d/projets/programmation/DS/sdk/NitroSDK
+#   - CodeWarrior for NINTENDO DS V1.2 (mwccarm.exe / mwasmarm.exe / mwldarm.exe)
+#       expected path: "C:/Program Files/Metrowerks/CW for NINTENDO DS V1.2"
+#       (see build/buildtools/commondefs.cctype.CW : CWFOLDER_NITRO)
+#
+#   ⚠️ As long as CodeWarrior is not installed, this Makefile CANNOT be
+#      built/verified. It is provided ready to use for that toolchain.
+#
+# Scope: ARM9 (Part 3). The ARM7 (Parts 2/4, reversing in progress) will be
+# added in a dedicated subdirectory, then linked into a complete .srl ROM
+# (a complete NitroSDK build = ARM9 makefile + ARM7 makefile + link).
+#----------------------------------------------------------------------------
+
+SUBDIRS		=
+
+# Reimplemented sources. Deliberately excludes the *_decomp.c files
+# (raw reference decompilation, not intended for the build).
+SRCS		=	gui_main.c gui_hw.c				\
+			screen_menu.c screen_settings.c screen_language.c	\
+			screen_theme.c screen_calib.c screen_nickname.c	\
+			screen_message.c screen_alarm.c screen_clock.c	\
+			screen_birthday.c screen_gba.c screen_splash.c	\
+			screen_dslite.c keyboard.c text.c anim.c		\
+			event_queue.c palette_anim.c heap.c
+
+# The sources live under arm9/source/; VPATH lets make find them.
+VPATH		+=	arm9/source
+
+TARGET_BIN	=	nioufw.srl
+
+# Project headers + NitroSDK headers (<nitro.h>) once the ARM9 is
+# realigned on the SDK (progressive replacement of the bios_* stubs).
+INCDIR		+=	include
+
+include	$(NITROSDK_ROOT)/build/buildtools/commondefs
+
+do-build:		$(TARGETS)
+
+include	$(NITROSDK_ROOT)/build/buildtools/modulerules

@@ -1,0 +1,6 @@
+023233ec	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_dialog.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+02325840	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_info.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+02324c70	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_font_init.c with mwccarm 1.2/base -opt space -O2 (2026-10-03) [match]
+023244d4	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_draw.c with mwccarm 1.2/base -opt space (2026-10-03) [match]
+02328e84	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_font.c with mwccarm 1.2/base -opt speed (2026-10-03) [match]
+02328da0	-	MATCH: recompiled byte-exact from src/match/arm9boot/user/boot_font.c with mwccarm 1.2/base -opt speed (2026-10-03) [match]

@@ -1,0 +1,2 @@
+0232e60c	SNDi_IncAlarmId	SNDi_IncAlarmId	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libsnd/snd_alarm.c with mwccarm 2.0 build 56 (2004) (2026-10-02) [match]
+0232e5e4	SNDi_SetAlarmHandler	SNDi_SetAlarmHandler	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libsnd/snd_alarm.c with mwccarm 2.0 build 56 (2004) (2026-10-02) [match]

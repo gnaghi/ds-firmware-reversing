@@ -1,0 +1,18 @@
+# Behavioural checks of the ARM9 boot sound library sources (NitroSDK 3.0 sources, exact in the firmware
+# only through the prebuilt NITRO SDK 2.0RC3 object): emucheck.py arguments, one test per line.
+# Run: python tools/match/emusuite.py tools/match/emucheck_snd.txt
+# Pre: SND_CommandInit 0x0232E500; stub: PXI_IsCallbackReady 0x0232E8EC (ARM7 side).
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c InitPXI --ret none --trials 2 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c AllocCommand --trials 5 --pre 0x0232e500 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_CountReservedCommand --trials 3 --pre 0x0232e500 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_CountFreeCommand --trials 3 --pre 0x0232e500 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_GetCurrentCommandTag --trials 3 --pre 0x0232e500 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_AllocCommand --trials 6 --pre 0x0232e500 --stub 0x0232e8ec:1 --args int:0:0
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_PushCommand --ret none --trials 6 --pre 0x0232e500 --stub 0x0232e8ec:1 --args zbuf:24
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_FlushCommand --trials 6 --pre 0x0232e500 --stub 0x0232e8ec:1 --args int:0:0
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_command.c SND_RecvCommandReply --trials 6 --pre 0x0232e500 --stub 0x0232e8ec:1 --args int:0:0
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_main.c SND_Init --ret none --trials 2 --stub 0x0232e8ec:1
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_work.c SNDi_GetFinishedCommandTag --trials 10 --pre 0x0232e500 --stub 0x0232e8ec:1 --rand 0x02356F00:0x200
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_work.c SND_GetChannelStatus --trials 10 --pre 0x0232e500 --stub 0x0232e8ec:1 --rand 0x02356F00:0x200
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_work.c SND_GetPlayerStatus --trials 10 --pre 0x0232e500 --stub 0x0232e8ec:1 --rand 0x02356F00:0x200
+--part arm9boot src/match/arm9boot/sdk/libsnd/snd_bank.c SND_AssignWaveArc --ret none --trials 10 --args zbuf:0x80,int:0:3,zbuf:0x40

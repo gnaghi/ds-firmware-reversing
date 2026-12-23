@@ -1,0 +1,3 @@
+03800e64	CloseTrack	CloseTrack	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libsnd_sp/snd_seq.c with mwccarm 2.0 build 56 (2026-10-02) (old form: release only, NIOUFW_SND_OLD) [previous Ghidra name: SndSeqTrackStopChannel] [match]
+03800f48	InitPlayer	InitPlayer	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libsnd_sp/snd_seq.c with mwccarm 2.0 build 56 (2026-10-02) (tempo_counter starts at 0, NIOUFW_SND_OLD) [match]
+0380052c	PlayerSeqMain	PlayerSeqMain	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libsnd_sp/snd_seq.c with mwccarm 2.0 build 56 (2026-10-02) (TrackSeqMain(track, player), NIOUFW_SND_OLD) [match]

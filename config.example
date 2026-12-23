@@ -1,0 +1,4 @@
+# Copy to config.env, adapt, then run `. ./config.env` in the shell that runs the tools.
+export DS_DUMP_DIR="$PWD/dump/dumped"          # decompressed parts, see dump/README.md
+export NIOUFW_SDKDIR="$PWD/../sdk"             # mwccarm (CodeWarrior) and the SDK trees
+export DEVKITARM=/opt/devkitpro/devkitARM      # objdump, nm, readelf

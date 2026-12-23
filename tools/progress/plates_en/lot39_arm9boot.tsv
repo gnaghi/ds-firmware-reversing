@@ -1,0 +1,5 @@
+0232f128	PM_GetBattery	PM_GetBattery	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi/pm.c with mwccarm 1.2/base (2026-10-02) (older PM library, NIOUFW_PM_OLD: VDET bit masked; was wrongly named PM_GetAmpGain) [match]
+0232efbc	PMi_SetLCDPower	PMi_SetLCDPower	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi/pm.c with mwccarm 1.2/base (2026-10-02) (older PM library, NIOUFW_PM_OLD: no LED_NONE test) [match]
+0232f040	PM_GoSleepMode	PM_GoSleepMode	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi/pm.c with mwccarm 1.2/base (2026-10-02) (older PM library, NIOUFW_PM_OLD: no callbacks, no backlight/GX save, no multiboot test) [match]
+0232edc0	TP_SetCalibrateParam	TP_SetCalibrateParam	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi/tp.c with mwccarm 1.2/base (2026-10-02) (older TP library, NIOUFW_TP_OLD: no NULL/zero checks) [match]
+0232eeb4	TPi_TpCallback	TPi_TpCallback	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi/tp.c with mwccarm 1.2/base (2026-10-02) (older TP library, NIOUFW_TP_OLD: no auto-sampling notification) [match]

@@ -1,0 +1,7 @@
+037fa800	_start	_start	0	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/crt0/crt0.c (NitroSDK 3.2 crt0 in its older form, SDK_VERSION_MAJOR < 3) with mwccarm 1.2/base (2026-09-23) [match]
+037fa8b8	do_autoload	do_autoload	0	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/crt0/crt0.c (NitroSDK 3.2 crt0 in its older form, SDK_VERSION_MAJOR < 3) with mwccarm 1.2/base (2026-09-23) [match]
+037fa928	_start_AutoloadDoneCallback	_start_AutoloadDoneCallback	0	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/crt0/crt0.c (NitroSDK 3.2 crt0 in its older form, SDK_VERSION_MAJOR < 3) with mwccarm 1.2/base (2026-09-23) [match]
+037fa968	NitroSpStartUp	NitroSpStartUp	0	MATCH: recompiled byte-exact from src/match/arm7boot/sdk/crt0/crt0.c (NitroSDK 3.2 crt0 in its older form, SDK_VERSION_MAJOR < 3) with mwccarm 1.2/base (2026-09-23) [match]
+037fad68	NitroSpMain	NitroSpMain	1	Renamed 2026-09-23 (was arm7_main): the function crt0 _start jumps to (ldr r1, =NitroSpMain; bx r1). Reconstructed in src/match/arm7boot/user/boot_main.c. [renamed]
+03804fc4	_fp_init	_fp_init	0	Renamed 2026-09-23 (was boot_zero_state_blocks): called by crt0 _start in the _fp_init slot (MSL runtime floating-point environment init). [renamed]
+0380509c	__call_static_initializers	__call_static_initializers	1	Renamed 2026-09-23 (was boot_SpinWaitWhileFlagNonZero): called by crt0 _start in the __call_static_initializers slot (runtime static constructors). [renamed]

@@ -1,0 +1,2 @@
+# Sources keep their exact bytes (old encodings, CRLF)
+* -text

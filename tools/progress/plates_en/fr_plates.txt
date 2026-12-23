@@ -1,0 +1,221 @@
+2	arm7boot	Runtime systeme (NitroSDK OS) : set irq mask.
+2	arm7boot	Runtime systeme (NitroSDK OS) : cancel alarm.
+2	arm7boot	Runtime systeme (NitroSDK OS) : set periodic alarm.
+2	arm7boot	Runtime systeme (NitroSDK OS) : restore interrupts.
+1	arm7boot	arm7_boot_entry -- Reset handler / crt0 (ARM). IME=0, clear de la zone pile/BSS [base..top[ (base clampee a 0x03800000), copie .data + clear .bss (boot_init_data_segments), detection du mirroir RAM 2 Mo, installe arm7_irq_handler @ 0x0380FFFC, RAZ des blocs d'etat, puis saut THUMB vers arm7_main.
+1	arm7boot	boot_init_data_segments -- Initialise les segments C : parcourt une table d'entrees {dest, copyLen, zeroLen} (copie les donnees initialisees depuis src, puis met la queue a zero), enfin zero du segment BSS principal [bssStart..bssEnd[.
+1	arm7boot	boot_detect_ram_mirror -- Detecte si la WRAM est mirroree sur 2 Mo : ecrit 0 puis 1 a la sonde et relit a (sonde - 2 Mo) ; si la valeur se recopie -> resultat 1 (mirroree), sinon 2 (non). Resultat ecrit a l'adresse de sonde.
+1	arm7boot	boot_stub_empty -- Stub vide (aucune operation ; emplacement conserve dans la sequence de boot).
+1	arm7boot	boot_ComputeSyncSeed(a,b,c,d) -- Pose les graines de synchronisation IPC. Un appel BIOS (SWI 0x1D) fournit une graine materielle combinee par XOR aux arguments pour remplir 3 mots de synchro. Role exact du SWI 0x1D a confirmer.
+1	arm7boot	boot_SyncJumpThread -- Barriere de synchro : publie l'etat 10, attend l'acquittement (== 200) en boucle, puis appelle la fonction cible indirecte.
+1	arm7boot	boot_Arm7Finalize -- Purge l'etat materiel avant transfert : clear de zones RAM (SVC_CpuSetFast), arret des 4 canaux DMA (MIi_StopDmaChannel), RAZ de registres, puis masquage total des IRQ (OS_SetIrqMask(0xFFFFFFFF)).
+1	arm7boot	boot_LoadArm9Parts -- Charge les 2 blocs ARM9 depuis la flash (offsets en mots de 8 octets) via le thread NVRAM (Nvram_PostCommandAndWakeup), chaine le bloc 1 apres le header copie (copyLen = header[+0xC]), publie les bornes de destination puis leve un flag de statut.
+1	arm7boot	boot_LoadGuiPart -- Charge la part GUI depuis la flash (offset en mots de 8 octets lu dans le header +0x16) via le thread NVRAM, puis leve le flag de statut correspondant.
+1	arm7boot	Lit les 0x2C octets du header firmware (offset flash 0) via le thread NVRAM, puis publie l'offset des settings utilisateur (header[0x20] * 8).  [src: nvram.c]
+1	arm7boot	boot_ClearUnusedRam -- Met a zero (SVC_CpuSetFast) les deux plages de RAM laissees libres de part et d'autre du code charge (basse : [loBeg..loEnd[ ; haute : [loEnd+gap..hiEnd[).
+1	arm7boot	Remplit le bloc de commande (flag + 4 args) et reveille le thread NVRAM.  [src: nvram.c]
+1	arm7boot	Thread worker : execute la commande postee (lecture flash), puis dort.  [src: nvram.c]
+1	arm7boot	arm7boot (Part 2) -- user/pm.c [CODE FIRMWARE UTILISATEUR (a RECONSTRUIRE)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: pm.c]
+1	arm7boot	boot_SetStatusFlag(flags) -- OR atomique de `flags` dans le mot de statut de boot, sous verrou OS_LockByWord(0xAE)/OS_UnlockByWord. Sert a publier l'avancement du chargement (parts ARM9/GUI) vers l'ARM9.
+1	arm7boot	arm7_main (THUMB) -- Point d'entree principal ARM7, saute depuis arm7_boot_entry. Trois phases. (1) INIT : efface la RAM d'etat, alimente l'ampli son (Pm_SetControlBits + SVC_SetSoundBias 0x10), init des registres d'etat RTC (rtc_init_status_regs) et des sous-systemes (arm7_init_subsystems), init IPC precoce (0380f618), calibration WiFi (wifi_load_calibration), arena id 8 + tick periodique, SPI_Init(2)/SND_Init(3)/RTC_Init(8), cree le thread de service (OS_CreateThread prio 0xE), pose les graines de synchro (boot_ComputeSyncSeed), installe les handlers d'IRQ + les active, lit le header firmware (boot_ReadFirmwareHeader) et charge la part GUI (boot_LoadGuiPart). (2) BOUCLE DE SERVICE : machine a etats sur syncCtx->state (@+0x24) cadencee par OS_WaitIrq : 3=RUN (surveille les flags IPC -> passe en STEP ou IDLE), 4=STEP (execute une etape via pointeur ; retour -2 => IDLE + flag de statut), 5=charge les parts ARM9 puis DONE, 2/7=IDLE (applique l'etat differe), 6=STOP (sort), 8=RESET (notifie l'ARM9 023002ec), 9=SLEEP (SVC_ResetSoundBias + attente + reveil). Tourne tant que *DAT_037fafd0 != 7. (3) ARRET : coupe le flag run, masque toutes les IRQ, hook pre-halt (037f8148), purge materielle (boot_Arm7Finalize), ecriture finale.
+1	arm7boot	wifi_load_calibration. Orchestration du chargement de la calibration WiFi depuis la flash. Verifie d'abord la CRC16 des donnees de calibration (verify_wifi_cal_crc ; offsets firmware 0x2A checksum / 0x2C taille, cf. docs/firmware_format). Si valide : pose un flag d'init, lit les valeurs RF (Wl_ReadRfInitFromFlash), reset RF (Wl_InitRfRegsFromCal), init baseband (Wl_InitBbpFromFlash), pousse les donnees RF (Wl_RfWriteData), active la radio (Wl_EnableRf), puis relache le flag. Retourne true si la CRC etait bonne. Correspond a l'enchainement SDK FLASH_VerifyCheckSum -> InitBaseBand -> InitRF.
+1	arm7boot	Attend que le bit WEL du statut retombe (fin d'operation d'ecriture).  [src: spi.c]
+1	arm7boot	Lecture flash precedee d'une attente de disponibilite.  [src: spi.c]
+1	arm7boot	Attend que le bus RF (radio 2.4 GHz) soit libre avant un acces.
+1	arm7boot	Ecrit une commande/valeur dans un registre RF (radio).
+1	arm7boot	Attend que le baseband (BB) soit pret (bit busy retombe).
+1	arm7boot	Ecrit un registre du baseband (BBP).
+1	arm7boot	Lit un registre du baseband (BBP).
+1	arm7boot	Ecrit une donnee RF (transfert de plusieurs mots vers la radio).
+1	arm7boot	Initialise les registres BBP a partir de la calibration stockee en flash.
+1	arm7boot	Lit les valeurs d'initialisation RF depuis la calibration flash.
+1	arm7boot	Met a jour un CRC16 (polynome NDS) sur un octet/mot.
+1	arm7boot	Verifie le CRC des donnees de calibration WiFi lues en flash.
+1	arm7boot	Wl_InitRfRegsFromCal. Sequence courte de reset des registres RF : ecrit 0 dans un registre de controle, attend un delai calibre (boot_WaitByLoopScaled), puis ecrit 0 dans un second registre. NB : non identifie a une fonction SDK unique (distinct de InitRF qui fait l'init RF complete) ; init RF locale au firmware.
+1	arm7boot	Wl_TaskThread = SDK MainTaskRoutine (Marionea WL, TaskMan.c:136). Thread principal du driver WL. Boucle infinie : (1) draine la file de messages recus via OS_ReceiveMessage NOBLOCK -> Wl_ProcessRecvBlock ; (2) sous IRQ WIRELESS|TIMER1 masquees, prend la priorite courante TaskPri=NextPri ; si la file EnQ[TaskPri] est vide (==TASK_LAST) descend d'un cran (NextPri++), sinon retire la tache de tete (Wl_PopTask) et l'execute via son pointeur TaskTbl[id].pTaskFunc. Champs TaskMan : NextPri@0x10, TaskPri@0x12, CurrTaskID@0x14, TaskTbl@0x90 (entrees de 8 octets : NextId@0, Flag@2, pTaskFunc).
+1	arm7boot	Wl_PostTask = SDK AddTask (Marionea WL, TaskMan.c:291). Enfile la tache `taskId` dans la file de priorite `priority`, sous IRQ WIRELESS|TIMER1 masquees, si son slot TaskTbl[taskId] est libre (Flag@+2==TASK_FREE) : Flag=RESERVED, NextId=TASK_LAST, chainage en queue (met a jour DeQ puis EnQ[priority]), et abaisse NextPri si `priority` est plus prioritaire. Si l'on quitte la priorite IDLE, envoie un message NULL pour reveiller le thread principal.
+1	arm7boot	Wl_PopTask = SDK DeleteTask (Marionea WL, TaskMan.c:362). Retire la tache en tete de la file de priorite `priority` (EnQ[priority]), sous IRQ WIRELESS|TIMER1 masquees : remet son Flag a TASK_FREE et fait avancer EnQ/DeQ (via NextId). Retourne l'ID de la tache retiree, ou TASK_LAST si la file etait vide.
+1	arm7boot	Wl_WaitAndProcessTask = SDK LowestIdleTask (Marionea WL, TaskMan.c:416). Tache de plus basse priorite (LOWEST_IDLE_TASK_ID) : bloque sur OS_ReceiveMessage (BLOCK) en attendant un message, le traite (Wl_ProcessRecvBlock), puis se re-enfile (Wl_PostTask priorite 3, task 0xC). C'est le point de repos du thread quand il n'y a plus de tache active.
+1	arm7boot	Wl_ProcessRecvBlock = SDK ExecuteMessage (Marionea WL, TaskMan.c:501). Si le message n'est pas NULL, enfile le bloc de requete recu dans le manager RequestCmd (Wl_EnqueueBlock/NewHeapBuf) puis planifie la tache de traitement des commandes (Wl_PostTask priorite 2, task 0xB = REQUEST_CMD_TASK_ID).
+1	arm7boot	Wl_EnqueueBlock = SDK AddHeapBuf (Marionea WL, BufMan.c:342). Ajoute un bloc en queue de la liste chainee du manager, sous IRQ WIRELESS masquees. Pose Prev=ancien Tail, Next=NONE(-1), Flag=bufMan.Flag, BufID=HEAPBUF_ID ; incremente Count. Structures : bloc = {Prev@0, Next@4, Flag@8, BufID@0xA} ; manager = {Head@0, Tail@4, Count@8, Flag@0xA}.
+1	arm7boot	Wl_DequeueBlock = SDK DeleteHeapBuf (Marionea WL, BufMan.c:408). Retire un bloc de la liste chainee du manager (gere les cas Head / Tail / milieu), decremente Count, remet Flag=NOUSE, sous IRQ WIRELESS masquees. Retour : 0=OK, 1=BufID invalide, 2=Flag du bloc != Flag du manager.
+1	arm7boot	Wl_AllocAndEnqueueBlock = SDK AllocateHeapBuf (Marionea WL, BufMan.c:71). Alloue length+sizeof(header) octets sur le heap WL (OS_AllocFromHeap, ou callback externe si heapType==EXT), pose BufID + Flag=NOUSE, puis enfile le bloc (Wl_InsertBlockIntoQueue/NewHeapBuf). Retourne le bloc alloue, ou NULL si length==0 ou echec d'allocation.
+1	arm7boot	Wl_DequeueAndFreeBlock = SDK ReleaseHeapBuf (Marionea WL, BufMan.c:162). Retire le bloc de sa liste (Wl_DequeueBlock/DeleteHeapBuf) puis le libere sur le heap WL (OS_FreeToHeap, ou callback externe). Verifie BufID au prealable. Retourne le statut du retrait (0=OK).
+1	arm7boot	Wl_EnqueueRecvBlockGuarded = SDK MoveHeapBuf (Marionea WL, BufMan.c:238). Deplace un bloc d'un manager (fromMan) vers un autre (toMan), sous IRQ WIRELESS masquees : DeleteHeapBuf(from) puis AddHeapBuf(to). Verifie BufID. Retourne le statut (0=OK).
+1	arm7boot	Wl_ProcessRequestCommand = SDK RequestCmdTask (Marionea WL, WlCmdIf.c:263). Tache de traitement des commandes de requete recues de l'ARM9. Prend le bloc de requete en tete du manager RequestCmd ; si une commande est deja en cours renvoie code 6 (busy). Decode le code de commande (@req+0xc), le classe par categorie via des seuils, choisit la table de dispatch correspondante (cmdTbl) et pose un bit d'occupation (busyFlag). Valide les bornes (code <= max de la categorie ; longueurs req/cfm suffisantes) ; si OK appelle le handler de la commande (pointeur de fonction, appel via r2) et lit son code retour : 0x80 = async en cours (return sans confirmer), 0x81 = termine (replanifie), sinon renvoie le resultat. Codes d'erreur : 3 = hors table, 4 = taille insuffisante, 0xD = labels incoherents. Termine en renvoyant le bloc de confirmation (Wl_SendRecvBlockMessage) et, s'il reste des commandes, replanifie la tache (Wl_PostTask task 0xB).
+1	arm7boot	Wl_SendRecvBlockMessage = SDK SendMessageToWmDirect (Marionea WL, WlCmdIf.c:564). Transmet un bloc recu vers la file de messages du consommateur (WM cote ARM9). Si le flag de saturation (@wlBase+DAT) est nul, tente OS_SendMessage : succes -> deplace le bloc dans le manager ToWM (Wl_EnqueueRecvBlockGuarded/MoveHeapBuf) ; echec -> retire le bloc (Wl_DequeueBlock). Si sature, re-enfile le bloc et planifie une tache de retransmission (Wl_PostTask task 0x13).
+1	arm7boot	Wl_SetupMacMode = SDK WStart (Marionea WL, WlNic.c:2676). Demarre le MAC selon le mode. Reinitialise l'etat (Wl_ResetMacState), programme l'adresse MAC (routine ARM9 0230515c), pose les flags de capabilite (@work+0x7c), configure PHY et timing (Wl_ConfigMacPhyByMode + Wl_ConfigTimingByMode), puis selon le mode (@work+0xc : 0=PARENT, 1=CHILD, 2=MP, 3=HOTSPOT, 4) programme les registres de beacon/DTIM/retransmission et fixe l'etat d'alimentation (Wl_SetPowerState : ACT=0x40 en PARENT/CHILD, idle=0x20 sinon). Le mode CHILD calcule le timing de synchro beacon par division 64 bits du TSF. Plusieurs routines ARM9 (0230xxxx) participent a la mise en route.
+1	arm7boot	Wl_ResetMacState = SDK WSetDefaultParameters (Marionea WL, WlNic.c:1200). Reinitialise les registres et l'etat du MAC aux valeurs par defaut : met l'etat d'alimentation en idle (Wl_SetPowerState 0x20), remet a zero les compteurs/pointeurs et les registres de controle, applique les valeurs par defaut (@config+0xa4/+0x12). Delegue la partie partagee a des routines ARM9 (02305468, 02305358, 0230a398 en mode CHILD, 0230a520, 02304c4c).
+1	arm7boot	Wl_SetPowerState = SDK WSetPowerState (Marionea WL, WlNic.c:1586). Bascule l'etat d'association/alimentation du MAC via le champ WORK_PARAM.STA (classe d'association : 0=OFF, 0x10=RESET, 0x20=IDLE, 0x40=STA_CLASS3/ACTIF). Ne fait rien si STA vaut deja la cible. Si l'etat courant etait 0x40 (ACTIF), le quitte d'abord (routine ARM9 02305358). Cibles : 0 -> 02305e30 ; 0x10 -> 02305e84(0) + Wl_ResetMacState + 02305dc8 ; 0x40 -> (si Mode==2 : 02305d00) puis 02305480(100, delai de reveil). Ecrit ensuite STA. Les thunk_EXT_FUN_0230xxxx sont des routines cote ARM9 (zone partagee / PXI).
+1	arm7boot	Wl_DispatchMacInterrupts = SDK WlIntr (Marionea WL, WlIntr.c:78). Boucle de dispatch des interruptions MAC. Tant que (MREG_ISR & MREG_IMR) != 0, traite chaque bit d'IT actif en appelant son handler : 0x80 -> Wl_HandleTimingInterrupt (RF wakeup) ; 0x40 -> Wl_HandleBeaconMatchInterrupt ; (beacon) -> Wl_HandleBeaconInterrupt ; (TBTT) -> Wl_HandleTbttInterrupt ; (fin zone active) -> Wl_HandleConnPhaseInterrupt ; 0x08 -> Wl_HandleTxEndInterrupt ; 0x04 -> Wl_HandleMpTxInterrupt ; 0x01 -> Wl_ProcessRxBuffer ; 0x30 -> Wl_HandlePreTbttInterrupt ; 0x02 -> Wl_HandleRxEndInterrupt ; (MP) -> Wl_SendMpReply. En sortie, positionne un bit d'acquittement. ISR = MREG_ISR (0x04808010), IMR = MREG_IMR (0x04808012).
+1	arm7boot	Wl_HandleBeaconInterrupt (bit beacon de l'ISR ; logique = detection de perte de beacon de WlIntrPreTbtt, WlIntr.c:197). Acquitte l'IT. En etat ACTIF (@work+8==0x40) avec seuil BeaconLostTh arme (@+0x7e) et intervalle d'ecoute concordant (@+0x72==@+0x70), incremente le compteur de beacons manques (@+0x80) ; s'il depasse le seuil, le remet a 0 et planifie la tache MLME Beacon-Lost (Wl_PostTask prio 1, task 0xD). Repasse ensuite l'etat d'alimentation en ACTIF (@+0x10=1).
+1	arm7boot	Wl_HandleTbttInterrupt = SDK WlIntrTbtt (Marionea WL, WlIntr.c:238). Handler TBTT (Target Beacon Transmission Time, tic de synchro beacon). Acquitte l'IT (MISR_TBTT) puis agit selon le mode (@work+0xc : 1=PARENT, 2=CHILD, 3=HOTSPOT). PARENT : ecrit le V_TSF courant dans le beacon (via 023051a4 cote ARM9) et avance l'ActiveZone. CHILD/HOTSPOT : gere le Wakeup TBTT en power-save selon ListenInterval/DTIM, decremente les compteurs d'ecoute (@+0x72/+0x76), detecte les timeouts de trame (2 queues) et planifie leur retransmission (Wl_PostTask task 0xE), puis rouvre les files TX (@0xd). Champs : work@+DAT_2a4, config@+DAT_2a8, txCtrl@+DAT_2ac.
+1	arm7boot	Wl_HandleConnPhaseInterrupt = SDK WlIntrActEnd (Marionea WL, WlIntr.c:455). Handler de fin de zone active (ActiveZone end). Acquitte l'IT (MISR_ACTEND, ecrit 0xD) puis fait avancer la petite machine de phase de connexion (champ @work+0x1a : 1->2, 2->0). En mode CHILD (@+0xc==2) et hors etat ACTIF (@+8!=0x40), coupe un registre d'alimentation.
+1	arm7boot	Wl_HandlePreTbttInterrupt = SDK WlIntrPreTbtt (Marionea WL, WlIntr.c:173). Handler pre-TBTT (juste avant l'instant d'emission du beacon). Delegue la verification de perte de beacon a l'ARM9 (routine 02305958), acquitte l'IT (ecrit MISR_PRE_TBTT dans MREG_ISR) et repasse l'etat d'alimentation en ACTIF (registre wakeup = 0x30).
+1	arm7boot	Wl_HandleTxEndInterrupt = SDK WlIntrTxEnd (Marionea WL, WlIntr.c:855). Handler de fin de transmission (bit MISR_TXEND). Acquitte l'IT (ecrit 8), bascule l'antenne selon le compteur de retransmission, puis parcourt les 3 files TX (Beacon/MP/Data) : pour chaque frame occupee dont l'emission est confirmee (bits de status poses et champ status==0), efface l'occupation, remet un registre TX a zero et incremente le compteur de succes.
+1	arm7boot	Wl_HandleMpTxInterrupt = SDK WlIntrMpEnd (Marionea WL, WlIntr.c:1054). Handler de fin de transmission MultiPoll (bit MISR_MPEND). Acquitte l'IT (ecrit 4). Si la sequence MP est en cours et que les reponses attendues des enfants sont arrivees, la clot ; sinon reessaie jusqu'a un plafond (compteur > 0xC) avant abandon. Recale ensuite le compteur microseconde / TSF pour la prochaine fenetre MP (calcul de division puis routine ARM9 02304f50).
+1	arm7boot	Wl_HandleRxEndInterrupt = SDK WlIntrRxEnd (Marionea WL, WlIntr.c:1099). Handler de fin de reception (bit MISR_RXEND). Acquitte l'IT (ecrit 2). Selon le type de trame recue (rxType) : Beacon -> flush TX eventuel + tache RX (Wl_PostTask task 8) ; Data -> controle de longueur ICV + comptage d'erreurs ; MP -> gestion du buffer RX circulaire et des bitmaps d'antenne. Pour les trames non-data, si une reponse est requise appelle Wl_SendMpReply. Cas special code 0x12 : delegue a la routine ARM9 02308c50. Termine par la tache de traitement RX (Wl_PostTask task 0xE).
+1	arm7boot	Wl_ProcessRxBuffer = SDK WlIntrRxEndTask (Marionea WL, WlIntrTask.c). Tache de traitement du buffer RX circulaire (MAC RAM). Boucle tant que le pointeur de lecture BNR (@rxCtrl+4) != CUR (registre d'ecriture MAC) : pour chaque trame recue, lit son en-tete (statut, type, longueur) via Wl_WrapRxBufferOffset, valide type/longueur, avance le pointeur de lecture (arrondi 4 mots + wrap circulaire), rejette et compte les trames invalides. En sortie, s'il reste des donnees (Wl_RxCheckPending) reveille l'ARM9 (02304f18) et re-planifie la tache (Wl_PostTask task 0xF).
+1	arm7boot	Wl_SendMpReply = SDK RxMpFrame / RxMpAckFrame (Marionea WL, RxCtrl.c:321/635). Emet une reponse MultiPoll (MP / MP-ACK) quand une trame MP est en attente (@work+0x3c) : si le MAC est pret (bit 0x10), qu'on repond (doReply), en mode 3 ou 5 et pas deja en cours, compte les enfants adresses (bits du champ AID map), calcule la taille de la reponse et declenche l'emission cote ARM9 (02305370). Sinon planifie la tache MP (Wl_PostTask task 0x10).
+1	arm7boot	Wl_HandleTimingInterrupt = SDK WlIntrRfWakeup (Marionea WL, WlIntr.c:557). Handler de l'interruption de reveil RF (bit 0x80 de l'ISR). Acquitte l'IT (ecrit 0x80), puis si le mode courant est dans [3..5] et que le compteur microseconde tombe dans la fenetre [beacon .. next] (champs @statep+0x58 / +0x30), force le bit de reveil RF (0x80) dans un registre de controle et efface le bit de masque correspondant.
+1	arm7boot	Wl_HandleBeaconMatchInterrupt (bit 0x40 de l'ISR). Compare le beacon recu dans le buffer RX circulaire (parcouru via Wl_WrapRxBufferOffset) au motif attendu (champs @work+0x64...), en respectant des fenetres temporelles (compteur microseconde MREG). En cas de correspondance complete de tous les octets, acquitte, met a jour l'etat de connexion (@config+0xa6), pose des bits de controle MAC et notifie l'ARM9 (routine 02306df4). Sort tot si l'etat/mode ne correspond pas ou si la fenetre de temps est depassee.
+1	arm7boot	Wl_FlushTxQueues = SDK ResetTxqPri (Marionea WL, TxCtrl.c:1239 approx). Vide/reinitialise les files de transmission : ferme les queues MP puis principale cote MAC (routine ARM9 0230a6a4 x2), remet a zero les entrees dont la frame n'est plus en cours d'emission (status==0), et planifie les taches de traitement TX (Wl_PostTask task 0xE si une frame restait, puis task 0x14).
+1	arm7boot	Wl_PollAndSendMpReply. Sous IRQ WIRELESS masquees : arme un registre de controle, attend (boucle timeout ~100) qu'un registre d'etat MAC change, puis envoie la reponse MultiPoll (Wl_SendMpReply). Utilise pour repondre a temps a un poll parent en mode MP.
+1	arm7boot	Wl_WrapRxBufferOffset = SDK AdjustRingPointer (Marionea WL, WlIntr.c:1177). Replie un offset dans le buffer RX circulaire (MAC RAM) : si offset >= fin du buffer, soustrait la taille du buffer pour repartir du debut (wrap-around). Retourne l'offset corrige. Utilise par les handlers RX et beacon match pour parcourir le ring.
+1	arm7boot	Wl_RxCheckPending. Teste s'il reste des blocs a traiter dans les files de reception (RxData @+0x50 et RxManCtrl @+0x64 du HeapMan) en interrogeant l'ARM9 (routine 02306db0 = comptage de blocs). Retourne 1 s'il reste des donnees RX, 0 sinon.
+1	arm7boot	Wl_RxNotifyArm9. Notifie l'ARM9 des donnees recues disponibles : si le compteur de blocs RX (@config+DAT) est non nul, appelle 02309fd0 ; si des bits de statut (masque 0x7f>>6) sont poses, appelle 023079d4. Les deux routines sont cote ARM9 (zone partagee / PXI).
+1	arm7boot	Wl_ConfigMacPhyByMode (configuration des registres MAC/PHY par mode ; equivaut au setup de la table macInitRegs, cf. WlNic.c:64). Remet a zero le bloc de registres MAC/PHY (0xB4 octets) puis le charge selon le mode courant (@config+0xc : 0..3). Programme pour chaque mode les seuils de retransmission, le type de preambule, les rates de base, et divers registres de controle a partir de constantes ; le mode 1 (CHILD) notifie en plus l'ARM9 (0230a0b4).
+1	arm7boot	Wl_ConfigTimingByMode (configuration des registres de timing MAC par mode ; equivaut au setup de macTimingRegs, cf. WlNic.c:103). Remet a zero le bloc de timing (0x50 octets) puis choisit une periode de reference selon le mode courant (0..3), en derive les demi-periodes et les ecrit dans les registres de timing (beacon period, pre-TBTT, TXPE/TXDELAY/RXDELAY et compteurs associes).
+1	arm7boot	Handler IRQ ARM7 (dispatcher). Installe par arm7_boot_entry a 0x0380FFFC. Si IME(0x04000208)==0 retour. pending = IE(0x04000210) & IF(0x04000214) ; isole le bit le plus bas, l'acquitte dans IF, puis appelle le handler depuis la table de pointeurs a DAT_037fd828 (indexee par numero d'IRQ).
+1	arm7boot	Runtime systeme (NitroSDK OS) : disable irq mask.
+1	arm7boot	arm7boot (Part 2) -- sdk/os_alarm.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_alarm.c]
+1	arm7boot	OS_SetIrqFunction(intrBit, function) (NitroSDK os_interrupt.c) : pour chaque bit positionne d'intrBit (0..24), enregistre le handler. DMA (i 8-11) et certains facteurs -> OSi_IrqCallbackInfo (DAT_037fdb80, entrees 0xc o : func/enable/count) ; sinon table simple OS_IRQTable (DAT_037fdb88). Dispatch par arm7_irq_handler.
+1	arm7boot	boot_SpinWaitDispatch -- Attente cooperative : appel indirect du handler de dispatch (pompe la file pendant l'attente d'un verrou/evenement).
+1	arm7boot	boot_IpcRegisterHandlerEnter(id) -- Enregistre un handler IPC (id) via une routine indirecte du SDK (entree en section critique).
+1	arm7boot	boot_IpcRegisterHandlerExit(id) -- Desenregistre un handler IPC (id) via une routine indirecte du SDK (sortie de section critique).
+1	arm7boot	arm7boot (Part 2) -- sdk/os_spinlock.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_spinlock.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : unlock by word.
+1	arm7boot	Runtime systeme (NitroSDK OS) : do unlock by word.
+1	arm7boot	Runtime systeme (NitroSDK OS) : lock by word.
+1	arm7boot	Runtime systeme (NitroSDK OS) : do lock by word.
+1	arm7boot	boot_InitMsgQueueOnce -- Initialise une seule fois (garde par flag) la file de messages IPC : attend l'etat pret (0x7F) en pompant boot_SpinWaitDispatch, puis arme les champs de la file.
+1	arm7boot	arm7boot (Part 2) -- sdk/os_thread.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_thread.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : wakeup thread direct.
+1	arm7boot	Runtime systeme (NitroSDK OS) : wakeup thread.
+1	arm7boot	Runtime systeme (NitroSDK OS) : sleep thread.
+1	arm7boot	OS_CreateThread(OSThread* thread, void(*func)(void*), void* arg, void* stack, u32 stackSize, u32 prio). Confirme par match exact avec NitroSDK os_thread.c. Layout OSThread : +0x48=state, +0x50=id, +0x54=priority, +0x68=stackTop, +0x6c=stackBottom, +0x70=stackWarningOffset. Globales : DAT_037fe054=OSi_ThreadInfo.entry[], DAT_037fe058=STACK_CHECKNUM_BOTTOM. Helpers : OSi_SearchFreeEntry (slot libre, <0 si plein), OSi_InsertThreadToList. Sous section critique OS_DisableInterrupts/RestoreInterrupts.
+1	arm7boot	thread_system_init (singleton via DAT_037fe108) : initialise l'ordonnanceur. Construit le TCB du thread initial/idle (pile +0x68/+0x6c, etat, priorite +0x54=0x10), initialise la liste des threads (tete DAT_037fe138, 0x10 slots). Appele par arm7_init_subsystems.
+1	arm7boot	Runtime systeme (NitroSDK OS) : remove thread from list.
+1	arm7boot	Runtime systeme (NitroSDK OS) : insert thread to list.
+1	arm7boot	arm7boot (Part 2) -- sdk/os_context.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_context.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : save context.
+1	arm7boot	Runtime systeme (NitroSDK OS) : save context return trampoline.
+1	arm7boot	arm7boot (Part 2) -- sdk/os_message.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_message.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : send message.
+1	arm7boot	arm7boot (Part 2) -- sdk/os_mutex.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: os_mutex.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : unlock all mutex.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set arena hi.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set arena lo.
+1	arm7boot	Runtime systeme (NitroSDK OS) : get init arena hi.
+1	arm7boot	Runtime systeme (NitroSDK OS) : get init arena lo.
+1	arm7boot	Runtime systeme (NitroSDK OS) : init arena hi and lo.
+1	arm7boot	Runtime systeme (NitroSDK OS) : create heap.
+1	arm7boot	Runtime systeme (NitroSDK OS) : init alloc.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set current heap.
+1	arm7boot	Runtime systeme (NitroSDK OS) : alloc from heap.
+1	arm7boot	Runtime systeme (NitroSDK OS) : dlinsert.
+1	arm7boot	Runtime systeme (NitroSDK OS) : dlextract.
+1	arm7boot	Runtime systeme (NitroSDK OS) : dladd front.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set timer reserved.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set alarm.
+1	arm7boot	OSi_InsertAlarm (NitroSDK os_alarm.c) : insere une OSAlarm dans la file (DAT_037fec18 = tete/queue) triee par instant de declenchement (alarm+0xc = fireTime). Calcule fireTime via OS_GetTick + alignement periodique (thunk_FUN_0380494c/03804b54 = math 64-bit). Liens : +0x14=next, +0x18=prev. Si insertion en tete, arme le timer HW via FUN_037fec78 (~OSi_SetTimer).
+1	arm7boot	OS_CreateAlarm(OSAlarm* alarm) (NitroSDK os_alarm.c) : alarm->handler=0 (offset 0), alarm->tag=0 (offset 8). Initialise une alarme avant OS_SetPeriodicAlarm. Layout OSAlarm : +0 handler, +8 tag, +0xc fire(64-bit), +0x14 next, +0x18 prev.
+1	arm7boot	Runtime systeme (NitroSDK OS) : init alarm.
+1	arm7boot	OSi_SetTimer (NitroSDK os_alarm.c, static) : programme le timer materiel d'alarme pour la prochaine echeance. time=OS_GetTick(); delta = alarm->fire(+0xc/+0x10) - time ; ecrit le compteur (DAT_037fece0) et le controle 0xc1 = OSi_ALARM_TIMERCONTROL (enable|IRQ|prescaler 64). Appele par OSi_InsertAlarm quand l'alarme passe en tete de file.
+1	arm7boot	Runtime systeme (NitroSDK OS) : update alarm tick.
+1	arm7boot	Runtime systeme (NitroSDK OS) : compare alarm fire time.
+1	arm7boot	Runtime systeme (NitroSDK OS) : cancel alarms.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set alarm tag.
+1	arm7boot	Runtime systeme (NitroSDK OS) : set alarm vcount reg.
+1	arm7boot	(NitroSDK os_alarm.c) : alarm->handler=0 (offset 0), alarm->tag=0 (offset 8). Initialise une alarme avant OS_SetPeriodicAlarm. Layout OSAlarm : +0 handler, +8 tag, +0xc fire(64-bit), +0x14 next, +0x18 prev.  [src: os_alarm.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : remove alarm from queue.
+1	arm7boot	Runtime systeme (NitroSDK OS) : append alarm to queue.
+1	arm7boot	: insere une OSAlarm dans la file (DAT_037fec18 = tete/queue) triee par instant de declenchement (alarm+0xc = fireTime). Calcule fireTime via OS_GetTick + alignement periodique (thunk_FUN_0380494c/03804b54 = math 64-bit). Liens : +0x14=next, +0x18=prev. Si insertion en tete, arme le timer HW via FUN_037fec78 (~OSi_SetTimer).  [src: os_alarm.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : disable interrupts.
+1	arm7boot	OS_WaitIrq(BOOL clear, OSIrqMask mask) (NitroSDK os_interrupt.c). Attend qu'un bit de 'mask' soit positionne dans OSi_IrqCheckFlag (DAT_037ff1c4, pose par arm7_irq_handler). Si clear, efface d'abord les bits. Boucle : tant que (mask & checkFlag)==0 -> OS_Halt (FUN_038048ee, SWI 6) puis re-verifie. Encadre par OS_DisableInterrupts/RestoreInterrupts. DAT_037ff1c0 = flag 'irq processing'. Utilise par la boucle de service d'arm7_main.
+1	arm7boot	boot_WaitByLoopScaled(cycles) -- Attente calibree : delegue a la routine d'attente materielle avec cycles/4 (>> 2).
+1	arm7boot	arm7boot (Part 2) -- sdk/mi.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: mi.c]
+1	arm7boot	Remplissage memoire 16 bits (SDK MI).
+1	arm7boot	Remplissage memoire 32 bits (SDK MI).
+1	arm7boot	Copie memoire 32 bits (SDK MI).
+1	arm7boot	Remplissage memoire octet (SDK MI).
+1	arm7boot	arm7boot (Part 2) -- sdk/snd.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: snd.c]
+1	arm7boot	InitPXI. Enregistre le callback de reception PXI du sous-systeme son sur le tag 7 (appel indirect de PXI_SetFifoRecvCallback(7, callback)). Le callback traite les commandes son / alarmes recues de l'ARM9 via la FIFO IPC.
+1	arm7boot	arm7boot (Part 2) -- sdk/pxi.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: pxi.c]
+1	arm7boot	Envoie un mot sur la FIFO PXI (IPC ARM7<->ARM9).
+1	arm7boot	register_handler(id, fn) : enregistre le pointeur fn au slot 'id' de la table DAT_03801ffc, et met (fn!=0) ou efface (fn==0) le bit 'id' du masque d'activation (DAT_03802000+DAT_03802004). Encadre par section critique (IRQ off/on via thunk_FUN_037ff104/118). Utilise par tous les inits de sous-systemes d'arm7_main.
+1	arm7boot	arm7boot (Part 2) -- sdk/rtc.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: rtc.c]
+1	arm7boot	arm7boot (Part 2) -- sdk/spi.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: spi.c]
+1	arm7boot	Pilote RTC (horloge temps reel) : return result.
+1	arm7boot	RTC_Init (NitroSDK) : init du sous-systeme RTC ARM7. Enregistre le callback PXI tag 5=RTC (DAT_038025dc), cree un thread de service et arme une alarme periodique (OS_SetPeriodicAlarm). Le RTC est sur le bus dedie 0x04000138 (cf. rtc_transaction), separe du bus SPI.
+1	arm7boot	rtc_transaction(cmd, addr, data, len) : acces au RTC via bit-banging du bus 0x04000138 (RTC Realtime Clock Bus, GBATEK). rtc_bus_strobe() pour le strobe, FUN_03802b68 envoie cmd+addr, puis cmd 6 = ecriture (FUN_03802bd8) / cmd 0x86 = lecture (FUN_03802c68). NB: anciennement mal nomme spi_transaction (c'est bien le RTC, pas du SPI generique).
+1	arm7boot	Pilote RTC (horloge temps reel) : change alarm format12to24.
+1	arm7boot	Pilote RTC (horloge temps reel) : change alarm format24to12.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw free.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw free.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw adjust.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw adjust.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw status2.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw status2.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw status1.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw status1.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw alarm2.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw alarm1.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw alarm1.
+1	arm7boot	Pilote RTC (horloge temps reel) : write raw date time.
+1	arm7boot	Pilote RTC (horloge temps reel) : read raw date time.
+1	arm7boot	Pilote RTC (horloge temps reel) : set hour format.
+1	arm7boot	Pilote SPI (flash/NVRAM) : pxi recv dispatch.
+1	arm7boot	Pilote SPI (flash/NVRAM) : send command to thread.
+1	arm7boot	Pilote touchscreen (TP) : notify command done.
+1	arm7boot	Pilote SPI (flash/NVRAM) : set device busy.
+1	arm7boot	Pilote NVRAM (flash SPI) : notify command done.
+1	arm7boot	Pilote NVRAM (flash SPI) : lock device.
+1	arm7boot	SPI_Init (NitroSDK) : init du bus SPI ARM7. Singleton (DAT_03803014). Enregistre un callback PXI partage (DAT_0380301c) pour les 3 devices du bus SPI : tags PXI 6=TOUCHPANEL, 8=PM (power mgmt), 4=NVRAM (firmware flash). Cree le contexte (table 0x10 x 0x18) et un thread de service (OS_CreateThread via FUN_037fdfcc->...). Voir include/nitro/spi.
+1	arm7boot	Pilote touchscreen (TP) : cmd setup stability.
+1	arm7boot	Pilote NVRAM (flash SPI) : cmd read status.
+1	arm7boot	Pilote touchscreen (TP) : execute process.
+1	arm7boot	Pilote touchscreen (TP) : analyze command.
+1	arm7boot	Pilote touchscreen (TP) : exec sampling.
+1	arm7boot	Pilote touchscreen (TP) : detect pos.
+1	arm7boot	Pret a ecrire si WIP(bit0)=0 ET WEL(bit1)=0 du registre de statut.  [src: nvram.c]
+1	arm7boot	Pret a lire si WIP(bit0)=0.  [src: nvram.c]
+1	arm7boot	Execute une commande NVRAM si le device SPI est libre ; sinon renvoie un resultat "busy". Dispatch sur le code commande (champ +4 du contexte).  [src: nvram.c]
+1	arm7boot	Parser des commandes PXI NVRAM venant de l'ARM9 : accumule les mots du message, et au mot final decode la commande (READ_STATUS/READ_ID/READ/ PAGE_WRITE/PAGE_ERASE), verifie les bornes d'adresse flash, puis poste la commande au thread NVRAM (device 1).  [src: nvram.c]
+1	arm7boot	vide la table de commande (16 u16).  [src: nvram.c]
+1	arm7boot	Pilote NVRAM (flash SPI) : software reset.
+1	arm7boot	Commande RDID (0x9F) : lit 2 octets d'identifiant dans buf[0..1].  [src: nvram.c]
+1	arm7boot	Pilote NVRAM (flash SPI) : chip erase.
+1	arm7boot	Commande PE (0xDB) + 3 octets d'adresse (24 bits, masques par la geometrie).  [src: nvram.c]
+1	arm7boot	commande PW (0x0A) + 3 oct. adresse. Tronque l'ecriture a la frontiere de page (la flash ne wrap pas en ecriture).  [src: spi.c]
+1	arm7boot	Pilote SPI (flash/NVRAM) : nvram read status.
+1	arm7boot	commande WRDI (0x04). NB : la decompilation Ghidra de cette fonction est corrompue (blocs "unreachable", artefacts in_lr / arithmetique de pointeur invalide). On reconstruit l'intention claire d'apres le protocole flash : un simple WRDI. A revalider si une trace materielle est disponible.  [src: spi.c]
+1	arm7boot	Pilote SPI (flash/NVRAM) : nvram write enable.
+1	arm7boot	Execute une commande PMIC si le bus SPI est libre, sinon renvoie "busy".  [src: pm.c]
+1	arm7boot	Callback de reception FIFO PXI : accumule les mots du message dans un buffer, et au mot final decode la commande PM (0x60..0x67) puis la poste au thread SPI (device 3). Renvoie "busy" si la file du thread est pleine.  [src: pm.c]
+1	arm7boot	vide l'etat + la table de commande.  [src: pm.c]
+1	arm7boot	Compose un mot PXI (code + 2 champs) et l'envoie via la routine PXI.  [src: pm.c]
+1	arm7boot	Pilote power management (PMIC) : set control bits.
+1	arm7boot	Pilote power management (PMIC) : write register.
+1	arm7boot	Pose/relache le chip-select PMIC (bit HOLD de SPICNT).  [src: pm.c]
+1	arm7boot	Niveau 1..3 -> combinaison de bits backlight du registre de controle.  [src: pm.c]
+1	arm7boot	Sequence de mise en sommeil : coupe backlight/son, arme les sources de reveil selon g_pmSleepWakeMask, SVC_Sleep, puis restaure au reveil.  [src: pm.c]
+1	arm7boot	Pilote power management (PMIC) : get ledpattern.
+1	arm7boot	boot_SystemCmd66_SetState(state) -- Commande PXI 0x66 (backlight/LED) : si state < 0x10, memorise l'etat et remet le sous-compteur a 0.
+1	arm7boot	boot_SystemCmd66_SendState -- Commande PXI 0x66 (backlight/LED) : calcule l'etat courant (fixe si index < 4, sinon motif de clignotement via table 12 octets et arithmetique 64 bits) et l'envoie au thread SPI (Spi_SendCommandToThread) seulement s'il a change.
+1	arm7boot	boot_AllocSlotAndInitBuffer -- Met a zero un buffer (SVC_CpuSet) puis alloue un slot depuis le bitmap 64 (OSi_AllocFromBitmap64) et l'ecrit dans le champ +2 du buffer.
+1	arm7boot	boot_InitBufferOnce -- Initialise une seule fois (garde par flag) le buffer via boot_AllocSlotAndInitBuffer.
+1	arm7boot	arm7boot (Part 2) -- sdk/svc.c [CODE SDK NitroSDK (a LIER via lib*_sp.a, ne pas reimplementer)] Decompilation Ghidra typee de arm7boot_rebased.bin (base 0x037FA800). Genere le 2026-06-01. Cf. arm7boot.sym.txt (colonnes CLASS/COMPONENT).  [src: svc.c]
+1	arm7boot	Runtime systeme (NitroSDK OS) : halt.
+1	arm7boot	SVC_SetSoundBias -- Stub BIOS SWI 0x08 (r0=1) : montee progressive du sound bias vers 0x200.
+1	arm7boot	SVC_ResetSoundBias -- Stub BIOS SWI 0x08 (r0=0) : descente progressive du sound bias vers 0.
+1	arm7boot	Stub BIOS SWI 0x0B (CpuSet) : copie/remplissage memoire.
+1	arm7boot	SVC_CpuSetFast -- Stub BIOS SWI 0x0C : copie/remplissage memoire rapide (blocs de 32 octets).
+1	arm7boot	SVC_GetPitchTable -- Stub BIOS SWI 0x1B : table de pitch (frequences) du son, NDS7.
+1	arm7boot	SVC_GetVolumeTable -- Stub BIOS SWI 0x1C : table de volume du son, NDS7.
+1	arm7boot	Helper compilateur : division non signee 32 bits (sans controle du diviseur nul).
+1	arm7boot	boot_zero_state_blocks -- Remet a zero deux blocs d'etat (globals @ 0x03807A78 et @ 0x03807A7C : le second sur 6 champs +0x04..+0x14).
+1	arm7boot	boot_SpinWaitWhileFlagNonZero -- Securite : si un flag pointe est non nul, boucle infinie (le firmware ne sort que sur reset materiel).
+1	arm7boot	boot_GetGlobal_3807a78 -- Accesseur : retourne le pointeur du global @ 0x03807A78.
+1	arm7boot	boot_GetGlobal_3807a7c -- Accesseur : retourne le pointeur du global @ 0x03807A7C.
+1	arm7boot	Runtime systeme (NitroSDK OS) : cpu clear32 unrolled.
+1	arm7gui	SDK: calc_NextCRC(u8 data, u16 total) — WlNic.c:4585. CRC par nibbles (table 16 entrees). Identifie par match source.
+1	arm7gui	Helper interne FLASH_Read : lit un octet a une adresse potentiellement impaire dans un buffer u16. (Nom comportemental — symbole SDK exact non confirme.)
+1	arm7gui	SDK: InitBaseBand(void) — WlNic.c:3388. Ecrit les 0x69 registres BBP depuis la table d'init en flash (FLASH_Read + BBP_Write).
+1	arm7gui	SDK: InitMac(void) — WlNic.c:3333. Ecrit la table macInitRegs[] (0x19 paires adrs/valeur) dans MAC_REG_BASE. Le bloc EMU_MACREG (copie) est compile hors firmware. Identifie par match source.
+1	arm7gui	SDK: CalcBbpCRC(void) — WlNic.c. Lit les 0x69 valeurs BBP en flash et accumule un CRC via calc_NextCRC.
+1	arm7gui	SDK: RF_Write(u32 data) — WlNic.c:3116. data->MREG_RF_DAT, data>>16->MREG_RF_CMD, puis WaitLoop_RfAccess (appel indirect). Identifie par match source.
+1	arm7gui	SDK: BBP_Write(u32 adrs, u32 data) — WlNic.c (driver Mitsumi WL Marionea). data->MREG_BBP_WDAT, adrs|WRITE->MREG_BBP_CMD, attend WaitLoop_BbpAccess. Identifie par match source.
+1	arm7gui	SDK: BBP_Read(u32 adrs) — WlNic.c. adrs|READ->MREG_BBP_CMD, attend, renvoie MREG_BBP_RDAT. Identifie par match source.
+1	arm7gui	SDK: WaitLoop_BbpAccess() — WaitLoop.c. Boucle d'attente d'acces BBP, appelee par BBP_Read/BBP_Write.
+1	arm7gui	SDK: FLASH_Read(u32 adrs, u32 size, u8* pBuf) — Flash.c:128. Lit size octets du miroir flash en RAM (offset -0x2a = FLASH_ADRS). Identifie par match source.

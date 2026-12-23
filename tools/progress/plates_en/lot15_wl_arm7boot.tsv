@@ -1,0 +1,3 @@
+037fd6f0	InitRxCtrl	InitRxCtrl	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/RxCtrl.c with mwccarm 1.2/base (2026-09-24) (Marionea 2.60 without the final register resets; 2.47 TX_CTRL layout) [previous Ghidra name: Wl_ConfigTimingByMode] [match]
+037fd448	InitTxCtrl	InitTxCtrl	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/TxCtrl.c with mwccarm 1.2/base (2026-09-24) (Marionea 2.60 with the 2.47 TX_CTRL layout) [previous Ghidra name: Wl_ConfigMacPhyByMode] [match]
+037fccc0	SetParentTbttTxq	SetParentTbttTxq	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (2026-09-24) (older form: no broadcast queue, Busy flags not tested) [previous Ghidra name: Wl_FlushTxQueues] [match]

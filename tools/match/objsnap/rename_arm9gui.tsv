@@ -1,0 +1,38 @@
+0236c85c	dslite_settings_factory_reset	settings_clear_owner	Clears the owner info (birthday 1/1) and its input flags.
+02367528	FUN_02367528	dl_dots_update	Waiting animation of the searching message.
+02367588	FUN_02367588	dl_signal_level	Signal level of the selected game, or of the link once connected.
+02367968	FUN_02367968	dl_fill_user_info	Our user info sent to the parent (name, favorite color).
+023679a8	FUN_023679a8	dl_draw	Draws the sub screen of DS Download Play (dots, game list, download icon).
+02367a30	FUN_02367a30	dl_vblank	V-blank interrupt of DS Download Play.
+02367a70	FUN_02367a70	dl_wake	Wake-up callback of DS Download Play (nothing).
+02367a74	misc_process	dl_sleep	Sleep callback of DS Download Play: back to the start of the application.
+02367604	FUN_02367604	dl_main	Main loop of DS Download Play (until the user quits).
+02367768	FUN_02367768	dl_init	Start of DS Download Play (interrupts, sub screen, labels, wireless).
+02367bf8	render_process	gamelist_choose	Touch / OK button on the game list: TRUE when a game is chosen.
+02367ca0	render_compute	gamelist_selected_game	Game of the selected row (-1 if none).
+02367cc0	menu_render_bg_layers	gamelist_draw	Draws the game list (cursor, scroll arrows, icons, frames, labels).
+02367e3c	render_compute_2	gamelist_update	Per frame: game list update (idle, scrolling or removing).
+02367e7c	render_compute_3	gamelist_move_cursor	Moves the scroll arrows and the cursor of the game list.
+02367ebc	render_func	gamelist_unlink	Removes a node from the game list.
+02367f18	render_compute_4	gamelist_append	Appends a node to the game list.
+02367f54	render_helper	gamelist_clear_node	Clears a node of the game list.
+02367f7c	render_fade	gamelist_remove_all	Starts fading out the whole game list.
+02367fb0	render_process_2	gamelist_empty	Empties the game list.
+02368028	render_init	gamelist_init	Creates the game list (labels and OBJ characters of the 4 views).
+023680c0	render_compute_5	gamelist_reset_ui	Arrows, cursor and touch rectangles back to their start.
+02368104	palette_anim_update	gamelist_vblank	V-blank: transfers the icons of the views just filled.
+0236815c	palette_blend_step	gamelist_remove_step	Fade out of the removed games, then removes them from the list.
+023681d4	color_lerp_step	gamelist_scroll_step	Scroll animation of the game list, then frees the hidden views.
+02368264	render_process_3	gamelist_idle	Idle game list: new and lost games, pad and scroll arrows.
+02368404	render_handler	gamelist_place_rows	Target positions of the rows after a change (TRUE if a row moves).
+023684d8	render_process_4	gamelist_add_game	Adds a received game to the list.
+02368524	render_process_5	gamelist_show_row	Gives a free view to a row coming into sight.
+0236861c	render_func_2	gamelist_update_players	Players / maximum label of each game shown.
+02368688	render_compute_6	gamelist_number_rows	Row numbers of the game list.
+023686a0	render_compute_7	gamelist_keep_selection	Keeps the selection in the rows shown.
+023686c8	render_compute_8	gamelist_keep_top	Keeps the top row so that the selection is shown.
+023686f0	render_compute_9	gamelist_node_at	Node of a row of the game list.
+0236870c	render_compute_10	gamelist_cursor_step	Moves the game list cursor towards its row.
+0236873c	render_get	gamelist_cursor_reset	Puts the game list cursor out of the list.
+02368744	render_process_6	gamelist_arrows_step	Moves the scroll arrows towards their positions.
+02368794	render_helper_2	gamelist_arrows_reset	Puts the scroll arrows out.

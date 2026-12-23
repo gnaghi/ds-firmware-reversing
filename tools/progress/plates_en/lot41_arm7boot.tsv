@@ -1,0 +1,1 @@
+03801674	SND_ReadInstData	SND_ReadInstData	1	SDK SND_ReadInstData — byte-identical (BL masked, code part) to the copy in NITRO SDK v2.0RC3 components/ferret ARM7-TS.thumb ferret_sub (.nef symbols + .sbin image) [sdkmatch 2026-10-02]

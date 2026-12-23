@@ -1,0 +1,1 @@
+03802d90	SPIi_SetEntry	SPIi_SetEntry	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libspi_sp/spi_sp.c with mwccarm 1.2/base (2026-10-01), once the stub stdarg.h follows the CodeWarrior MSL va_start [previous Ghidra name: Spi_SendCommandToThread] [match]

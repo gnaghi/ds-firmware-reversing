@@ -1,0 +1,94 @@
+# addr	function	lib (sdk/)	object	source (sdk/)	copy (repo)	mode
+0236caf4	ParseSignHash	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	- (NitroCrypto addition, reconstructed)	sdk/libcrypto_ossl/sign.c	thumb
+0236cbf8	ASN1Skip	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	- (NitroCrypto addition, reconstructed)	sdk/libcrypto_ossl/sign.c	thumb
+0236d1fc	BN_mod_exp_recp	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_exp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_exp.c	thumb
+0236d444	bn_div_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236d578	BN_reciprocal	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c	thumb
+0236d5c8	BN_div_recp	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c (not byte-identical)	thumb
+0236d770	BN_mod_mul_reciprocal	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c	thumb
+0236d7d4	BN_RECP_CTX_set	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c	thumb
+0236d800	BN_RECP_CTX_free	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c	thumb
+0236d828	BN_RECP_CTX_init	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_recp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_recp.c	thumb
+0236d844	BN_MONT_CTX_free	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236d874	BN_MONT_CTX_init	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236d8a0	BN_MONT_CTX_new	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236d8c8	BN_MONT_CTX_set_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236d9ec	BN_gen_exp_string	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_exp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_exp.c (not byte-identical)	thumb
+0236db68	BN_gen_exp_bits	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_exp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_exp.c	thumb
+0236dc5c	BN_mod_inverse_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236dcd0	bn_from_montgomery_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mont.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mont.c	thumb
+0236ddac	bn_sqr_normal	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_sqr.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_sqr.c	thumb
+0236de4c	BN_sqr	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_sqr.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_sqr.c	thumb
+0236df30	BN_mod_exp	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_exp.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_exp.c	thumb
+0236df6c	SND_StartSeq	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libsnd.thumb.a	snd_interface.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/snd/ARM9/src/snd_interface.c	src/match/arm9gui/sdk/libsnd/snd_interface.c	thumb
+0236df8c	BN_div	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_div.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_div.c	thumb
+0236e338	bn_mul_normal	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mul.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mul.c	thumb
+0236e3d4	BN_mul	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_mul.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_mul.c	thumb
+0236e484	BN_sub	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_add.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_add.c	thumb
+0236e554	BN_usub	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_add.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_add.c	thumb
+0236e634	BN_uadd	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_add.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_add.c	thumb
+0236e6ec	BN_add	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_add.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_add.c	thumb
+0236e780	BN_sub_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_word.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_word.c	thumb
+0236e854	BN_add_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_word.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_word.c	thumb
+0236e900	BN_rshift	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_shift.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_shift.c	thumb
+0236e9e4	BN_lshift	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_shift.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_shift.c	thumb
+0236ead8	bn_sub_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236eb80	bn_add_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236ec54	bn_sqr_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236ed6c	bn_mul_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236eed4	bn_mul_add_words	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_asm.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_asm.c	thumb
+0236f07c	BN_is_bit_set	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f0c8	BN_set_bit	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f140	BN_ucmp	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f198	BN_bn2bin	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f1e8	BN_bin2bn	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f2a0	BN_set_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f2e4	BN_clear	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f3ac	BN_CTX_free	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_ctx.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_ctx.c	thumb
+0236f3e0	BN_CTX_init	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_ctx.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_ctx.c	thumb
+0236f404	BN_CTX_new	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_ctx.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_ctx.c	thumb
+0236f434	BN_new	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f46c	bn_fix_top	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f4a0	bn_zexpand	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f4dc	BN_free	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f51c	BN_clear_free	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f534	BN_num_bits	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236f55c	BN_num_bits_word	NitroCrypto/lib/ARM9-TS/Rom/libcrypto.thumb.a	sign.o	openssl-0.9.6m/crypto/bn/bn_lib.c (NitroCrypto form)	sdk/libcrypto_ossl/bn_lib.c	thumb
+0236ff0c	WmClearFifoRecvFlag	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_system.c	src/match/arm9gui/sdk/libwm/wm_system.c	thumb
+023700d0	WMi_CheckStateEx	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_system.c	src/match/arm9gui/sdk/libwm/wm_system.c	thumb
+02370124	WMi_CheckIdle	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_system.c	src/match/arm9gui/sdk/libwm/wm_system.c	thumb
+02370244	WM_Finish	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_system.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_system.c	src/match/arm9gui/sdk/libwm/wm_system.c	thumb
+023703cc	WM_GetLinkLevel	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_sync.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_sync.c	src/match/arm9gui/sdk/libwm/wm_sync.c	thumb
+0237062c	WM_Disconnect	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+023706c8	WM_StartConnect	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NITRO SDK v2.0RC3/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+02370734	WM_EndScan	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+023707f0	WM_EndParent	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+0237081c	WM_StartParent	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NITRO SDK v2.0RC3/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+02370950	WM_End	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+0237097c	WM_Reset	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+023709a4	WM_Initialize	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libwm.thumb.a	wm_standard.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/wm/ARM9/src/wm_standard.c	src/match/arm9gui/sdk/libwm/wm_standard.c	thumb
+023709e0	WM_EndMP	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libwm.thumb.a	wm_mp.o	NITRO SDK v2.0RC3/build/libraries/wm/ARM9/src/wm_mp.c	src/match/arm9gui/sdk/libwm/wm_mp.c	thumb
+02370a34	WM_SetMPDataToPort	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libwm.thumb.a	wm_mp.o	NITRO SDK v2.0RC3/build/libraries/wm/ARM9/src/wm_mp.c	src/match/arm9gui/sdk/libwm/wm_mp.c	thumb
+02370b4c	WM_StartMPEx	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libwm.thumb.a	wm_mp.o	NITRO SDK v2.0RC3/build/libraries/wm/ARM9/src/wm_mp.c	src/match/arm9gui/sdk/libwm/wm_mp.c	thumb
+02370cd0	MBi_SetRecvBufferFromParent	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_block.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_block.c	src/match/arm9gui/sdk/libmb_old/mb_block.c	thumb
+02370e48	clearRecvRegion	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NITRO SDK v2.0RC3/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02370f30	countRemainingblocks	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02370f50	setRecvFlag	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02370f88	checkRecvFlag	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02370fb4	MBi_CommBeaconRecvCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+0237158c	MBi_CommChangeChildStateCallbackOnly	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+023715ac	MBi_CommChangeChildState	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+023715c4	MB_CommStartDownload	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02371604	MB_CommGetChildState	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02371620	MB_CommSetChildStateCallback	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_parent.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_parent.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+023716b0	MB_CommDownloadRequest	NITRO SDK v2.0RC3/lib/ARM9-TS/Rom/libmb.thumb.a	mb_child.o	NITRO SDK v2.0RC3/build/libraries/mb/src/mb_child.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02371738	IsAbleToLoad	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_fileinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_fileinfo.c	src/match/arm9gui/sdk/libmb_old/mb_fileinfo.c	thumb
+023717f0	MBi_IsAbleToRecv	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_fileinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_fileinfo.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+02371870	MBi_get_blockinfo	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_fileinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_fileinfo.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+023718ec	MBi_MakeBlockInfoTable	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_fileinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_fileinfo.c	src/match/arm9gui/sdk/libmb_old/mb_child.c	thumb
+0237198c	MBi_calc_cksum	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_common.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_common.c	src/match/arm9gui/sdk/libmb_old/mb_common.c	thumb
+023719b8	MBi_BlockHeaderEnd	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_common.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_common.c	src/match/arm9gui/sdk/libmb_old/mb_common.c	thumb
+023721c0	MBi_SetSSIDToBssDesc	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_gameinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_gameinfo.c	src/match/arm9gui/sdk/libmb_old/mb_gameinfo.c	thumb
+023721dc	MBi_CheckMBParent	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_gameinfo.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_gameinfo.c	src/match/arm9gui/sdk/libmb_old/mb_gameinfo.c	thumb
+02372928	MbGetBeaconPeriodDispersion	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_wm_base.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_wm_base.c	src/match/arm9gui/sdk/libmb_old/tmp_lib_stub.c	thumb
+02372e68	changeScanChannel	NitroSDK-3_0-060125/NitroSDK/lib/ARM9-TS/Rom/libmb.thumb.a	mb_wm_base.o	NitroSDK-3_0-060125/NitroSDK/build/libraries/mb/src/mb_wm_base.c	src/match/arm9gui/sdk/libmb_old/tmp_lib_stub.c	thumb

@@ -1,0 +1,18 @@
+# Units of src/match left out of the single ARM7 link (Part 2 + Part 4), one path per line,
+# relative to src/match. Read by tools/match/link_audit.py, link_map.py and the relink tools.
+#
+# Same source compiled once in the firmware: the arm7gui copy reproduces the functions of BOTH
+# segments byte for byte (tools/match/cross_check.py --compile-part arm7gui, 2026-10-10), so the
+# arm7boot copy (kept for check.py of Part 2) is not linked.
+arm7boot/sdk/libwl_sp/BufMan.c
+arm7boot/sdk/libwl_sp/RxCtrl.c
+arm7boot/sdk/libwl_sp/TaskMan.c
+arm7boot/sdk/libwl_sp/TxCtrl.c
+arm7boot/sdk/libwl_sp/WlCmdIf.c
+arm7boot/sdk/libwl_sp/WlIntr.c
+arm7boot/sdk/libwl_sp/WlIntrTask.c
+arm7boot/sdk/libwl_sp/WlNic.c
+arm7boot/sdk/libwm_sp/wmsp_system.c
+# Stray copies, in no MANIFEST.tsv, do not compile, not in the firmware.
+arm7gui/sdk/libgx/gx_vramcnt.c
+arm7gui/sdk/libwl_sp/spiEeprom.c

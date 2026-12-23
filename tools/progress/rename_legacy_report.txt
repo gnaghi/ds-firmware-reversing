@@ -1,0 +1,2587 @@
+== src/legacy/arm9/source/arm9boot_decomp.c: 744 functions, 744 renamed by address, 0 left
+  bg_load_and_draw -> obj_draw_cell
+  bg_load_tilemap -> obj_draw_cell_origin
+  blowfish_decrypt -> clock_draw
+  boot_call_init_table -> __call_static_initializers
+  boot_cp15_mpu_init -> init_cp15
+  boot_dispatch -> NitroMain
+  boot_dispatch_2 -> menu_update
+  boot_dispatch_3 -> menu_launch_selected
+  boot_entry -> _start
+  boot_func -> menu_start_mode
+  boot_func_2 -> menu_fade_to_black
+  boot_func_3 -> startup_fade_out
+  boot_func_4 -> startup_wait
+  boot_handler -> menu_input
+  boot_helper -> menu_select_item
+  boot_hw_init -> NitroStartUp
+  boot_main_sequence -> NitroMain
+  boot_memset -> MIi_CpuClear32
+  boot_runtime -> menu_draw
+  boot_set -> _start
+  boot_set_cpu_mode -> do_autoload
+  boot_state_init -> _fp_init
+  boot_util -> menu_scroll_up
+  boot_util_2 -> menu_scroll_down
+  boot_util_3 -> menu_fade_in_items
+  boot_util_4 -> menu_show_items
+  boot_util_5 -> startup_fade_in
+  check_autoboot_game -> boot_wait_arm7
+  decompress_and_load -> status_bar_update
+  dma_init -> OS_InitTick
+  fw_settings_load -> snd_init
+  game_dispatch -> nvram_run
+  game_func -> settings_select_copy
+  game_func_2 -> settings_write
+  game_func_3 -> settings_check_fields
+  game_func_4 -> settings_read
+  game_func_5 -> agb_logo_hash
+  game_func_6 -> agb_read_logo
+  game_func_7 -> agb_logo_is_valid
+  game_func_8 -> decomp_huffman_get_bits
+  game_get -> svc_diff16_unfilter
+  game_get_2 -> logo_stream_init
+  game_get_3 -> decomp_huffman_abort
+  game_handler -> decomp_huffman_part_198
+  game_helper -> card_is_loaded
+  game_helper_2 -> card_is_reading_id
+  game_helper_3 -> agb_copy_logo_block
+  game_helper_4 -> font_glyph_left
+  game_ipc -> card_check_pulled_out
+  game_runtime -> decomp_huffman
+  game_util -> card_read_rom
+  game_util_10 -> font_text_height
+  game_util_11 -> font_text_width
+  game_util_2 -> card_start_read_id
+  game_util_3 -> card_finish_read_id
+  game_util_4 -> card_init_check
+  game_util_5 -> agb_is_inserted
+  game_util_6 -> logo_decode
+  game_util_7 -> logo_stream_read_word
+  game_util_8 -> logo_decode_chars
+  game_util_9 -> font_set_default_glyph
+  get_console_info -> boot_info_get
+  gui_dispatch -> menu_move_cursor
+  gui_display -> menu_init
+  gui_display_2 -> top_update_fade_out
+  gui_display_3 -> top_init_bg
+  gui_display_4 -> alarm_view_apply_planes
+  gui_display_init -> menu_init
+  gui_func -> banner_get_title
+  gui_func_10 -> page_init
+  gui_func_11 -> alarm_format_countdown
+  gui_func_12 -> top_update
+  gui_func_13 -> calendar_set_header_rows
+  gui_func_14 -> user_list_show
+  gui_func_15 -> user_list_init
+  gui_func_16 -> snd_capture_watchdog
+  gui_func_17 -> label_draw
+  gui_func_18 -> obj_append_oam
+  gui_func_2 -> menu_vblank
+  gui_func_3 -> menu_init_cursor
+  gui_func_4 -> logo_anim_update
+  gui_func_5 -> logo_anim_load
+  gui_func_6 -> anim_ease_part_4
+  gui_func_7 -> top_get_scroll
+  gui_func_8 -> top_show_banner
+  gui_func_9 -> page_go
+  gui_get -> alarm_view_set_mode
+  gui_get_2 -> page_get_current
+  gui_get_3 -> status_bar_start
+  gui_get_4 -> user_list_hide
+  gui_get_5 -> obj_draw_all_cells_mode
+  gui_handler -> logo_anim_interpolate
+  gui_handler_2 -> obj_shape_width
+  gui_handler_3 -> obj_shape_char_count
+  gui_helper -> logo_anim_start_fade
+  gui_helper_10 -> top_calendar_redraw
+  gui_helper_11 -> top_calendar_init
+  gui_helper_12 -> status_bar_set_name
+  gui_helper_13 -> status_bar_setup
+  gui_helper_14 -> snd_update_capture
+  gui_helper_15 -> snd_stop_seq
+  gui_helper_16 -> snd_play_seq
+  gui_helper_17 -> snd_play_se
+  gui_helper_18 -> obj_draw_cell_all
+  gui_helper_19 -> obj_draw_cell_mode_prio
+  gui_helper_2 -> menu_touch_state
+  gui_helper_20 -> obj_draw_cell_prio
+  gui_helper_21 -> obj_draw_cell_origin_prio
+  gui_helper_22 -> obj_draw_cell_pltt_mode
+  gui_helper_23 -> obj_draw_cell_mode
+  gui_helper_24 -> obj_draw_cell_origin_mode
+  gui_helper_25 -> obj_draw_cell_pltt
+  gui_helper_3 -> menu_touch_pressed
+  gui_helper_4 -> menu_touch_clicked
+  gui_helper_5 -> menu_touch_reset
+  gui_helper_6 -> top_start_fade_out
+  gui_helper_7 -> top_redraw_texts
+  gui_helper_8 -> top_start
+  gui_helper_9 -> top_calendar_update
+  gui_runtime -> logo_anim_draw
+  gui_runtime_2 -> logo_anim_draw_scaled
+  gui_runtime_3 -> page_update
+  gui_runtime_4 -> alarm_view_update
+  gui_runtime_5 -> clock_draw
+  gui_runtime_6 -> calendar_update
+  gui_runtime_7 -> status_bar_update
+  gui_runtime_8 -> user_list_update
+  gui_set -> menu_draw_part_1A8
+  gui_set_2 -> calendar_build
+  gui_util -> startup_play_jingle
+  gui_util_10 -> top_vblank
+  gui_util_11 -> alarm_view_show
+  gui_util_12 -> clock_init_hands
+  gui_util_13 -> calendar_needs_six_rows
+  gui_util_14 -> status_bar_init
+  gui_util_15 -> user_list_raw_scroll
+  gui_util_16 -> user_list_row_count
+  gui_util_17 -> user_list_set_entry
+  gui_util_18 -> user_list_get_scroll
+  gui_util_19 -> snd_restart_capture
+  gui_util_2 -> menu_lid_opened
+  gui_util_20 -> snd_init
+  gui_util_3 -> anim_ease
+  gui_util_4 -> menu_touch_update
+  gui_util_5 -> top_init
+  gui_util_6 -> page_refresh_labels
+  gui_util_7 -> alarm_view_brightness
+  gui_util_8 -> alarm_view_is_shown
+  gui_util_9 -> alarm_view_init
+  huffman_decompress -> page_update
+  hw_cp15 -> DC_FlushRange
+  hw_cp15_2 -> init_cp15
+  hw_func -> OSi_CountUpTick
+  hw_func_2 -> OSi_ArrangeTimer
+  hw_func_3 -> OS_CancelAlarm
+  hw_func_4 -> OSi_SetTimer
+  hw_func_5 -> CTRDG_IsExisting
+  hw_func_6 -> do_autoload
+  hw_func_7 -> __fill_mem
+  hw_func_8 -> wcsncpy
+  hw_get -> OS_SetArenaLo
+  hw_get_10 -> SVC_WaitVBlankIntr
+  hw_get_11 -> SVC_CpuSet
+  hw_get_12 -> SVC_CpuSetFast
+  hw_get_13 -> SVC_GetCRC16
+  hw_get_14 -> SVC_UnpackBits
+  hw_get_15 -> SVC_UncompressHuffmanFromDevice
+  hw_get_16 -> NitroStartUp
+  hw_get_17 -> memset
+  hw_get_2 -> OS_SetArenaHi
+  hw_get_3 -> OS_InitArenaEx
+  hw_get_4 -> OSi_SetTimerReserved
+  hw_get_5 -> OS_RestoreInterrupts
+  hw_get_6 -> OS_RestoreInterrupts_IrqAndFiq
+  hw_get_7 -> OS_GetProcMode
+  hw_get_8 -> OS_Halt
+  hw_get_9 -> SVC_WaitByLoop
+  hw_handler -> OSi_InsertAlarm
+  hw_helper -> OS_Terminate
+  hw_helper_2 -> CTRDGi_UnlockByProcessor
+  hw_helper_3 -> CTRDGi_RestoreAccessCycle
+  hw_helper_4 -> CTRDG_Init
+  hw_irq -> OS_GetTick
+  hw_runtime -> OS_GetInitArenaHi
+  hw_set -> _ll_udiv
+  hw_util -> OS_Init
+  hw_util_10 -> OS_EnableInterrupts
+  hw_util_11 -> OS_DisableInterrupts
+  hw_util_12 -> OS_DisableInterrupts_IrqAndFiq
+  hw_util_13 -> OS_SpinWait
+  hw_util_14 -> CTRDGi_LockByProcessor
+  hw_util_15 -> CTRDGi_ChangeLatestAccessCycle
+  hw_util_16 -> CTRDG_IsPulledOut
+  hw_util_17 -> CTRDGi_IsBitIDAtInit
+  hw_util_18 -> CTRDG_IsBitID
+  hw_util_19 -> CTRDGi_InitCommon
+  hw_util_2 -> OS_GetInitArenaLo
+  hw_util_20 -> wcschr
+  hw_util_21 -> wcsncmp
+  hw_util_22 -> wcscpy
+  hw_util_3 -> OS_InitArena
+  hw_util_4 -> OS_InitArenaHiAndLo
+  hw_util_5 -> OS_InitException
+  hw_util_6 -> OS_InitTick
+  hw_util_7 -> OS_SetAlarm
+  hw_util_8 -> OS_InitAlarm
+  hw_util_9 -> OS_InitVAlarm
+  input_dispatch -> boot_update
+  input_display -> gx_set_bank_bg
+  input_func -> alarm_fade_to_message
+  input_func_10 -> logo_obj_load
+  input_func_11 -> rumble_pattern_update
+  input_func_12 -> date_days_in_month
+  input_func_13 -> ctrdg_init_module_info
+  input_func_14 -> logo_is_valid
+  input_func_15 -> card_check_ac_mark
+  input_func_16 -> card_read_banner
+  input_func_17 -> settings_repair
+  input_func_18 -> system_shutdown_to_agb
+  input_func_19 -> boot_wait_arm7
+  input_func_2 -> alarm_waiting
+  input_func_20 -> card_check_segments
+  input_func_21 -> boot_init
+  input_func_3 -> alarm_fade_in_message
+  input_func_4 -> alarm_fade_in_planes
+  input_func_5 -> alarm_ask_on_off
+  input_func_6 -> mode_ask_confirm
+  input_func_7 -> alarm_set_snooze
+  input_func_8 -> date_fill_format
+  input_func_9 -> logo_obj_draw
+  input_get -> power_set_lid_callback
+  input_get_2 -> rumble_pattern_resume
+  input_get_3 -> G2S_GetBG3CharPtr
+  input_get_4 -> G2_GetBG3CharPtr
+  input_get_5 -> G2S_GetBG2CharPtr
+  input_get_6 -> G2_GetBG2CharPtr
+  input_get_7 -> G2S_GetBG3ScrPtr
+  input_get_8 -> G2S_GetBG2ScrPtr
+  input_handler -> alarm_ringing
+  input_handler_2 -> alarm_update_elapsed
+  input_handler_3 -> power_update
+  input_helper -> date_format_birthday
+  input_helper_10 -> boot_send_arm7
+  input_helper_11 -> rtc_apply_clock_adjust
+  input_helper_12 -> tp_apply_calibration
+  input_helper_13 -> card_get_banner
+  input_helper_14 -> rtc_time_is_valid
+  input_helper_15 -> rtc_date_is_valid
+  input_helper_16 -> vram_clear_ab
+  input_helper_17 -> boot_status_test
+  input_helper_18 -> boot_select_settings
+  input_helper_19 -> boot_select_download_play
+  input_helper_2 -> settings_get_nickname
+  input_helper_20 -> boot_select_pictochat
+  input_helper_21 -> boot_select_agb
+  input_helper_22 -> boot_check_gui_ready
+  input_helper_3 -> power_alarm_intr
+  input_helper_4 -> rumble_pattern_pause
+  input_helper_5 -> rumble_pattern_stop
+  input_helper_6 -> rumble_pattern_init
+  input_helper_7 -> backlight_on
+  input_helper_8 -> boot_copy_check_info
+  input_helper_9 -> card_header_is_valid
+  input_ipc -> system_reset_hw
+  input_ipc_2 -> boot_prepare_start
+  input_ipc_3 -> card_read_block
+  input_set -> G2_GetBG3ScrPtr
+  input_set_2 -> G2_GetBG2ScrPtr
+  input_util -> mode_init
+  input_util_10 -> power_cancel_alarm
+  input_util_11 -> power_stop_alarm_ring
+  input_util_12 -> power_set_alarm
+  input_util_13 -> power_init
+  input_util_14 -> system_update
+  input_util_15 -> rumble_pattern_start
+  input_util_16 -> rtc_get_date
+  input_util_17 -> rtc_get_time
+  input_util_18 -> rtc_update
+  input_util_19 -> date_day_of_week
+  input_util_2 -> mode_count_idle
+  input_util_20 -> date_is_leap_year
+  input_util_21 -> gx_set_bank_sub_obj
+  input_util_22 -> gx_set_bank_sub_bg
+  input_util_23 -> gx_set_bank_obj
+  input_util_24 -> boot_check_gui_crc
+  input_util_25 -> boot_check_data_crc
+  input_util_26 -> card_check_entries
+  input_util_27 -> boot_set_status
+  input_util_28 -> boot_select_card
+  input_util_29 -> segment_clamp
+  input_util_3 -> backlight_dim
+  input_util_30 -> card_send_command
+  input_util_4 -> backlight_restore
+  input_util_5 -> alarm_snooze_reached
+  input_util_6 -> date_get_short_format
+  input_util_7 -> date_get_long_format
+  input_util_8 -> date_format_today_short
+  input_util_9 -> time_format_now
+  ipc_send_to_arm7 -> PXIi_HandlerRecvFifoNotEmpty
+  irq_disable -> OS_DisableIrqMask
+  irq_enable -> OS_ResetRequestIrqMask
+  irq_handler_main -> system_shutdown_to_agb
+  lib_display -> GX_SetGraphicsMode
+  lib_display_2 -> GX_DispOn
+  lib_display_3 -> GX_DispOff
+  lib_display_4 -> GX_Init
+  lib_display_5 -> GX_InitGXState
+  lib_display_6 -> GX_VRAMCNT_SetLCDC_
+  lib_func -> _u32_div_f
+  lib_func_2 -> _u32_div_not_0_f
+  lib_func_3 -> MTX_Concat22
+  lib_get -> __rt_fp_status_addr
+  lib_get_10 -> G2_GetBG1ScrPtr
+  lib_get_11 -> G2S_GetBG0ScrPtr
+  lib_get_12 -> G2_GetBG0ScrPtr
+  lib_get_13 -> G2x_SetBlendAlpha_
+  lib_get_14 -> GXS_LoadOBJ
+  lib_get_2 -> __rt_fp_env_addr
+  lib_get_3 -> GXS_SetGraphicsMode
+  lib_get_4 -> GX_Init_part_70
+  lib_get_5 -> G2S_GetBG1CharPtr
+  lib_get_6 -> G2_GetBG1CharPtr
+  lib_get_7 -> G2S_GetBG0CharPtr
+  lib_get_8 -> G2_GetBG0CharPtr
+  lib_get_9 -> G2S_GetBG1ScrPtr
+  lib_handler -> _s32_div_f
+  lib_helper -> _ll_mul
+  lib_helper_10 -> GX_DisableBankForLCDC
+  lib_helper_11 -> GX_DisableBankForARM7
+  lib_helper_12 -> GX_DisableBankForOBJ
+  lib_helper_13 -> GX_DisableBankForBG
+  lib_helper_14 -> GX_DisableBankForBG_part_4
+  lib_helper_15 -> GX_SetBankForLCDC
+  lib_helper_16 -> GXS_LoadBG3Char
+  lib_helper_17 -> GX_LoadBG3Char
+  lib_helper_18 -> GXS_LoadBG2Char
+  lib_helper_19 -> GX_LoadBG2Char
+  lib_helper_2 -> MTX_Scale22_
+  lib_helper_20 -> GXS_LoadBG1Char
+  lib_helper_21 -> GX_LoadBG1Char
+  lib_helper_22 -> GXS_LoadBG0Char
+  lib_helper_23 -> GX_LoadBG0Char
+  lib_helper_24 -> GXS_LoadBG3Scr
+  lib_helper_25 -> GX_LoadBG3Scr
+  lib_helper_26 -> GXS_LoadBG2Scr
+  lib_helper_27 -> GX_LoadBG2Scr
+  lib_helper_28 -> GXS_LoadBG1Scr
+  lib_helper_29 -> GX_LoadBG1Scr
+  lib_helper_3 -> MTX_Rot22_
+  lib_helper_30 -> GXS_LoadBG0Scr
+  lib_helper_31 -> GX_LoadBG0Scr
+  lib_helper_4 -> FX_GetDivResult
+  lib_helper_5 -> FX_Inv
+  lib_helper_6 -> FX_MulFunc
+  lib_helper_7 -> GX_DisableBankForSubOBJ
+  lib_helper_8 -> GX_DisableBankForSubBG
+  lib_helper_9 -> GX_DisableBankForSubBG_part_4
+  lib_util -> _fp_init
+  lib_util_2 -> __clear
+  lib_util_3 -> __call_static_initializers
+  lib_util_4 -> FX_DivS32
+  lib_util_5 -> FX_InvAsync
+  lib_util_6 -> GXx_SetMasterBrightness_
+  lib_util_7 -> GX_VBlankIntr
+  lib_util_8 -> G2x_SetBlendBrightness_
+  lz77_decompress -> alarm_view_update
+  mem_func -> MIi_CpuClearFast
+  mem_func_2 -> MIi_CpuCopyFast
+  mem_func_3 -> SND_FlushCommand
+  mem_func_4 -> SND_AllocCommand
+  mem_func_5 -> SND_RecvCommandReply
+  mem_func_6 -> SND_CommandInit
+  mem_func_7 -> SNDi_InitSharedWork
+  mem_func_8 -> SND_AssignWaveArc
+  mem_func_9 -> TP_GetCalibratedPoint
+  mem_get -> GX_LoadOBJ
+  mem_get_10 -> SNDi_SetTrackParam
+  mem_get_11 -> SNDi_SetPlayerParam
+  mem_get_12 -> SND_SetOutputSelector
+  mem_get_13 -> SND_SetChannelVolume
+  mem_get_14 -> SND_UnlockChannel
+  mem_get_15 -> SND_LockChannel
+  mem_get_16 -> SND_StartTimer
+  mem_get_17 -> SND_SetTrackModDepth
+  mem_get_18 -> SND_SetTrackPitch
+  mem_get_19 -> SND_SetPlayerChannelPriority
+  mem_get_2 -> GXS_LoadOAM
+  mem_get_20 -> SND_SetPlayerVolume
+  mem_get_21 -> SND_StopSeq
+  mem_get_22 -> SND_StartSeq
+  mem_get_23 -> SNDi_GetFinishedCommandTag
+  mem_get_24 -> SND_GetChannelStatus
+  mem_get_25 -> SND_GetPlayerStatus
+  mem_get_26 -> PXI_IsCallbackReady
+  mem_get_3 -> GX_LoadOAM
+  mem_get_4 -> GXS_LoadOBJPltt
+  mem_get_5 -> GX_LoadOBJPltt
+  mem_get_6 -> GXS_LoadBGPltt
+  mem_get_7 -> GX_LoadBGPltt
+  mem_get_8 -> MI_SetWramBank
+  mem_get_9 -> SNDi_SetSurroundDecay
+  mem_handler -> TP_CalcCalibrateParam
+  mem_helper -> MIi_CpuClear16
+  mem_helper_10 -> SND_CountWaitingCommand
+  mem_helper_11 -> SND_GetCurrentCommandTag
+  mem_helper_12 -> SNDi_IncAlarmId
+  mem_helper_13 -> TP_WaitBusy
+  mem_helper_2 -> MIi_CpuCopy16
+  mem_helper_3 -> MIi_CpuClear32
+  mem_helper_4 -> MI_CpuFill8
+  mem_helper_5 -> MI_SwapWord
+  mem_helper_6 -> SND_SetupAlarm
+  mem_helper_7 -> SND_SetupCapture
+  mem_helper_8 -> RequestCommandProc
+  mem_helper_9 -> PxiFifoCallback
+  mem_ipc -> PXIi_HandlerRecvFifoNotEmpty
+  mem_ipc_2 -> PXI_SendWordByFifo
+  mem_ipc_3 -> PXI_InitFifo
+  mem_util -> MI_StopDma
+  mem_util_10 -> InitPXI
+  mem_util_11 -> SND_CountReservedCommand
+  mem_util_12 -> SND_CountFreeCommand
+  mem_util_13 -> SND_IsFinishedCommandTag
+  mem_util_14 -> SND_WaitForCommandProc
+  mem_util_15 -> SND_PushCommand
+  mem_util_16 -> SNDi_CallAlarmHandler
+  mem_util_17 -> SNDi_SetAlarmHandler
+  mem_util_18 -> SND_AlarmInit
+  mem_util_19 -> PXI_SetFifoRecvCallback
+  mem_util_2 -> MI_DmaCopy16
+  mem_util_3 -> MI_DmaCopy32
+  mem_util_4 -> MIi_CpuCopy32
+  mem_util_5 -> SND_Init
+  mem_util_6 -> PushCommand_impl
+  mem_util_7 -> SND_SetupChannelPcm
+  mem_util_8 -> SND_StopTimer
+  mem_util_9 -> AllocCommand
+  render_dispatch -> bg_draw_text_page
+  render_func -> obj_append_cell
+  render_func_10 -> label_transfer
+  render_func_11 -> msg_decode
+  render_func_12 -> msg_init
+  render_func_13 -> msg_parse_file
+  render_func_14 -> bar_button_pushed
+  render_func_15 -> bar_update
+  render_func_16 -> bar_setup
+  render_func_17 -> boot_info_check_agb_start
+  render_func_18 -> alarm_show_message
+  render_func_19 -> mode_fade_out
+  render_func_2 -> obj_end_frame
+  render_func_20 -> alarm_ring_input
+  render_func_3 -> obj_load_cell_chars
+  render_func_4 -> obj_reset_mgr
+  render_func_5 -> touch_update
+  render_func_6 -> canvas_draw_line
+  render_func_7 -> label_draw_text_part
+  render_func_8 -> text_item_get_bounds
+  render_func_9 -> label_shape_for_size
+  render_get -> obj_draw_cell_origin
+  render_get_10 -> input_clear
+  render_get_11 -> screen_get_buffer
+  render_get_12 -> label_set_item
+  render_get_13 -> label_add_item
+  render_get_14 -> font_get_alt
+  render_get_15 -> font_get_label
+  render_get_16 -> text_get_item_index
+  render_get_17 -> msg_set_language
+  render_get_18 -> popup_is_open
+  render_get_19 -> popup_close_requested
+  render_get_2 -> obj_get_sub_mgr
+  render_get_20 -> popup_close
+  render_get_21 -> bar_disable
+  render_get_22 -> bar_enable
+  render_get_23 -> bar_show
+  render_get_24 -> bar_hide
+  render_get_25 -> boot_info_get
+  render_get_3 -> obj_get_main_mgr
+  render_get_4 -> input_get_touch_y
+  render_get_5 -> input_get_touch_x
+  render_get_6 -> input_get_touch_state
+  render_get_7 -> input_is_touching
+  render_get_8 -> input_key_held
+  render_get_9 -> input_key_triggered
+  render_handler -> input_update
+  render_handler_2 -> label_setup
+  render_handler_3 -> obj_shape_size
+  render_handler_4 -> popup_update
+  render_handler_5 -> boot_info_compute
+  render_helper -> obj_draw_cell_origin_pltt
+  render_helper_10 -> label_set_string_color
+  render_helper_11 -> label_set_string
+  render_helper_12 -> label_set_text
+  render_helper_13 -> label_add_text
+  render_helper_14 -> label_get_sub_list
+  render_helper_15 -> label_get_main_list
+  render_helper_16 -> msg_get
+  render_helper_17 -> popup_open_string
+  render_helper_18 -> popup_open
+  render_helper_2 -> obj_draw_cell
+  render_helper_3 -> obj_vblank_transfer
+  render_helper_4 -> input_init
+  render_helper_5 -> touch_clicked
+  render_helper_6 -> touch_reset
+  render_helper_7 -> canvas_fill_rect
+  render_helper_8 -> abs_diff
+  render_helper_9 -> screen_clear
+  render_runtime -> popup_draw
+  render_runtime_2 -> bar_draw
+  render_util -> obj_draw_cell_table
+  render_util_10 -> font_init_all
+  render_util_11 -> popup_prepare
+  render_util_12 -> popup_init_labels
+  render_util_13 -> popup_reset
+  render_util_14 -> popup_init_bg
+  render_util_15 -> popup_move_cursor
+  render_util_16 -> bar_is_shown
+  render_util_17 -> bar_init_labels
+  render_util_18 -> boot_info_init
+  render_util_19 -> str_put_number
+  render_util_2 -> obj_draw_cell_entry
+  render_util_20 -> str_put_two_digits
+  render_util_3 -> obj_begin_frame
+  render_util_4 -> touch_button_frame
+  render_util_5 -> touch_get_state
+  render_util_6 -> canvas_put_pixel_clip
+  render_util_7 -> screen_load
+  render_util_8 -> label_list_transfer
+  render_util_9 -> label_list_init
+  res_func -> font_measure_line
+  res_func_10 -> InsertMBlock
+  res_func_11 -> ShutdownPlayer
+  res_func_12 -> NNSi_SndPlayerAllocSeqPlayer
+  res_func_13 -> NNSi_SndPlayerMain
+  res_func_14 -> NNSi_SndPlayerInit
+  res_func_15 -> AlarmCallback
+  res_func_16 -> NNSi_SndCaptureEndSleep
+  res_func_17 -> NNSi_SndCaptureStop
+  res_func_18 -> NNSi_SndCaptureMain
+  res_func_19 -> NNS_SndArcGetPlayerInfo
+  res_func_2 -> font_draw_text
+  res_func_20 -> NNS_SndArcGetWaveArcInfo
+  res_func_21 -> NNS_SndArcGetBankInfo
+  res_func_22 -> NNS_SndArcGetSeqArcInfo
+  res_func_23 -> NNS_SndArcInitOnMemory
+  res_func_3 -> font_draw_glyph
+  res_func_4 -> font_find_glyph
+  res_func_5 -> font_search_code
+  res_func_6 -> rect_table_hit_test
+  res_func_7 -> rumble_set
+  res_func_8 -> NNS_FndRemoveListObject
+  res_func_9 -> NNS_FndInsertListObject
+  res_get -> cell_data_get_cell
+  res_get_10 -> NNS_SndHandleInit
+  res_get_11 -> NNS_SndPlayerSetPlayableSeqCount
+  res_get_12 -> NNS_SndArcGetCurrent
+  res_get_2 -> cell_data_chr_size
+  res_get_3 -> cell_data_get_chr
+  res_get_4 -> cell_data_get_oams
+  res_get_5 -> cell_data_oam_count
+  res_get_6 -> rect_table_count
+  res_get_7 -> NNS_SndFreeAlarm
+  res_get_8 -> NNS_SndUnlockCapture
+  res_get_9 -> NNS_SndPlayerCountPlayingSeqByPlayerNo
+  res_handler -> SurroundProc
+  res_handler_2 -> NNSi_SndCaptureStart
+  res_helper -> font_glyph_advance
+  res_helper_10 -> NNS_FndGetNextListObject
+  res_helper_11 -> NNS_FndInitList
+  res_helper_12 -> NNSi_FndFinalizeHeap
+  res_helper_13 -> NNS_FndDestroyFrmHeap
+  res_helper_14 -> FreeHead
+  res_helper_15 -> InitFrameHeap
+  res_helper_16 -> EndSleep
+  res_helper_17 -> NNS_SndLockCapture
+  res_helper_18 -> NNS_SndUnlockChannel
+  res_helper_19 -> NNSi_SndInitResourceMgr
+  res_helper_2 -> font_draw_char
+  res_helper_20 -> ForceStopSeq
+  res_helper_21 -> NNSi_SndPlayerFreeSeqPlayer
+  res_helper_22 -> NNS_SndPlayerSetTrackModDepth
+  res_helper_23 -> NNS_SndPlayerSetTrackPitch
+  res_helper_24 -> NNS_SndPlayerSetChannelPriority
+  res_helper_25 -> NNS_SndPlayerSetInitialVolume
+  res_helper_26 -> NNS_SndHandleReleaseSeq
+  res_helper_27 -> NNS_SndCaptureStopEffect
+  res_helper_28 -> NNSi_SndCaptureInit
+  res_helper_29 -> NNS_SndArcGetFileAddress
+  res_helper_3 -> canvas_plot
+  res_helper_30 -> EraseSync
+  res_helper_31 -> InitHeapSection
+  res_helper_4 -> text_item_draw
+  res_helper_5 -> text_table_get_item
+  res_helper_6 -> rect_table_get
+  res_helper_7 -> NNS_SndCaptureStopOutputEffect
+  res_helper_8 -> rumble_is_inserted
+  res_helper_9 -> NNS_FndGetPrevListObject
+  res_util -> text_line_align_offset
+  res_util_10 -> rumble_init
+  res_util_11 -> rumble_write_port
+  res_util_12 -> rumble_unlock
+  res_util_13 -> rumble_lock
+  res_util_14 -> NNS_FndPrependListObject
+  res_util_15 -> NNS_FndAppendListObject
+  res_util_16 -> SetFirstObject
+  res_util_17 -> NNSi_FndInitHeapHead
+  res_util_18 -> FindListContainHeap
+  res_util_19 -> FindContainHeap
+  res_util_2 -> canvas_put_pixel
+  res_util_20 -> InitExpHeap
+  res_util_21 -> InitMBlock
+  res_util_22 -> NNS_FndFreeToFrmHeap
+  res_util_23 -> NNS_FndAllocFromFrmHeapEx
+  res_util_24 -> NNS_FndCreateFrmHeapEx
+  res_util_25 -> FreeTail
+  res_util_26 -> AllocFromTail
+  res_util_27 -> AllocFromHead
+  res_util_28 -> BeginSleep
+  res_util_29 -> NNS_SndInit
+  res_util_3 -> canvas_init
+  res_util_30 -> NNS_SndAllocAlarm
+  res_util_31 -> NNS_SndLockChannel
+  res_util_32 -> SetPlayerPriority
+  res_util_33 -> PlayerHeapDisposeCallback
+  res_util_34 -> PlayerHeapDisposeCallback_part_8
+  res_util_35 -> ShutdownPlayer_part_30
+  res_util_36 -> AllocSeqPlayer
+  res_util_37 -> InsertPrioList
+  res_util_38 -> InsertPlayerList
+  res_util_39 -> InitPlayer
+  res_util_4 -> font_init
+  res_util_40 -> NNSi_SndPlayerStopSeq
+  res_util_41 -> NNSi_SndPlayerStartSeq
+  res_util_42 -> NNS_SndPlayerSetSeqArcNo
+  res_util_43 -> NNS_SndPlayerMoveVolume
+  res_util_44 -> NNS_SndPlayerCreateHeap
+  res_util_45 -> NNSi_SndCaptureBeginSleep
+  res_util_46 -> NNS_SndCaptureStartEffect
+  res_util_47 -> NewSection
+  res_util_48 -> InitHeap
+  res_util_49 -> NNS_SndHeapAlloc
+  res_util_5 -> coord_align_y
+  res_util_6 -> coord_align_x
+  res_util_7 -> text_table_draw_all
+  res_util_8 -> EffectCallback
+  res_util_9 -> NNS_SndCaptureStartOutputEffect
+  rtc_init -> font_init_all
+  spi_dispatch -> TPi_TpCallback
+  spi_dispatch_2 -> RtcCommonCallback
+  spi_flash_init -> boot_init
+  spi_func -> TP_RequestSamplingAsync
+  spi_func_10 -> RtcHEX2BCD
+  spi_func_11 -> RtcBCD2HEX
+  spi_func_12 -> RTC_SetAlarmParamAsync
+  spi_func_13 -> RTC_SetAlarmStatusAsync
+  spi_func_14 -> RTCi_SetRegAdjustAsync
+  spi_func_15 -> RTC_SetDateTimeAsync
+  spi_func_16 -> RTC_GetDateTimeAsync
+  spi_func_2 -> TP_SetCalibrateParam
+  spi_func_3 -> TP_Init
+  spi_func_4 -> PM_SetBackLightAsync
+  spi_func_5 -> PMi_SetLEDAsync
+  spi_func_6 -> PMi_ReadRegisterAsync
+  spi_func_7 -> PMi_CommonCallback
+  spi_func_8 -> PM_Init
+  spi_func_9 -> RtcMakeAlarmParam
+  spi_get -> RTC_SetAlarmInterrupt
+  spi_helper -> PMi_SendPxiData
+  spi_helper_10 -> RTCi_WriteRawDateTimeAsync
+  spi_helper_11 -> RTCi_ReadRawDateTimeAsync
+  spi_helper_2 -> PM_ForceToPowerOffAsync
+  spi_helper_3 -> PMi_WaitBusy
+  spi_helper_4 -> RtcWaitBusy
+  spi_helper_5 -> RTCi_WriteRawAdjustAsync
+  spi_helper_6 -> RTCi_WriteRawStatus2Async
+  spi_helper_7 -> RTCi_ReadRawStatus2Async
+  spi_helper_8 -> RTCi_WriteRawAlarm2Async
+  spi_helper_9 -> RTCi_WriteRawAlarm1Async
+  spi_irq -> PM_GoSleepMode
+  spi_set -> PMi_SetLCDPower
+  spi_util -> TP_WaitRawResult
+  spi_util_10 -> PMi_SendSleepStart
+  spi_util_11 -> PMi_CallCallbackAndUnlock
+  spi_util_12 -> PMi_Lock
+  spi_util_13 -> RtcCheckTime
+  spi_util_14 -> RtcCheckDate
+  spi_util_15 -> RTC_SetAlarmParam
+  spi_util_16 -> RTC_SetAlarmStatus
+  spi_util_17 -> RTCi_SetRegAdjust
+  spi_util_18 -> RTC_SetDateTime
+  spi_util_19 -> RTC_GetDateTime
+  spi_util_2 -> PM_GetBattery
+  spi_util_20 -> RTC_Init
+  spi_util_21 -> RtcSendPxiCommand
+  spi_util_3 -> PM_ForceToPowerOff
+  spi_util_4 -> PM_SetBackLight
+  spi_util_5 -> PMi_SetLED
+  spi_util_6 -> PMi_WriteRegister
+  spi_util_7 -> PMi_WriteRegisterAsync
+  spi_util_8 -> PMi_ReadRegister
+  spi_util_9 -> PM_SendUtilityCommandAsync
+  sys_cp15 -> DC_StoreAll
+  sys_cp15_2 -> DC_InvalidateRange
+  sys_cp15_3 -> DC_StoreRange
+  sys_func -> NNS_SndHeapClear
+  sys_func_10 -> OSi_DoUnlockByWord
+  sys_func_11 -> OS_InitLock
+  sys_func_12 -> OS_RescheduleThread
+  sys_func_13 -> OS_CreateThread
+  sys_func_14 -> OS_InitContext
+  sys_func_15 -> OS_SaveContext
+  sys_func_16 -> OS_ReceiveMessage
+  sys_func_17 -> OS_SendMessage
+  sys_func_2 -> NNS_SndHeapCreate
+  sys_func_3 -> StartSeqArc
+  sys_func_4 -> NNS_SndArcPlayerStartSeqArcEx
+  sys_func_5 -> NNS_SndArcPlayerStartSeqArc
+  sys_func_6 -> NNS_SndArcPlayerSetup
+  sys_func_7 -> OS_SetIrqFunction
+  sys_func_8 -> OS_GetLockID
+  sys_func_9 -> OSi_DoTryLockByWord
+  sys_get -> OS_InitIrqTable
+  sys_get_10 -> OS_GetConsoleType
+  sys_get_11 -> OS_IsRunOnEmulator
+  sys_get_2 -> OS_ReadOwnerOfLockWord
+  sys_get_3 -> OS_TryLockCartridge
+  sys_get_4 -> OS_UnlockCartridge
+  sys_get_5 -> OS_LockCartridge
+  sys_get_6 -> OS_TryLockByWord
+  sys_get_7 -> OS_UnLockByWord
+  sys_get_8 -> OS_UnlockByWord
+  sys_get_9 -> OS_LockByWord
+  sys_handler -> OS_InitThread
+  sys_helper -> NNS_SndHeapDestroy
+  sys_helper_10 -> OS_SelectThread
+  sys_helper_11 -> OS_InitMutex
+  sys_helper_2 -> NNSi_SndFaderIsFinished
+  sys_helper_3 -> NNSi_SndFaderUpdate
+  sys_helper_4 -> NNSi_SndFaderInit
+  sys_helper_5 -> OSi_WaitByLoop
+  sys_helper_6 -> OS_TryLockCard
+  sys_helper_7 -> OS_UnlockCard
+  sys_helper_8 -> OS_LockCard
+  sys_helper_9 -> OSi_IdleThreadProc
+  sys_irq -> OS_ResetRequestIrqMask
+  sys_irq_2 -> OS_DisableIrqMask
+  sys_irq_3 -> OS_EnableIrqMask
+  sys_irq_4 -> OS_SetIrqMask
+  sys_util -> NNSi_SndSeqArcGetSeqInfo
+  sys_util_10 -> OS_SleepThread
+  sys_util_11 -> OSi_InsertThreadToList
+  sys_util_12 -> OSi_SearchFreeEntry
+  sys_util_13 -> OS_LoadContext
+  sys_util_14 -> OSi_DequeueHead
+  sys_util_15 -> OSi_UnlockAllMutex
+  sys_util_16 -> DC_FlushAll
+  sys_util_2 -> NNSi_SndFaderGet
+  sys_util_3 -> NNSi_SndFaderSet
+  sys_util_4 -> OS_WaitIrq
+  sys_util_5 -> OSi_EnterTimerCallback
+  sys_util_6 -> OS_ReleaseLockID
+  sys_util_7 -> OSi_DoLockByWord
+  sys_util_8 -> OS_SetSwitchThreadCallback
+  sys_util_9 -> OS_WakeupThread
+  thunk_game_handler -> snd_main
+  thunk_gui_func_6 -> status_bar_draw
+  thunk_gui_set -> page_set
+  thunk_lib_get_4 -> PXI_Init
+  thunk_res_util_34 -> OS_UnLockCard
+  thunk_res_util_35 -> OS_UnLockCartridge
+  timer_init -> OS_Init
+  touchscreen_init -> power_init
+  wait_for_vblank -> boot_update
+  wifi_hw_init -> TP_Init
+  gui_set @ 0x02320CA0 -> menu_draw_part_1A8 (fragment of menu_draw @ 0x02320AF8 (old analysis split it))
+  gui_func_6 @ 0x02321C68 -> anim_ease_part_4 (fragment of anim_ease @ 0x02321C64 (old analysis split it))
+  game_handler @ 0x023288B8 -> decomp_huffman_part_198 (fragment of decomp_huffman @ 0x02328720 (old analysis split it))
+  res_util_34 @ 0x02329E8C -> PlayerHeapDisposeCallback_part_8 (fragment of PlayerHeapDisposeCallback @ 0x02329E84 (old analysis split it))
+  res_util_35 @ 0x02329EF0 -> ShutdownPlayer_part_30 (fragment of ShutdownPlayer @ 0x02329EC0 (old analysis split it))
+  lib_get_4 @ 0x0232D518 -> GX_Init_part_70 (fragment of GX_Init @ 0x0232D4A8 (old analysis split it))
+  lib_helper_9 @ 0x0232D5C8 -> GX_DisableBankForSubBG_part_4 (fragment of GX_DisableBankForSubBG @ 0x0232D5C4 (old analysis split it))
+  lib_helper_14 @ 0x0232D608 -> GX_DisableBankForBG_part_4 (fragment of GX_DisableBankForBG @ 0x0232D604 (old analysis split it))
+== src/legacy/arm9/source/arm9gui_decomp.c: 644 functions, 644 renamed by address, 0 left
+  alarm_compute -> alarm_slide_title
+  alarm_disp_compute -> time_wait_message
+  alarm_disp_compute_2 -> time_next_screen_cancel
+  alarm_disp_compute_3 -> time_next_screen_saved
+  alarm_disp_draw -> time_draw
+  alarm_disp_save -> time_input
+  alarm_draw -> alarm_lid_opened
+  alarm_get_current_state -> text_get_length
+  alarm_handler -> alarm_input
+  alarm_helper -> alarm_message_closed
+  alarm_helper_2 -> alarm_test_end
+  alarm_process -> alarm_draw_screen
+  anim_advance_frame -> repeat_counter_step
+  anim_compute -> repeat_get_repeated
+  anim_compute_10 -> board_new_line
+  anim_compute_11 -> board_cycle_kana
+  anim_compute_12 -> buffer_or
+  anim_compute_2 -> repeat_set_keys
+  anim_compute_3 -> board_last_char
+  anim_compute_4 -> point_distance
+  anim_compute_5 -> board_in_text_area
+  anim_compute_6 -> buffer_is_empty
+  anim_compute_7 -> board_toggle_small
+  anim_compute_8 -> board_toggle_semi_voiced
+  anim_compute_9 -> board_toggle_voiced
+  anim_dispatch -> board_type_char
+  anim_func -> board_update_idle
+  anim_func_2 -> board_add_char
+  anim_func_3 -> board_erase_char
+  anim_get -> repeat_counter_fired
+  anim_get_value -> repeat_get_keys
+  anim_helper -> repeat_counter_init
+  anim_helper_2 -> repeat_counter_init_default
+  anim_init -> board_used_pages
+  anim_init_2 -> board_start_message
+  anim_is_at_target -> repeat_counter_is_firing
+  anim_on_event -> board_drop_char
+  anim_process -> board_init_screen
+  anim_reset -> repeat_counter_reset
+  anim_step -> repeat_update
+  apply_touch_calibration -> calib_apply_saved
+  birthday_compute -> birthday_power_off_fade
+  birthday_compute_2 -> birthday_wait_message
+  birthday_compute_3 -> birthday_next_screen_cancel
+  birthday_fade_in -> slide_enter
+  birthday_fade_out -> slide_arrows_in
+  birthday_render -> birthday_draw
+  birthday_save -> birthday_finish_setup_ask
+  birthday_save_2 -> birthday_input
+  calib_compute -> calib_state_retry
+  calib_compute_2 -> calib_state_wait_message
+  calib_compute_3 -> calib_state_next_point
+  calib_compute_4 -> calib_slide_title
+  calib_compute_5 -> calib_reset
+  calib_compute_6 -> nickname_next_screen
+  calib_draw_2 -> nickname_draw_keyboard
+  calib_fade -> calib_cross_fade
+  calib_func -> calib_state_test
+  calib_func_2 -> calib_state_show_test
+  calib_func_3 -> calib_state_sample
+  calib_func_4 -> nickname_cancel_pushed
+  calib_get -> gui_set_bar_drawn
+  calib_helper -> calib_start_cross_fade
+  calib_helper_2 -> nickname_fade_out_coef
+  calib_helper_3 -> nickname_fade_in_coef
+  calib_on_event -> nickname_ok_pushed
+  calib_process -> calib_state_move_target
+  calib_process_2 -> calib_sample_raw
+  calib_setup_sprites -> nickname_setup
+  check_input_or_touch -> arrow_pushed
+  check_menu_item_back -> menu_ok_on
+  check_menu_item_confirm -> menu_down_on
+  check_menu_item_touch -> menu_up_on
+  clear_sprite_slots -> gui_clear_vblank_funcs
+  clock_compute -> date_wait_message
+  clock_compute_2 -> date_next_screen_cancel
+  clock_compute_3 -> date_next_screen_saved
+  clock_process -> date_draw
+  clock_save -> date_input
+  color_lerp_step -> gamelist_scroll_step
+  command_dispatcher -> dl_child_state_callback
+  compute_console_hash -> MbGetBeaconPeriodDispersion
+  crc16_compute -> dl_state_power_off
+  data_compute_2 -> BN_RECP_CTX_set
+  data_compute_3 -> BN_RECP_CTX_free
+  data_compute_4 -> BN_MONT_CTX_free
+  data_compute_5 -> BN_MONT_CTX_init
+  data_compute_6 -> BN_MONT_CTX_new
+  data_compute_7 -> BN_mod_exp
+  data_func -> BN_mod_mul_reciprocal
+  data_func_2 -> BN_mul
+  data_func_3 -> BN_add
+  data_get -> BN_mod
+  data_handler -> BN_MONT_CTX_set_word
+  data_handler_2 -> BN_gen_exp_bits
+  data_handler_3 -> BN_sqr
+  data_handler_4 -> BN_sub
+  data_helper -> BN_RECP_CTX_init
+  data_process -> acsign_unpad
+  data_process_10 -> bn_mul_normal
+  data_process_11 -> BN_usub
+  data_process_12 -> BN_uadd
+  data_process_13 -> BN_sub_word
+  data_process_14 -> BN_add_word
+  data_process_15 -> BN_rshift
+  data_process_16 -> BN_lshift
+  data_process_17 -> bn_sub_words
+  data_process_4 -> bn_div_words
+  data_process_5 -> BN_div_recp
+  data_process_6 -> BN_gen_exp_string
+  data_process_7 -> BN_mod_inverse_word
+  data_process_8 -> bn_from_montgomery_words
+  data_process_9 -> bn_sqr_normal
+  decomp_get_bits -> BN_reciprocal
+  decomp_huffman_decode -> BN_mod_exp_recp
+  decomp_lz77_decode -> BN_mod_exp_mont
+  decompress_data -> BN_div
+  dma3_transfer -> dl_state_boot_wait
+  draw_scaled_tile -> board_brush_dot
+  draw_single_tile -> board_plot
+  draw_tile_rect -> kbd_tint_rect
+  dslite_brightness_update -> guide_complete_step
+  dslite_clock_ctrl -> guide_fill_gauges
+  dslite_compute -> guide_draw_page
+  dslite_compute_2 -> guide_page_fade_in
+  dslite_func -> guide_draw_gauges
+  dslite_handler -> guide_update_steps
+  dslite_handler_2 -> guide_page_fade_out
+  dslite_helper -> guide_gauge_full
+  dslite_helper_2 -> guide_gauge_start
+  dslite_per_frame_handler -> guide_update
+  dslite_set_backlight -> guide_go_to_step
+  dslite_settings_factory_reset -> settings_clear_owner
+  dslite_setup_sprites -> guide_start
+  event_loop_handler -> dl_state_quit_confirm
+  frame_event_check -> dl_cancel
+  fw_load_resource -> WM_Reset
+  fw_settings_write -> WM_StartScan
+  gba_fade -> slide_leave
+  gba_func -> autostart_draw
+  gba_helper -> autostart_wait_message
+  gba_helper_2 -> slide_init
+  gba_save -> autostart_input
+  get_brightness_table_entry -> guide_current_step
+  get_substate -> wm_get_state
+  get_tile_buffer -> kbd_chr_size
+  gui_post_init -> menu_first_init
+  gui_state_common_exit -> gui_screen_common_run
+  gui_state_common_init -> gui_screen_common_init
+  gui_state_common_teardown -> gui_screen_common_leave
+  gui_state_common_update -> gui_screen_common_enter
+  gui_state_dispatch -> gui_screen_dispatch
+  handle_menu_navigation -> menu_move_selection
+  handle_touch_input -> arrow_pltt
+  heap_alloc -> acsign_alloc
+  heap_free -> acsign_free
+  ipc_compute -> MBi_ChildPortCallback
+  ipc_func -> MBi_IsSendEnabled
+  ipc_process -> changeScanChannel
+  ipc_send_message -> check_WMAPI_errcode
+  is_substate_overflow -> wm_is_error
+  kbd_clock_ctrl -> kbd_load_palette
+  kbd_compute -> kbd_key_held
+  kbd_compute_2 -> kbd_first_char_key
+  kbd_dispatch -> kbd_show_page
+  kbd_func -> kbd_draw_key_chars
+  kbd_helper -> rooms_cursor_step
+  kbd_process -> kbd_refresh_display
+  kbd_process_2 -> kbd_key_at
+  keyboard_build_tilemap -> kbd_build_screen
+  keyboard_get_state -> kbd_get_page
+  keyboard_handle_cursor_blink -> kbd_press_cursor_key
+  keyboard_handle_page_switch -> kbd_next_page
+  keyboard_init_layout -> kbd_select_tab
+  keyboard_render -> kbd_update
+  keyboard_set_cursor_pos -> kbd_setup
+  language_compute -> language_of_button
+  language_compute_2 -> language_button_of
+  language_compute_3 -> language_next_screen
+  language_fade -> language_slide_pair
+  language_process -> language_wait_message
+  language_save -> language_input
+  mem_compute -> BN_is_bit_set
+  mem_compute_10 -> WM_Finish
+  mem_compute_11 -> WM_GetAllowedChannel
+  mem_compute_12 -> WM_GetMPSendBufferSize
+  mem_compute_13 -> WM_ReadStatus
+  mem_compute_14 -> WM_SetIndCallback
+  mem_compute_15 -> WM_EndScan
+  mem_compute_16 -> WM_EndParent
+  mem_compute_17 -> WM_StartParent
+  mem_compute_18 -> WmCheckParentParameter
+  mem_compute_19 -> WM_End
+  mem_compute_2 -> BN_clear
+  mem_compute_20 -> WM_Initialize
+  mem_compute_21 -> WM_EndMP
+  mem_compute_3 -> BN_CTX_new
+  mem_compute_4 -> BN_new
+  mem_compute_5 -> BN_num_bits
+  mem_compute_6 -> acsign_sha1_init
+  mem_compute_7 -> acsign_heap_init
+  mem_compute_8 -> acsign_check_digest
+  mem_compute_9 -> WMi_CheckIdle
+  mem_copy -> acsign_memcpy
+  mem_dispatch -> acsign_sha1_final
+  mem_dispatch_2 -> acsign_sha1_update
+  mem_func -> BN_num_bits_word
+  mem_func_2 -> WMi_CheckStateEx
+  mem_func_3 -> WM_GetLinkLevel
+  mem_func_4 -> WM_GetMPReceiveBufferSize
+  mem_func_5 -> WM_Disconnect
+  mem_func_6 -> WM_StartConnect
+  mem_func_7 -> WM_SetParentParameter
+  mem_func_8 -> WM_SetMPDataToPortEx
+  mem_get -> WMi_GetSystemWork
+  mem_get_2 -> WMi_SetCallbackTable
+  mem_helper -> BN_CTX_init
+  mem_helper_2 -> BN_clear_free
+  mem_helper_3 -> acsign_memset
+  mem_helper_4 -> acsign_decrypt_info
+  mem_helper_5 -> WmClearFifoRecvFlag
+  mem_helper_6 -> WMi_CheckInitialized
+  mem_helper_7 -> WM_SetMPDataToPort
+  mem_process -> bn_add_words
+  mem_process_10 -> bn_fix_top
+  mem_process_11 -> bn_zexpand
+  mem_process_12 -> WmReceiveFifo
+  mem_process_13 -> WMi_SendCommand
+  mem_process_14 -> WM_Init
+  mem_process_2 -> bn_sqr_words
+  mem_process_3 -> bn_mul_words
+  mem_process_4 -> bn_mul_add_words
+  mem_process_5 -> BN_set_bit
+  mem_process_6 -> BN_ucmp
+  mem_process_7 -> BN_bn2bin
+  mem_process_8 -> BN_bin2bn
+  mem_process_9 -> BN_CTX_free
+  menu_compute -> gui_vblank_intr
+  menu_compute_2 -> gui_add_vblank_func
+  menu_compute_3 -> menu_power_off_fade
+  menu_compute_4 -> menu_close_user_group
+  menu_compute_5 -> menu_open_user_group
+  menu_compute_6 -> menu_close_date_group
+  menu_compute_7 -> menu_open_date_group
+  menu_compute_8 -> menu_close_options_group
+  menu_compute_9 -> menu_open_options_group
+  menu_fade -> menu_leave_to_screen
+  menu_fade_2 -> menu_leave_scroll
+  menu_fade_in_anim -> menu_enter_from_screen
+  menu_fade_out_anim -> menu_enter_scroll
+  menu_func -> menu_items_close
+  menu_func_2 -> menu_items_open
+  menu_handler -> menu_user_group_input
+  menu_handler_2 -> menu_date_group_input
+  menu_handler_3 -> menu_options_group_input
+  menu_on_event -> menu_power_off_ask
+  menu_process -> menu_groups_input
+  menu_process_2 -> menu_cursor_set_path
+  menu_render_bg_layers -> gamelist_draw
+  menu_render_items -> menu_cursor_step
+  menu_slide_in_anim -> menu_enter_slide
+  menu_update_scroll -> menu_draw_items
+  menu_update_sprites -> menu_update_frames
+  message_compute -> textbuf_toggle_small
+  message_compute_2 -> textbuf_toggle_semi_voiced
+  message_compute_3 -> textbuf_toggle_voiced
+  message_compute_4 -> textbuf_append
+  message_compute_5 -> text_is_cursor_at
+  message_compute_6 -> text_has_visible_char
+  message_get -> text_get_chars
+  message_helper -> textbuf_last_char
+  message_helper_2 -> textbuf_set
+  message_helper_3 -> text_edit_message
+  message_helper_4 -> text_edit_nickname
+  message_on_event -> textbuf_delete
+  misc_compute -> room_own_name_width
+  misc_process -> dl_sleep
+  multi_step_handler -> wm_handle_pending_reset
+  nickname_compute -> message_ok_pushed
+  nickname_draw -> message_draw_keyboard
+  nickname_func -> message_cancel_pushed
+  nickname_handle_backspace -> text_backspace
+  nickname_handle_char_input -> text_cycle_kana
+  nickname_helper -> message_fade_out_coef
+  nickname_helper_2 -> message_fade_in_coef
+  nickname_process -> message_update_labels
+  nickname_render_text -> nickname_update_labels
+  nickname_setup_sprites -> message_setup
+  nickname_update_display -> text_apply_key
+  palette_anim_update -> gamelist_vblank
+  palette_blend_step -> gamelist_remove_step
+  parse_tlv_data -> ASN1Skip
+  render_compute -> gamelist_selected_game
+  render_compute_10 -> gamelist_cursor_step
+  render_compute_2 -> gamelist_update
+  render_compute_3 -> gamelist_move_cursor
+  render_compute_4 -> gamelist_append
+  render_compute_5 -> gamelist_reset_ui
+  render_compute_6 -> gamelist_number_rows
+  render_compute_7 -> gamelist_keep_selection
+  render_compute_8 -> gamelist_keep_top
+  render_compute_9 -> gamelist_node_at
+  render_dispatch -> dl_change_state
+  render_fade -> gamelist_remove_all
+  render_func -> gamelist_unlink
+  render_func_2 -> gamelist_update_players
+  render_get -> gamelist_cursor_reset
+  render_handler -> gamelist_place_rows
+  render_helper -> gamelist_clear_node
+  render_helper_2 -> gamelist_arrows_reset
+  render_init -> gamelist_init
+  render_on_event -> dl_state_power_confirm
+  render_on_event_2 -> dl_state_lid_closed
+  render_process -> gamelist_choose
+  render_process_2 -> gamelist_empty
+  render_process_3 -> gamelist_idle
+  render_process_4 -> gamelist_add_game
+  render_process_5 -> gamelist_show_row
+  render_process_6 -> gamelist_arrows_step
+  res_compute -> wm_start_scan
+  res_compute_10 -> wm_set_game_info
+  res_compute_11 -> wm_disconnect_callback
+  res_compute_12 -> wm_disconnect
+  res_compute_13 -> wm_start_connect
+  res_compute_14 -> wm_end_parent
+  res_compute_15 -> wm_start_parent
+  res_compute_16 -> wm_parent_param_callback
+  res_compute_17 -> wm_set_parent_param
+  res_compute_18 -> wm_check_leaving
+  res_compute_19 -> wm_recv_mac_table
+  res_compute_2 -> wm_accept_parent
+  res_compute_20 -> wm_child_port_recv
+  res_compute_21 -> wm_child_disconnected
+  res_compute_22 -> wm_recv_hello
+  res_compute_23 -> wm_parent_port_recv
+  res_compute_24 -> wm_member_left
+  res_compute_25 -> wm_member_joined
+  res_compute_26 -> wm_parent_started
+  res_compute_27 -> wm_alone_alarm
+  res_compute_28 -> wm_port_callback
+  res_compute_29 -> wm_clear_mac_table
+  res_compute_3 -> wm_set_scan_param
+  res_compute_30 -> wm_dump_mac_table
+  res_compute_31 -> wm_reform_alarm
+  res_compute_32 -> wm_send_close
+  res_compute_33 -> wm_send_mac_table
+  res_compute_34 -> wm_send_hello
+  res_compute_35 -> wm_connect_parent
+  res_compute_36 -> wm_open_room
+  res_compute_37 -> wm_set_parent_channel
+  res_compute_38 -> wm_leave_room
+  res_compute_39 -> wm_free_mp
+  res_compute_4 -> wm_scan_next
+  res_compute_40 -> wm_parent_timeout
+  res_compute_41 -> wm_parents_free
+  res_compute_42 -> xfer_queue_empty
+  res_compute_43 -> xfer_queue_get
+  res_compute_44 -> xfer_queue_put
+  res_compute_45 -> xfer_queue_init
+  res_compute_46 -> xfer_send_done
+  res_compute_47 -> xfer_data_port_callback
+  res_compute_48 -> xfer_member_left
+  res_compute_49 -> xfer_recv_grant
+  res_compute_5 -> wm_set_channel
+  res_compute_50 -> xfer_recv_request
+  res_compute_51 -> xfer_reset
+  res_compute_52 -> xfer_send
+  res_compute_53 -> xfer_can_send
+  res_compute_54 -> xfer_free
+  res_compute_55 -> mp_send_callback
+  res_compute_56 -> mp_send_next
+  res_compute_57 -> mp_send_idle
+  res_compute_58 -> dl_boot_downloaded
+  res_compute_59 -> rtc_days_in_month
+  res_compute_6 -> wm_rejoin_callback
+  res_compute_60 -> rtc_offset_for
+  res_compute_7 -> wm_end_mp
+  res_compute_8 -> wm_start_mp
+  res_compute_9 -> wm_game_info_callback
+  res_dispatch -> wm_mp_callback
+  res_dispatch_2 -> wm_connect_callback
+  res_func -> wm_parent_found
+  res_func_10 -> wm_enter_room
+  res_func_11 -> wm_alloc_mp
+  res_func_12 -> xfer_send_data_chunk
+  res_func_13 -> xfer_send_request
+  res_func_14 -> xfer_ctrl_port_callback
+  res_func_15 -> xfer_recv_done
+  res_func_16 -> xfer_alloc
+  res_func_17 -> acsign_digest
+  res_func_2 -> wm_start_search
+  res_func_3 -> wm_reform_callback
+  res_func_4 -> wm_end_mp_callback
+  res_func_5 -> wm_leave_callback
+  res_func_6 -> wm_parent_callback
+  res_func_7 -> wm_beacon_sent
+  res_func_8 -> wm_set_room_info
+  res_func_9 -> wm_stop
+  res_get -> wm_get_room
+  res_get_2 -> wm_connect_beacon_lost
+  res_get_3 -> wm_connect_started
+  res_get_4 -> wm_get_aid
+  res_get_5 -> wm_random
+  res_get_6 -> wm_parents_count
+  res_handler -> xfer_sent_callback
+  res_handler_2 -> xfer_grant_next
+  res_handler_3 -> xfer_recv_data
+  res_handler_4 -> acsign_decrypt
+  res_handler_5 -> ParseSignHash
+  res_helper -> wm_join_found_host
+  res_helper_10 -> wm_parents_get
+  res_helper_11 -> xfer_queue_reset
+  res_helper_12 -> xfer_queue_free
+  res_helper_13 -> xfer_set_recv_callback
+  res_helper_14 -> mp_send_reset
+  res_helper_15 -> mp_send_free
+  res_helper_16 -> mp_send_init
+  res_helper_17 -> rtc_is_leap_year
+  res_helper_2 -> wm_stop_scan
+  res_helper_3 -> wm_scan_alarm
+  res_helper_4 -> wm_set_parent_filter
+  res_helper_5 -> wm_child_connected
+  res_helper_6 -> wm_cancel_alone_alarm
+  res_helper_7 -> wm_table_sent
+  res_helper_8 -> wm_parents_clear
+  res_helper_9 -> wm_parents_cancel_timeouts
+  res_init -> wm_init_parent_param
+  res_init_2 -> wm_parents_init
+  res_process -> wm_find_room_parent
+  res_process_10 -> wm_parents_add
+  res_process_11 -> rtc_to_seconds
+  res_process_12 -> acsign_compare
+  res_process_2 -> wm_connect_best_parent
+  res_process_3 -> wm_select_room
+  res_process_4 -> wm_free_scan
+  res_process_5 -> wm_alloc_scan
+  res_process_6 -> wm_get_mac_rank
+  res_process_7 -> wm_set_member_mac
+  res_process_8 -> wm_reset_mp
+  res_process_9 -> wm_parents_restart_timeouts
+  screen10_alarm_get_next -> screen10_time_run
+  screen10_alarm_init -> screen10_time_init
+  screen10_alarm_teardown -> screen10_time_leave
+  screen10_alarm_update -> screen10_time_enter
+  screen11_clock_get_next -> screen11_date_run
+  screen11_clock_init -> screen11_date_init
+  screen11_clock_teardown -> screen11_date_leave
+  screen11_clock_update -> screen11_date_enter
+  screen12_birthday_get_next -> screen12_birthday_run
+  screen12_birthday_teardown -> screen12_birthday_leave
+  screen12_birthday_update -> screen12_birthday_enter
+  screen13_gba_screen_get_next -> screen13_startup_mode_run
+  screen13_gba_screen_init -> screen13_startup_mode_init
+  screen13_gba_screen_teardown -> screen13_startup_mode_leave
+  screen13_gba_screen_update -> screen13_startup_mode_enter
+  screen14_boot_splash_get_next -> screen14_setup_start_run
+  screen14_boot_splash_init -> screen14_setup_start_init
+  screen14_boot_splash_teardown -> screen14_setup_start_leave
+  screen14_boot_splash_update -> screen14_setup_start_enter
+  screen15_power_off_get_next -> screen15_setup_intro_run
+  screen15_power_off_init -> screen15_setup_intro_init
+  screen15_power_off_teardown -> screen15_setup_intro_leave
+  screen15_power_off_update -> screen15_setup_intro_enter
+  screen1_main_menu_get_next -> screen1_menu_run
+  screen1_main_menu_init -> screen1_menu_init
+  screen1_main_menu_teardown -> screen1_menu_leave
+  screen1_main_menu_update -> screen1_menu_enter
+  screen2_settings_list_get_next -> screen2_agb_lcd_run
+  screen2_settings_list_init -> screen2_agb_lcd_init
+  screen2_settings_list_teardown -> screen2_agb_lcd_leave
+  screen2_settings_list_update -> screen2_agb_lcd_enter
+  screen4_language_get_next -> screen4_language_run
+  screen4_language_teardown -> screen4_language_leave
+  screen4_language_update -> screen4_language_enter
+  screen5_theme_select_get_next -> screen5_color_run
+  screen5_theme_select_init -> screen5_color_init
+  screen5_theme_select_teardown -> screen5_color_leave
+  screen5_theme_select_update -> screen5_color_enter
+  screen6_confirm_get_next -> screen6_touch_calib_run
+  screen6_confirm_init -> screen6_touch_calib_init
+  screen6_confirm_teardown -> screen6_touch_calib_leave
+  screen6_confirm_update -> screen6_touch_calib_enter
+  screen7_nickname_get_next -> screen7_nickname_run
+  screen7_nickname_teardown -> screen7_nickname_leave
+  screen7_nickname_update -> screen7_nickname_enter
+  screen8_message_get_next -> screen8_message_run
+  screen8_message_teardown -> screen8_message_leave
+  screen8_message_update -> screen8_message_enter
+  screen9_alarm_get_next -> screen9_alarm_run
+  screen9_alarm_teardown -> screen9_alarm_leave
+  screen9_alarm_update -> screen9_alarm_enter
+  screen_load_resource -> wm_reset
+  screen_transition_exec -> dl_state_wait_boot
+  set_substate -> wm_set_state
+  settings_fade -> agblcd_leave_slide
+  settings_fade_2 -> agblcd_leave_fade
+  settings_fade_3 -> agblcd_enter_slide
+  settings_fade_4 -> agblcd_enter_fade
+  settings_helper -> agblcd_wait_message
+  settings_process -> agblcd_draw
+  settings_save -> agblcd_input
+  spi_compute -> WM_SetLifeTime
+  spi_compute_10 -> MBi_CheckTGID
+  spi_compute_11 -> MBi_SetSSIDToBssDesc
+  spi_compute_12 -> MBw_RestartScan
+  spi_compute_13 -> MBw_SetScanBss
+  spi_compute_14 -> MB_End
+  spi_compute_15 -> MB_IsEnd
+  spi_compute_2 -> MBi_SendRequestDataPiece
+  spi_compute_3 -> MB_CommStartDownload
+  spi_compute_4 -> MBi_calc_cksum
+  spi_compute_5 -> MB_DeleteRecvGameInfoWithoutBssdesc
+  spi_compute_6 -> MB_DeleteRecvGameInfo
+  spi_compute_7 -> MBi_UnlockScanTarget
+  spi_compute_8 -> MBi_LockScanTarget
+  spi_compute_9 -> MBi_CheckSeqNoFixed
+  spi_dispatch -> MBi_MakeChildSendBuffer
+  spi_dispatch_2 -> MBi_ChildCallback
+  spi_file_seek -> WM_StartMPEx
+  spi_func_10 -> MBw_SendMP
+  spi_func_11 -> MBi_CommEnd
+  spi_func_12 -> MB_StartChild
+  spi_func_2 -> WM_SetGameInfo
+  spi_func_3 -> MBi_CommRequestFile
+  spi_func_4 -> MB_CommDownloadRequest
+  spi_func_5 -> MBi_RecvFixedBeacon
+  spi_func_6 -> MBi_AnalyzeBeacon
+  spi_func_7 -> MBi_CheckCompleteGameInfoFlagments
+  spi_func_8 -> MB_RecvGameInfoBeacon
+  spi_func_9 -> MBw_CommConnectToParent
+  spi_get -> MB_GetBeaconRecvStatus
+  spi_get_2 -> MBw_SetMaxScanTime
+  spi_get_3 -> MBi_SetMPData
+  spi_get_4 -> MBw_SetScanChannelSeek
+  spi_get_5 -> MBw_GetParentBssDesc
+  spi_helper -> MBi_CommCallChildError
+  spi_helper_2 -> MBi_CommChangeChildStateCallbackOnly
+  spi_helper_3 -> MB_CommSetChildStateCallback
+  spi_helper_4 -> MBi_BlockHeaderEnd
+  spi_helper_5 -> MBi_CheckSeqNoVolat
+  spi_helper_6 -> MBi_CheckMBParent
+  spi_helper_7 -> MB_InitRecvGameInfoStatus
+  spi_process -> MBi_RecvVolatBeacon
+  spi_process_2 -> MBi_InvalidateGameInfoBssID
+  spi_process_3 -> MB_CountGameInfoLifetime
+  spi_process_4 -> MBi_GetStoreElement
+  spi_process_5 -> MBi_StartCommon
+  spi_process_6 -> MB_Init
+  spi_register_callback -> WM_SetPortCallback
+  splash_helper -> guide_fade_out_coef
+  splash_helper_2 -> guide_fade_in_coef
+  state_compute_10 -> wm_reset_to_end
+  state_compute_11 -> wm_request_reset
+  state_compute_12 -> wm_end_scan
+  state_compute_2 -> dl_state_error
+  state_compute_3 -> wm_end_callback
+  state_compute_4 -> wm_end
+  state_compute_5 -> wm_initialize_callback
+  state_compute_6 -> wm_room_member_count
+  state_compute_7 -> wm_reset_to_idle
+  state_compute_8 -> wm_release
+  state_compute_9 -> wm_reset_to_stop
+  state_dispatch_2 -> wm_get_link_level
+  state_func_3 -> dl_boot_brightness_step
+  state_func_4 -> wm_reset_callback
+  state_func_5 -> wm_init
+  state_func_6 -> wm_idle_callback
+  state_func_7 -> wm_scan_callback
+  state_get -> wm_end_reset
+  state_get_2 -> wm_get_status
+  state_helper -> dl_state_boot
+  state_helper_2 -> wm_set_state_unless_fatal
+  state_helper_3 -> wm_restart
+  state_process -> dl_end_child
+  state_process_2 -> wm_initialize
+  state_process_3 -> wm_wait_idle
+  state_process_4 -> wm_shutdown
+  statusbar_date_update -> dl_state_fade_out
+  text_compute -> melody_request
+  text_compute_2 -> kbd_update_pending
+  text_compute_3 -> kbd_draw_latin
+  text_compute_4 -> kbd_draw_kana
+  text_compute_5 -> kbd_place_cursor
+  text_compute_6 -> kbd_toggle_small
+  text_compute_7 -> kbd_toggle_semi_voiced
+  text_dispatch -> kbd_key_to_char
+  text_func -> melody_set_note_length
+  text_func_2 -> kbd_update_shift
+  text_func_3 -> kbd_tint_char
+  text_func_4 -> kbd_next_kana_form
+  text_func_5 -> kbd_toggle_voiced
+  text_func_6 -> kbd_get_cursor_corners
+  text_get -> kbd_get_char
+  text_helper -> kbd_select_pictograms
+  text_helper_2 -> kbd_select_symbols
+  text_helper_3 -> kbd_select_accented
+  text_helper_4 -> kbd_select_kana
+  text_helper_5 -> kbd_select_latin
+  text_helper_6 -> kbd_is_small
+  text_helper_7 -> kbd_is_semi_voiced
+  text_helper_8 -> kbd_is_voiced
+  text_on_event -> kbd_play_key_sound
+  text_process -> melody_update
+  text_process_2 -> melody_start_requested
+  text_process_3 -> melody_note_count
+  text_process_4 -> kbd_convert_pair
+  text_process_5 -> kbd_find_key_towards
+  theme_blend_anim_step -> color_fade_in
+  theme_compute -> color_vblank
+  theme_compute_2 -> color_next_screen_cancel
+  theme_compute_3 -> color_next_screen_saved
+  theme_confirm_save -> color_wait_message
+  theme_fade -> color_fade_out
+  theme_func -> color_hide_tile
+  theme_handle_input -> color_input
+  theme_palette_cycle_anim -> color_show_tile
+  theme_process -> color_draw_sample
+  theme_render_preview -> color_draw
+  theme_scroll_decel -> color_scroll_in
+  theme_update_display -> color_move_cursor
+  tilemap_flush -> kbd_get_chr
+  touch_in_bounds -> board_in_draw_area
+  vector_clear -> acsign_bn_init
+  vector_copy -> BN_copy
+  vector_destroy -> BN_free
+  vector_ensure_capacity -> bn_expand2
+  vector_init -> BN_set_word
+  wifi_send_beacon -> mp_send
+== src/legacy/arm7gui/arm7gui_decomp.c: 616 functions, 616 renamed by address, 0 left
+  boot_get -> WMSP_GetSystemWork
+  boot_handler -> WmspIndicateMlmeDeAuthenticate
+  boot_handler_2 -> WmspIndicateMaMultiPollAck
+  boot_handler_3 -> WmspIndicateMaMultiPoll
+  boot_helper -> thunk_WMSP_GetBuffer4Callback2Wm9
+  boot_helper_10 -> thunk_OS_InitMutex
+  boot_helper_11 -> thunk_OS_CreateThread
+  boot_helper_12 -> thunk_MIi_CpuClear16
+  boot_helper_13 -> thunk_OS_CancelAlarm
+  boot_helper_2 -> WMSP_AddRssiToList
+  boot_helper_3 -> WMSP_GetRssi8
+  boot_helper_4 -> thunk__s32_div_f
+  boot_helper_5 -> thunk__s32_div_f
+  boot_helper_6 -> thunk_MIi_CpuClear16
+  boot_helper_7 -> thunk_MIi_CpuClear16
+  boot_helper_8 -> thunk_MIi_CpuClear16
+  boot_helper_9 -> thunk_OS_InitMessageQueue
+  boot_proc -> gui_Startup
+  boot_proc_10 -> WmspIndicateMaData
+  boot_proc_2 -> WMSP_GetAllowedChannel
+  boot_proc_3 -> WMSP_SetAllParams
+  boot_proc_4 -> WMSP_SetAllParams_part_4
+  boot_proc_5 -> WMSP_SetAllParams_part_3C
+  boot_proc_6 -> WMSP_CopyParentParam
+  boot_proc_7 -> WM_sp_init
+  boot_proc_8 -> WmspIndicateMlmeAssociate
+  boot_proc_9 -> WmspIndicateMaFatalErr
+  boot_util -> InitializeAllocateSystem
+  boot_util_10 -> WmspIndicateMlmeDisAssociate
+  boot_util_2 -> WmspError
+  boot_util_3 -> WMSP_GetLinkLevel
+  boot_util_4 -> WMSP_GetAverageLinkLevel
+  boot_util_5 -> WMSP_CheckMacAddress
+  boot_util_6 -> WMSP_CopyMacAddressSwap
+  boot_util_7 -> WMSP_WlRequest
+  boot_util_8 -> WmspIndicateMlmeAuthenticate
+  boot_util_9 -> WmspIndicateMlmeReAssociate
+  sound_dispatch -> RxManCtrlTask
+  sound_dispatch_2 -> ElementChecker
+  sound_get -> RxCfEndFrame
+  sound_handler -> NewDefragment
+  sound_handler_2 -> RxAuthFrame
+  sound_handler_3 -> RxProbeResFrame
+  sound_handler_4 -> RxReAssReqFrame
+  sound_handler_5 -> RxAssReqFrame
+  sound_handler_6 -> RxBeaconFrame
+  sound_handler_7 -> RxBeaconFrame_part_2EC
+  sound_handler_8 -> UpdateApList
+  sound_helper -> thunk__s32_div_f
+  sound_helper_10 -> thunk_MIi_CpuClear32
+  sound_helper_11 -> thunk__ll_udiv
+  sound_helper_12 -> thunk_MIi_CpuClear16
+  sound_helper_13 -> FLASH_DirectRead
+  sound_helper_2 -> thunk__s32_div_f
+  sound_helper_3 -> thunk_MI_WaitDma
+  sound_helper_4 -> thunk__s32_div_f
+  sound_helper_5 -> thunk__s32_div_f
+  sound_helper_6 -> thunk_MIi_CpuClear16
+  sound_helper_7 -> thunk_MIi_CpuClear32
+  sound_helper_8 -> thunk_MIi_CpuClear32
+  sound_helper_9 -> thunk_MIi_CpuClear32
+  sound_proc -> DefragTask
+  sound_proc_10 -> RxDisAssFrame
+  sound_proc_11 -> RxBeaconFrame_part_448
+  sound_proc_12 -> RxMpAckFrame
+  sound_proc_13 -> RxKeyDataFrame
+  sound_proc_14 -> UpdateApList_part_8C
+  sound_proc_15 -> FLASH_MakeImage
+  sound_proc_16 -> FLASH_VerifyCheckSum
+  sound_proc_2 -> CheckChallengeText
+  sound_proc_3 -> SetChallengeText
+  sound_proc_4 -> RxDeAuthFrame
+  sound_proc_5 -> RxAuthFrame_part_268
+  sound_proc_6 -> RxProbeReqFrame
+  sound_proc_7 -> thunk_MIi_CpuClear32_part_4
+  sound_proc_8 -> RxReAssResFrame
+  sound_proc_9 -> RxAssResFrame
+  sound_set -> thunk_MIi_CpuClear32
+  sound_set_2 -> RxKeyDataFrame_part_80
+  sound_set_3 -> RxDataFrameTask_part_5C
+  sound_util -> RxPsPollFrame
+  sound_util_2 -> RxProbeResFrame_part_1EC
+  sound_util_3 -> FLASH_Read
+  sound_util_4 -> FLASH_Wait
+  spi_handler -> MA_MpReqCmd
+  spi_handler_10 -> TxqPri
+  spi_handler_11 -> DefragTimerTask_part_44
+  spi_handler_12 -> MoreDefragment
+  spi_handler_13 -> MoreDefragment_part_40
+  spi_handler_2 -> MA_KeyDataReqCmd
+  spi_handler_3 -> MA_DataReqCmd
+  spi_handler_4 -> MakeReAssResFrame
+  spi_handler_5 -> MakeAssResFrame
+  spi_handler_6 -> MakeBeaconFrame
+  spi_handler_7 -> MakeBeaconFrame_part_104
+  spi_handler_8 -> TxqEndManCtrl
+  spi_handler_9 -> TxqEndData
+  spi_helper -> SetDSParamSet
+  spi_helper_2 -> thunk_MIi_CpuClear16
+  spi_helper_3 -> thunk___call_via_r2
+  spi_proc -> SetGameInfoElement
+  spi_proc_10 -> ClearTxData
+  spi_proc_11 -> TxqEndBroadCast
+  spi_proc_12 -> CopyTxFrmToMacBuf
+  spi_proc_13 -> TxqBroadCast
+  spi_proc_2 -> SetSupRateSet
+  spi_proc_3 -> MakeAuthFrame
+  spi_proc_4 -> MakeProbeResFrame
+  spi_proc_5 -> MakeProbeReqFrame
+  spi_proc_6 -> MakeAssReqFrame
+  spi_proc_7 -> UpdateGameInfoElement
+  spi_proc_8 -> DeleteAllTxFrames
+  spi_proc_9 -> DeleteTxFrames
+  spi_set -> DefragTimerTask
+  spi_util -> IssueMaDataConfirm
+  spi_util_10 -> TxPsPollFrame
+  spi_util_11 -> SetManCtrlFrame
+  spi_util_12 -> MessageDeleteTx
+  spi_util_13 -> ResetTxqPri
+  spi_util_14 -> ClearQueuedPri
+  spi_util_15 -> ClearTxMp
+  spi_util_16 -> ClearTxKeyData
+  spi_util_17 -> TxEndKeyData
+  spi_util_18 -> TxqEndPsPoll
+  spi_util_2 -> MA_ClrDataReqCmd
+  spi_util_3 -> MA_TestDataReqCmd
+  spi_util_4 -> SetSSIDElement
+  spi_util_5 -> InitManHeader
+  spi_util_6 -> MakePsPollFrame
+  spi_util_7 -> MakeDeAuthFrame
+  spi_util_8 -> MakeDisAssFrame
+  spi_util_9 -> UpdateGameInfoElement_part_80
+  sys_dispatch -> WmspIndicate
+  sys_get -> WmspIndicateFuncDummy
+  sys_get_2 -> WmspVAlarmHook
+  sys_get_3 -> WMSP_KickNextMP_Child_part_14
+  sys_handler -> WmspIndicateMaMultiPollEnd
+  sys_handler_2 -> WMSP_ParsePortPacket
+  sys_handler_3 -> WMSP_FlushSendQueue
+  sys_handler_4 -> WMSP_PutSendQueue
+  sys_handler_5 -> WmspMakePortPacket
+  sys_helper -> thunk__s32_div_f
+  sys_helper_10 -> thunk__s32_div_f
+  sys_helper_2 -> thunk__s32_div_f
+  sys_helper_3 -> thunk_OS_SetAlarm
+  sys_helper_4 -> thunk__s32_div_f
+  sys_helper_5 -> thunk__s32_div_f
+  sys_helper_6 -> thunk_OS_SetVAlarm
+  sys_helper_7 -> WMSP_SetVAlarm_part_38
+  sys_helper_8 -> WMSP_InitVAlarm
+  sys_helper_9 -> thunk_OS_CreateVAlarm
+  sys_proc -> WmspSetRssi
+  sys_proc_10 -> WMSP_WL_MlmeAuthenticate
+  sys_proc_11 -> WMSP_WL_MlmeScan
+  sys_proc_12 -> WMSP_WL_MlmePowerManagement
+  sys_proc_13 -> WmspChildAdjustVSync1
+  sys_proc_14 -> WmspExpendVRemain
+  sys_proc_15 -> WmspCalcVRemain
+  sys_proc_16 -> WmspCalcVRemain_part_C
+  sys_proc_17 -> WMSP_VAlarmIntr
+  sys_proc_18 -> WMSP_VAlarmSetMPData
+  sys_proc_19 -> WMSP_VAlarmSetMPData_part_34
+  sys_proc_2 -> WmspIndicateMlmeBeaconRecv
+  sys_proc_20 -> WmspGetTmptt
+  sys_proc_3 -> WMSP_RequestThread
+  sys_proc_4 -> WMSP_WL_ParamSetGameInfo
+  sys_proc_5 -> WMSP_WL_MaMp
+  sys_proc_6 -> WMSP_WL_MaKeyData
+  sys_proc_7 -> WMSP_WL_MlmeMeasureChannel
+  sys_proc_8 -> WMSP_WL_MlmeStart
+  sys_proc_9 -> WMSP_WL_MlmeAssociate
+  sys_util -> WmspIndicateMlmeBeaconLost
+  sys_util_10 -> WmspFromVAlarmToWmspThread
+  sys_util_11 -> WmspParentVAlarmMP
+  sys_util_12 -> WmspParentAdjustVSync
+  sys_util_13 -> WmspChildVAlarmMP
+  sys_util_14 -> WmspChildAdjustVSync2
+  sys_util_15 -> WmspSetVTSF
+  sys_util_16 -> WMSP_SetVAlarm
+  sys_util_17 -> WMSP_KickNextMP_Resume
+  sys_util_18 -> WMSP_KickNextMP_Child
+  sys_util_19 -> WMSP_KickNextMP_Parent
+  sys_util_2 -> WmspIndicateMlmeBeaconSend
+  sys_util_20 -> WmspGetTmptt_part_40
+  sys_util_3 -> WmspFreeBufOfWL
+  sys_util_4 -> WMSP_IndicateThread
+  sys_util_5 -> WMSP_WL_ParamSetAll
+  sys_util_6 -> WMSP_WL_MlmeDeAuthenticate
+  sys_util_7 -> WMSP_WL_MlmeJoin
+  sys_util_8 -> WmspError
+  sys_util_9 -> WMSP_EndMP_part_20
+  thunk_EXT_FUN_02300900 -> thunk_WM_sp_init
+  thunk_boot_helper -> thunk_WMSP_GetBuffer4Callback2Wm9
+  thunk_boot_helper_10 -> thunk_OS_InitMutex
+  thunk_boot_helper_11 -> thunk_OS_CreateThread
+  thunk_boot_helper_12 -> thunk_MIi_CpuClear16
+  thunk_boot_helper_13 -> thunk_OS_CancelAlarm
+  thunk_boot_helper_4 -> thunk__s32_div_f
+  thunk_boot_helper_5 -> thunk__s32_div_f
+  thunk_boot_helper_6 -> thunk_MIi_CpuClear16
+  thunk_boot_helper_7 -> thunk_MIi_CpuClear16
+  thunk_boot_helper_8 -> thunk_MIi_CpuClear16
+  thunk_boot_helper_9 -> thunk_OS_InitMessageQueue
+  thunk_boot_proc_4 -> thunk_WMSP_Wait4Wm9
+  thunk_boot_proc_5 -> thunk_WMSP_ReturnResult2Wm9
+  thunk_sound_handler_7 -> thunk_PM_SetLEDPattern
+  thunk_sound_helper -> thunk__s32_div_f
+  thunk_sound_helper_10 -> thunk_MIi_CpuClear32
+  thunk_sound_helper_11 -> thunk__ll_udiv
+  thunk_sound_helper_12 -> thunk_MIi_CpuClear16
+  thunk_sound_helper_2 -> thunk__s32_div_f
+  thunk_sound_helper_3 -> thunk_MI_WaitDma
+  thunk_sound_helper_4 -> thunk__s32_div_f
+  thunk_sound_helper_5 -> thunk__s32_div_f
+  thunk_sound_helper_6 -> thunk_MIi_CpuClear16
+  thunk_sound_helper_7 -> thunk_MIi_CpuClear32
+  thunk_sound_helper_8 -> thunk_MIi_CpuClear32
+  thunk_sound_helper_9 -> thunk_MIi_CpuClear32
+  thunk_sound_proc_11 -> thunk_SVC_CpuSetFast
+  thunk_sound_proc_14 -> thunk___call_via_r1
+  thunk_sound_proc_5 -> thunk_NVRAM_SoftwareReset
+  thunk_sound_proc_7 -> thunk_NVRAM_ReadStatusRegister
+  thunk_sound_set -> thunk_MIi_CpuClear32
+  thunk_sound_set_2 -> thunk__ll_mul
+  thunk_sound_set_3 -> thunk__u32_div_f
+  thunk_sound_util_2 -> thunk_NVRAM_ReadDataBytes
+  thunk_spi_handler_11 -> thunk_SPI_Unlock
+  thunk_spi_handler_13 -> thunk_SPI_Lock
+  thunk_spi_handler_7 -> thunk_PXI_SetFifoRecvCallback
+  thunk_spi_helper_2 -> thunk_MIi_CpuClear16
+  thunk_spi_helper_3 -> thunk___call_via_r2
+  thunk_spi_util_9 -> thunk_PXI_InitFifo
+  thunk_sys_get_3 -> thunk_AllocateHeapBuf
+  thunk_sys_helper -> thunk__s32_div_f
+  thunk_sys_helper_10 -> thunk__s32_div_f
+  thunk_sys_helper_2 -> thunk__s32_div_f
+  thunk_sys_helper_3 -> thunk_OS_SetAlarm
+  thunk_sys_helper_4 -> thunk__s32_div_f
+  thunk_sys_helper_5 -> thunk__s32_div_f
+  thunk_sys_helper_6 -> thunk_OS_SetVAlarm
+  thunk_sys_helper_7 -> thunk_DeleteHeapBuf
+  thunk_sys_helper_9 -> thunk_OS_CreateVAlarm
+  thunk_sys_proc_16 -> thunk_AddTask
+  thunk_sys_proc_19 -> thunk_ReleaseHeapBuf
+  thunk_sys_util_20 -> thunk_GetHeapBufNextAdrs
+  thunk_sys_util_9 -> thunk_boot_SetStatusFlag
+  thunk_wifi_get_3 -> thunk_OS_SetIrqFunction
+  thunk_wifi_helper -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_16 -> thunk_OS_GetTick
+  thunk_wifi_helper_17 -> thunk_OS_SetPeriodicAlarm
+  thunk_wifi_helper_19 -> thunk_OS_IsAlarmAvailable
+  thunk_wifi_helper_2 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_20 -> thunk__s32_div_f
+  thunk_wifi_helper_21 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_25 -> thunk_MIi_CpuClear32
+  thunk_wifi_helper_28 -> thunk___call_via_r5
+  thunk_wifi_helper_3 -> thunk_OS_GetLockID
+  thunk_wifi_helper_30 -> thunk_OS_UnlockMutex
+  thunk_wifi_helper_32 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_33 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_36 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_37 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_38 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_39 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_40 -> thunk_WSetStaState
+  thunk_wifi_helper_5 -> thunk_OS_EnableIrqMask
+  thunk_wifi_helper_53 -> thunk_MoveHeapBuf
+  thunk_wifi_helper_54 -> thunk_MIi_CpuClear16
+  thunk_wifi_helper_55 -> thunk__s32_div_f
+  thunk_wifi_helper_6 -> thunk_SendMessageToWmDirect
+  thunk_wifi_proc_17 -> thunk_OS_WakeupThreadDirect
+  thunk_wifi_proc_33 -> thunk_SND_BeginSleep
+  thunk_wifi_set_10 -> thunk_OS_RestoreInterrupts
+  thunk_wifi_set_13 -> thunk_MIi_CpuCopy16
+  thunk_wifi_set_14 -> thunk_MIi_CpuClearFast
+  thunk_wifi_set_15 -> thunk_MI_CpuCopy8
+  thunk_wifi_set_3 -> thunk_OS_LockMutex
+  thunk_wifi_set_5 -> thunk_OS_CreateHeap
+  thunk_wifi_set_6 -> thunk_OS_InitAlloc
+  thunk_wifi_set_9 -> thunk_OS_DisableInterrupts
+  thunk_wifi_util_13 -> thunk_WlIntrMpEndTask
+  thunk_wifi_util_24 -> thunk_OS_DisableIrqMask
+  thunk_wifi_util_36 -> thunk_OS_ReceiveMessage
+  thunk_wifi_util_37 -> thunk_OS_SendMessage
+  thunk_wifi_util_40 -> thunk_OS_SetArenaLo
+  thunk_wifi_util_45 -> thunk_OS_GetArenaLo
+  thunk_wifi_util_46 -> thunk_OS_GetArenaHi
+  thunk_wifi_util_48 -> thunk_OS_SetCurrentHeap
+  thunk_wifi_util_49 -> thunk_OS_FreeToHeap
+  thunk_wifi_util_56 -> thunk_OS_CreateAlarm
+  thunk_wifi_util_59 -> thunk_OS_Terminate
+  thunk_wifi_util_61 -> thunk_MI_DmaCopy16
+  wifi_get -> RND_seed
+  wifi_get_2 -> CheckEnableChannel
+  wifi_get_3 -> WEnableTmpttPowerSave_part_14
+  wifi_get_4 -> CAM_GetTbl
+  wifi_get_5 -> CAM_GetPowerMgtMode
+  wifi_get_6 -> CAM_IsActive
+  wifi_get_7 -> InitializeCmdIf
+  wifi_get_8 -> InitializeMLME
+  wifi_handler -> WMSP_SendMaMP
+  wifi_handler_2 -> WL_InitDriver
+  wifi_handler_3 -> WSetChannel
+  wifi_handler_4 -> DiagMacDmaMain
+  wifi_handler_5 -> CAM_SearchAdd
+  wifi_helper -> thunk_MIi_CpuClear16
+  wifi_helper_10 -> DMA_WepWriteHeaderData
+  wifi_helper_11 -> DMA_WriteHeaderData
+  wifi_helper_12 -> DMA_Write
+  wifi_helper_13 -> ClearTimeOut
+  wifi_helper_14 -> SetupUsTimeOut
+  wifi_helper_15 -> SetupTimeOut
+  wifi_helper_16 -> thunk_OS_GetTick
+  wifi_helper_17 -> thunk_OS_SetPeriodicAlarm
+  wifi_helper_18 -> WWait
+  wifi_helper_19 -> thunk_OS_IsAlarmAvailable
+  wifi_helper_2 -> thunk_MIi_CpuClear16
+  wifi_helper_20 -> thunk__s32_div_f
+  wifi_helper_21 -> thunk_MIi_CpuClear16
+  wifi_helper_22 -> BBP_Read
+  wifi_helper_23 -> MatchMacAdrs
+  wifi_helper_24 -> WInitCounter
+  wifi_helper_25 -> thunk_MIi_CpuClear32
+  wifi_helper_26 -> WSetMacAdrs1
+  wifi_helper_27 -> WSetPowerState
+  wifi_helper_28 -> thunk___call_via_r5
+  wifi_helper_29 -> WSetAuthAlgo
+  wifi_helper_3 -> thunk_OS_GetLockID
+  wifi_helper_30 -> WSetPreambleType_part_8C
+  wifi_helper_31 -> WSetWepKeyId
+  wifi_helper_32 -> thunk_MIi_CpuClear16
+  wifi_helper_33 -> thunk_MIi_CpuClear16
+  wifi_helper_34 -> ReleaseIntr
+  wifi_helper_35 -> InitializeIntr
+  wifi_helper_36 -> thunk_MIi_CpuClear16
+  wifi_helper_37 -> thunk_MIi_CpuClear16
+  wifi_helper_38 -> thunk_MIi_CpuClear16
+  wifi_helper_39 -> thunk_MIi_CpuClear16
+  wifi_helper_4 -> InitHeapBufMan
+  wifi_helper_40 -> thunk_WSetStaState
+  wifi_helper_41 -> CAM_GetFrameCount
+  wifi_helper_42 -> CAM_GetAID
+  wifi_helper_43 -> CAM_GetLastSeqCtrl
+  wifi_helper_44 -> CAM_GetAuthSeed
+  wifi_helper_45 -> CAM_GetMacAdrs
+  wifi_helper_46 -> CAM_GetStaState
+  wifi_helper_47 -> CAM_UpdateLifeTime
+  wifi_helper_48 -> CAM_SetAuthSeed
+  wifi_helper_49 -> CAM_SetLastSeqCtrl
+  wifi_helper_5 -> thunk_OS_EnableIrqMask
+  wifi_helper_50 -> CAM_SetSupRate
+  wifi_helper_51 -> CAM_SetCapaInfo
+  wifi_helper_52 -> CAM_SetRSSI
+  wifi_helper_53 -> thunk_MoveHeapBuf
+  wifi_helper_54 -> thunk_MIi_CpuClear16
+  wifi_helper_55 -> thunk__s32_div_f
+  wifi_helper_6 -> thunk_SendMessageToWmDirect
+  wifi_helper_7 -> SetFatalErr
+  wifi_helper_8 -> RND_rand
+  wifi_helper_9 -> RND_init
+  wifi_proc -> WMSP_SendMaKeyData
+  wifi_proc_10 -> DMA_Read
+  wifi_proc_11 -> CalcBbpCRC
+  wifi_proc_12 -> WElement2RateSet
+  wifi_proc_13 -> WCheckSSID
+  wifi_proc_14 -> WUpdateCounter
+  wifi_proc_15 -> WSetGameInfo
+  wifi_proc_16 -> WSetFrameLifeTime
+  wifi_proc_17 -> WSetChannel_part_154
+  wifi_proc_18 -> WSetDefaultParameters
+  wifi_proc_19 -> WSetSsid
+  wifi_proc_2 -> WMSP_InitSendQueue
+  wifi_proc_20 -> WSetDiversity
+  wifi_proc_21 -> WSetPreambleType
+  wifi_proc_22 -> DiagBaseBand
+  wifi_proc_23 -> DiagMacMemory
+  wifi_proc_24 -> DiagMacRegister
+  wifi_proc_25 -> CAM_InitElement
+  wifi_proc_26 -> InitCAM
+  wifi_proc_27 -> CAM_TimerTask
+  wifi_proc_28 -> CAM_ClrTIMElementBitmap
+  wifi_proc_29 -> CAM_SetTIMElementBitmap
+  wifi_proc_3 -> WMSP_SetEntry
+  wifi_proc_30 -> CAM_ReleaseAID
+  wifi_proc_31 -> CAM_AllocateAID
+  wifi_proc_32 -> CAM_SetStaState
+  wifi_proc_33 -> CAM_SearchAdd_part_9C
+  wifi_proc_34 -> CAM_Search
+  wifi_proc_35 -> MLME_IssueBeaconRecvIndication
+  wifi_proc_36 -> MLME_IssueReAssIndication
+  wifi_proc_37 -> MLME_IssueAssIndication
+  wifi_proc_4 -> WMSP_AutoDeAuth
+  wifi_proc_5 -> InitializeTask
+  wifi_proc_6 -> InitializeHeapBuf
+  wifi_proc_7 -> WCheckTxBuf
+  wifi_proc_8 -> WCheckTxBufIdBeforeFrame
+  wifi_proc_9 -> DMA_WriteCore
+  wifi_set -> InitRF
+  wifi_set_10 -> CAM_AllocateAID_part_28
+  wifi_set_11 -> CAM_SetAwake
+  wifi_set_12 -> CAM_SetPowerMgtMode
+  wifi_set_13 -> CAM_IncFrameCount
+  wifi_set_14 -> CAM_IncFrameCount_part_48
+  wifi_set_15 -> CAM_SearchAdd_part_4
+  wifi_set_2 -> WSetMainAntenna
+  wifi_set_3 -> WSetActiveZoneTime
+  wifi_set_4 -> WSetWepMode
+  wifi_set_5 -> WSetWepMode_part_18
+  wifi_set_6 -> WSetWepMode_part_8C
+  wifi_set_7 -> WSetMode
+  wifi_set_8 -> MultiPollRevicedClearSeq
+  wifi_set_9 -> CAM_AllocateAID_part_14
+  wifi_util -> WMSP_ResumeMaMP
+  wifi_util_10 -> WL_ReadByte
+  wifi_util_11 -> WL_WriteByte
+  wifi_util_12 -> WIntervalTimer
+  wifi_util_13 -> SetupPeriodicTimeOut_part_8
+  wifi_util_14 -> InitializeAlarm
+  wifi_util_15 -> InitBaseBand
+  wifi_util_16 -> InitMac
+  wifi_util_17 -> WConfigDevice
+  wifi_util_18 -> RF_Write
+  wifi_util_19 -> BBP_Write
+  wifi_util_2 -> WMSPi_CommonInit
+  wifi_util_20 -> WCalcManRate
+  wifi_util_21 -> WSetMacAdrs3
+  wifi_util_22 -> WClearAids
+  wifi_util_23 -> WSetAids
+  wifi_util_24 -> WSetGameInfo_part_40
+  wifi_util_25 -> WInitGameInfo
+  wifi_util_26 -> WDisableTmpttPowerSave
+  wifi_util_27 -> WWakeUp
+  wifi_util_28 -> WShutdown
+  wifi_util_29 -> WSetPowerMgtMode
+  wifi_util_3 -> WMSP_Enable
+  wifi_util_30 -> WSetTxTimeStampOffset
+  wifi_util_31 -> WSetRateSet
+  wifi_util_32 -> WSetDTIMPeriod
+  wifi_util_33 -> WSetBeaconPeriod
+  wifi_util_34 -> WSetBssid
+  wifi_util_35 -> WSetBeaconSendRecvIndicate
+  wifi_util_36 -> WSetDiversity_part_6C
+  wifi_util_37 -> WSetMainAntenna_part_48
+  wifi_util_38 -> WSetCCA_ED
+  wifi_util_39 -> WSetSsidMask
+  wifi_util_4 -> WlessLibReboot
+  wifi_util_40 -> WSetActiveZoneTime_part_8C
+  wifi_util_41 -> WSetBeaconLostThreshold
+  wifi_util_42 -> WSetBcSsidResponse
+  wifi_util_43 -> WSetBeaconType
+  wifi_util_44 -> WSetWepKey
+  wifi_util_45 -> WSetWepKey_part_18
+  wifi_util_46 -> WSetWepKey_part_24
+  wifi_util_47 -> WSetRate
+  wifi_util_48 -> WSetMode_part_34
+  wifi_util_49 -> WSetMode_part_5C
+  wifi_util_5 -> ReleaseAllHeapBuf
+  wifi_util_50 -> WSetEnableChannel
+  wifi_util_51 -> WSetRetryLimit
+  wifi_util_52 -> WSetMacAdrs
+  wifi_util_53 -> InitializeParam
+  wifi_util_54 -> DiagMacDma
+  wifi_util_55 -> CheckKeyTxEndMain
+  wifi_util_56 -> MultiPollRevicedClearSeq_part_40
+  wifi_util_57 -> InitializeCAM
+  wifi_util_58 -> CAM_GetTxRate
+  wifi_util_59 -> CAM_SetAwake_part_18
+  wifi_util_6 -> ReleaseAllWlHeapBuf
+  wifi_util_60 -> CAM_SetDoze
+  wifi_util_61 -> CAM_SetPowerMgtMode_part_40
+  wifi_util_62 -> CAM_DecFrameCount
+  wifi_util_63 -> CAM_AddBcFrame
+  wifi_util_64 -> WaitLoop_BbpAccess
+  wifi_util_65 -> WaitLoop_ClrAid
+  wifi_util_66 -> WaitLoop_Waitus
+  wifi_util_67 -> SendMessageToWmTask
+  wifi_util_68 -> MLME_IssueBeaconSendIndication
+  wifi_util_69 -> MLME_IssueBeaconLostIndication
+  wifi_util_7 -> RestoreTxFrame
+  wifi_util_70 -> MLME_IssueDisAssIndication
+  wifi_util_71 -> MLME_IssueDeAuthIndication
+  wifi_util_72 -> MLME_IssueAuthIndication
+  wifi_util_73 -> IssueMlmeConfirm
+  wifi_util_8 -> WaitMacStop
+  wifi_util_9 -> calc_NextCRC
+  thunk_wifi_util_46 @ 0x02300280 -> thunk_OS_GetArenaHi (veneer to 0x037FE55D decoded)
+  thunk_wifi_util_45 @ 0x0230028C -> thunk_OS_GetArenaLo (veneer to 0x037FE551 decoded)
+  thunk_wifi_set_6 @ 0x02300298 -> thunk_OS_InitAlloc (veneer to 0x037FE62D decoded)
+  thunk_wifi_util_40 @ 0x023002A4 -> thunk_OS_SetArenaLo (veneer to 0x037FE4B1 decoded)
+  thunk_wifi_util_46 @ 0x023002B0 -> thunk_OS_GetArenaHi (veneer to 0x037FE55D decoded)
+  thunk_wifi_util_45 @ 0x023002BC -> thunk_OS_GetArenaLo (veneer to 0x037FE551 decoded)
+  thunk_wifi_set_5 @ 0x023002C8 -> thunk_OS_CreateHeap (veneer to 0x037FE5B9 decoded)
+  thunk_wifi_util_59 @ 0x023002D4 -> thunk_OS_Terminate (veneer to 0x037FF1D5 decoded)
+  thunk_wifi_util_48 @ 0x023002E0 -> thunk_OS_SetCurrentHeap (veneer to 0x037FE6A9 decoded)
+  thunk_sound_proc_11 @ 0x023003C0 -> thunk_SVC_CpuSetFast (veneer to 0x03804919 decoded)
+  thunk_EXT_FUN_02300900 @ 0x023003CC -> thunk_WM_sp_init (veneer to 0x02300901 decoded)
+  thunk_sys_util_9 @ 0x023003D8 -> thunk_boot_SetStatusFlag (veneer to 0x037FAD41 decoded)
+  thunk_boot_helper @ 0x02300404 -> thunk_WMSP_GetBuffer4Callback2Wm9 (veneer to 0x037F8371 decoded)
+  boot_helper @ 0x02300408 -> thunk_WMSP_GetBuffer4Callback2Wm9 (veneer to 0x037F8371 decoded)
+  thunk_boot_proc_5 @ 0x02300414 -> thunk_WMSP_ReturnResult2Wm9 (veneer to 0x037F83ED decoded)
+  thunk_boot_proc_5 @ 0x02300418 -> thunk_WMSP_ReturnResult2Wm9 (veneer to 0x037F83ED decoded)
+  thunk_boot_helper_4 @ 0x02300598 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  boot_helper_4 @ 0x0230059C -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_boot_helper_5 @ 0x023005A4 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  boot_helper_5 @ 0x023005A8 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  boot_proc_4 @ 0x023005B4 -> WMSP_SetAllParams_part_4 (fragment of WMSP_SetAllParams @ 0x023005B0 (old analysis split it))
+  boot_proc_5 @ 0x023005EC -> WMSP_SetAllParams_part_3C (fragment of WMSP_SetAllParams @ 0x023005B0 (old analysis split it))
+  thunk_boot_helper_6 @ 0x023006EC -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  boot_helper_6 @ 0x023006F0 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_util_61 @ 0x023006F8 -> thunk_MI_DmaCopy16 (veneer to 0x037FF245 decoded)
+  thunk_wifi_util_61 @ 0x023006FC -> thunk_MI_DmaCopy16 (veneer to 0x037FF245 decoded)
+  thunk_boot_helper_7 @ 0x02300708 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  boot_helper_7 @ 0x0230070C -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_boot_helper_8 @ 0x02300714 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  boot_helper_8 @ 0x02300718 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_util_37 @ 0x02300868 -> thunk_OS_SendMessage (veneer to 0x037FE301 decoded)
+  thunk_wifi_util_37 @ 0x0230086C -> thunk_OS_SendMessage (veneer to 0x037FE301 decoded)
+  thunk_wifi_util_36 @ 0x023008C8 -> thunk_OS_ReceiveMessage (veneer to 0x037FE289 decoded)
+  thunk_wifi_util_36 @ 0x023008CC -> thunk_OS_ReceiveMessage (veneer to 0x037FE289 decoded)
+  thunk_wifi_proc_33 @ 0x023008D8 -> thunk_SND_BeginSleep (veneer to 0x037FF479 decoded)
+  thunk_wifi_proc_33 @ 0x023008DC -> thunk_SND_BeginSleep (veneer to 0x037FF479 decoded)
+  thunk_wifi_util_59 @ 0x023008E8 -> thunk_OS_Terminate (veneer to 0x037FF1D5 decoded)
+  thunk_wifi_util_59 @ 0x023008EC -> thunk_OS_Terminate (veneer to 0x037FF1D5 decoded)
+  thunk_boot_helper_9 @ 0x02300A04 -> thunk_OS_InitMessageQueue (veneer to 0x037FE35D decoded)
+  boot_helper_9 @ 0x02300A08 -> thunk_OS_InitMessageQueue (veneer to 0x037FE35D decoded)
+  thunk_boot_helper_10 @ 0x02300A14 -> thunk_OS_InitMutex (veneer to 0x037FE479 decoded)
+  boot_helper_10 @ 0x02300A18 -> thunk_OS_InitMutex (veneer to 0x037FE479 decoded)
+  thunk_boot_helper_11 @ 0x02300A24 -> thunk_OS_CreateThread (veneer to 0x037FDFCD decoded)
+  boot_helper_11 @ 0x02300A28 -> thunk_OS_CreateThread (veneer to 0x037FDFCD decoded)
+  thunk_wifi_proc_17 @ 0x02300A34 -> thunk_OS_WakeupThreadDirect (veneer to 0x037FDEE1 decoded)
+  thunk_wifi_proc_17 @ 0x02300A38 -> thunk_OS_WakeupThreadDirect (veneer to 0x037FDEE1 decoded)
+  thunk_spi_util_9 @ 0x02300A44 -> thunk_PXI_InitFifo (veneer to 0x03801E51 decoded)
+  thunk_spi_util_9 @ 0x02300A48 -> thunk_PXI_InitFifo (veneer to 0x03801E51 decoded)
+  thunk_spi_handler_7 @ 0x02300A54 -> thunk_PXI_SetFifoRecvCallback (veneer to 0x03801FB9 decoded)
+  thunk_spi_handler_7 @ 0x02300A58 -> thunk_PXI_SetFifoRecvCallback (veneer to 0x03801FB9 decoded)
+  thunk_wifi_set_13 @ 0x02300C84 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02300C88 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_boot_helper_12 @ 0x02300C90 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  boot_helper_12 @ 0x02300C94 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_set_15 @ 0x02300C9C -> thunk_MI_CpuCopy8 (veneer to 0x037FF3E0 decoded)
+  thunk_wifi_set_15 @ 0x02300CA0 -> thunk_MI_CpuCopy8 (veneer to 0x037FF3E0 decoded)
+  thunk_wifi_set_9 @ 0x02300FE0 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x02300FE4 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x02300FEC -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x02300FF0 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_boot_helper_13 @ 0x02300FF8 -> thunk_OS_CancelAlarm (veneer to 0x037FEA5D decoded)
+  boot_helper_13 @ 0x02300FFC -> thunk_OS_CancelAlarm (veneer to 0x037FEA5D decoded)
+  thunk_wifi_set_10 @ 0x02301008 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x0230100C -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_9 @ 0x023012B0 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x023012B4 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_sys_helper @ 0x023012BC -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sys_helper @ 0x023012C0 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_sys_helper_2 @ 0x023012C8 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sys_helper_2 @ 0x023012CC -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_sys_helper_3 @ 0x023012D4 -> thunk_OS_SetAlarm (veneer to 0x037FEB09 decoded)
+  sys_helper_3 @ 0x023012D8 -> thunk_OS_SetAlarm (veneer to 0x037FEB09 decoded)
+  thunk_wifi_set_10 @ 0x023012E4 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023012E8 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_boot_proc_4 @ 0x023012F0 -> thunk_WMSP_Wait4Wm9 (veneer to 0x037F83B5 decoded)
+  thunk_boot_proc_4 @ 0x023012F4 -> thunk_WMSP_Wait4Wm9 (veneer to 0x037F83B5 decoded)
+  thunk_wifi_set_9 @ 0x02301514 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x02301518 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x02301520 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x02301524 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_9 @ 0x0230165C -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x02301660 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_util_49 @ 0x02301668 -> thunk_OS_FreeToHeap (veneer to 0x037FE6D1 decoded)
+  thunk_wifi_util_49 @ 0x0230166C -> thunk_OS_FreeToHeap (veneer to 0x037FE6D1 decoded)
+  thunk_wifi_set_10 @ 0x02301678 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x0230167C -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_sound_proc_14 @ 0x02301844 -> thunk___call_via_r1 (veneer to 0x03805089 decoded)
+  thunk_sound_proc_14 @ 0x02301848 -> thunk___call_via_r1 (veneer to 0x03805089 decoded)
+  thunk_sys_helper_4 @ 0x023019DC -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sys_helper_4 @ 0x023019E0 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_set_13 @ 0x023019E8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x023019EC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301BDC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301BE0 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sys_helper_5 @ 0x02301C68 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sys_helper_5 @ 0x02301C6C -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_set_13 @ 0x02301C74 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301C78 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301C80 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301C84 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301CD8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301CDC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301D34 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301D38 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301D90 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301D94 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301DEC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301DF0 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E78 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E7C -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E84 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E88 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E90 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02301E94 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sound_handler_7 @ 0x02301F88 -> thunk_PM_SetLEDPattern (veneer to 0x038047BD decoded)
+  thunk_sound_handler_7 @ 0x02301F8C -> thunk_PM_SetLEDPattern (veneer to 0x038047BD decoded)
+  sys_util_9 @ 0x02302F40 -> WMSP_EndMP_part_20 (fragment of WMSP_EndMP @ 0x02302F20 (old analysis split it))
+  thunk_sys_helper_6 @ 0x02303390 -> thunk_OS_SetVAlarm (veneer to 0x037FEF9D decoded)
+  sys_helper_6 @ 0x02303394 -> thunk_OS_SetVAlarm (veneer to 0x037FEF9D decoded)
+  sys_proc_16 @ 0x023035C4 -> WmspCalcVRemain_part_C (fragment of WmspCalcVRemain @ 0x023035B8 (old analysis split it))
+  sys_helper_7 @ 0x02303750 -> WMSP_SetVAlarm_part_38 (fragment of WMSP_SetVAlarm @ 0x02303718 (old analysis split it))
+  thunk_sys_helper_9 @ 0x02303790 -> thunk_OS_CreateVAlarm (veneer to 0x037FEFFD decoded)
+  sys_helper_9 @ 0x02303794 -> thunk_OS_CreateVAlarm (veneer to 0x037FEFFD decoded)
+  sys_get_3 @ 0x023037DC -> WMSP_KickNextMP_Child_part_14 (fragment of WMSP_KickNextMP_Child @ 0x023037C8 (old analysis split it))
+  sys_proc_19 @ 0x02303848 -> WMSP_VAlarmSetMPData_part_34 (fragment of WMSP_VAlarmSetMPData @ 0x02303814 (old analysis split it))
+  thunk_wifi_set_9 @ 0x023038E4 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x023038E8 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x023038F0 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023038F4 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_9 @ 0x023038FC -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x02303900 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x02303908 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x0230390C -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  sys_util_20 @ 0x02303954 -> WmspGetTmptt_part_40 (fragment of WmspGetTmptt @ 0x02303914 (old analysis split it))
+  thunk_sys_helper_10 @ 0x0230398C -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sys_helper_10 @ 0x02303990 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_set_3 @ 0x02303D74 -> thunk_OS_LockMutex (veneer to 0x037FE425 decoded)
+  thunk_wifi_set_3 @ 0x02303D78 -> thunk_OS_LockMutex (veneer to 0x037FE425 decoded)
+  thunk_wifi_helper_30 @ 0x02303D84 -> thunk_OS_UnlockMutex (veneer to 0x037FE3E1 decoded)
+  thunk_wifi_helper_30 @ 0x02303D88 -> thunk_OS_UnlockMutex (veneer to 0x037FE3E1 decoded)
+  thunk_wifi_helper @ 0x023044C4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper @ 0x023044C8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_set_13 @ 0x0230458C -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02304590 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_helper_2 @ 0x0230461C -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_2 @ 0x02304620 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_util_56 @ 0x02304628 -> thunk_OS_CreateAlarm (veneer to 0x037FEC35 decoded)
+  thunk_wifi_util_56 @ 0x0230462C -> thunk_OS_CreateAlarm (veneer to 0x037FEC35 decoded)
+  thunk_wifi_set_14 @ 0x02304B18 -> thunk_MIi_CpuClearFast (veneer to 0x037FF37C decoded)
+  thunk_wifi_set_14 @ 0x02304B1C -> thunk_MIi_CpuClearFast (veneer to 0x037FF37C decoded)
+  thunk_wifi_helper_3 @ 0x02304B24 -> thunk_OS_GetLockID (veneer to 0x037FDBA8 decoded)
+  wifi_helper_3 @ 0x02304B28 -> thunk_OS_GetLockID (veneer to 0x037FDBA8 decoded)
+  thunk_sound_set_3 @ 0x02304B30 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x02304B34 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sys_proc_16 @ 0x02304BE8 -> thunk_AddTask (veneer to 0x037FB3C5 decoded)
+  thunk_sys_proc_16 @ 0x02304BEC -> thunk_AddTask (veneer to 0x037FB3C5 decoded)
+  thunk_sys_util_20 @ 0x02304C2C -> thunk_GetHeapBufNextAdrs (veneer to 0x037FB755 decoded)
+  thunk_sys_util_20 @ 0x02304C30 -> thunk_GetHeapBufNextAdrs (veneer to 0x037FB755 decoded)
+  thunk_sys_proc_19 @ 0x02304C3C -> thunk_ReleaseHeapBuf (veneer to 0x037FB649 decoded)
+  thunk_sys_proc_19 @ 0x02304C40 -> thunk_ReleaseHeapBuf (veneer to 0x037FB649 decoded)
+  thunk_sys_get_3 @ 0x02304D60 -> thunk_AllocateHeapBuf (veneer to 0x037FB5DD decoded)
+  thunk_sys_get_3 @ 0x02304D64 -> thunk_AllocateHeapBuf (veneer to 0x037FB5DD decoded)
+  thunk_wifi_util_24 @ 0x02304EE8 -> thunk_OS_DisableIrqMask (veneer to 0x037FDA65 decoded)
+  thunk_wifi_util_24 @ 0x02304EEC -> thunk_OS_DisableIrqMask (veneer to 0x037FDA65 decoded)
+  thunk_wifi_helper_5 @ 0x02304EF8 -> thunk_OS_EnableIrqMask (veneer to 0x037FDA91 decoded)
+  wifi_helper_5 @ 0x02304EFC -> thunk_OS_EnableIrqMask (veneer to 0x037FDA91 decoded)
+  thunk_wifi_helper_6 @ 0x02304F08 -> thunk_SendMessageToWmDirect (veneer to 0x037FB961 decoded)
+  wifi_helper_6 @ 0x02304F0C -> thunk_SendMessageToWmDirect (veneer to 0x037FB961 decoded)
+  thunk_sound_set_3 @ 0x023053BC -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x023053C0 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  wifi_util_13 @ 0x02305488 -> SetupPeriodicTimeOut_part_8 (fragment of SetupPeriodicTimeOut @ 0x02305480 (old analysis split it))
+  thunk_wifi_helper_16 @ 0x023054D0 -> thunk_OS_GetTick (veneer to 0x037FE869 decoded)
+  wifi_helper_16 @ 0x023054D4 -> thunk_OS_GetTick (veneer to 0x037FE869 decoded)
+  thunk_wifi_helper_17 @ 0x023054E0 -> thunk_OS_SetPeriodicAlarm (veneer to 0x037FEAB9 decoded)
+  wifi_helper_17 @ 0x023054E4 -> thunk_OS_SetPeriodicAlarm (veneer to 0x037FEAB9 decoded)
+  thunk_wifi_helper_19 @ 0x0230555C -> thunk_OS_IsAlarmAvailable (veneer to 0x037FEC3D decoded)
+  wifi_helper_19 @ 0x02305560 -> thunk_OS_IsAlarmAvailable (veneer to 0x037FEC3D decoded)
+  thunk_wifi_helper_20 @ 0x02305658 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  wifi_helper_20 @ 0x0230565C -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_helper_21 @ 0x02305720 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_21 @ 0x02305724 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_25 @ 0x02305B28 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  wifi_helper_25 @ 0x02305B2C -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  wifi_util_24 @ 0x02305C64 -> WSetGameInfo_part_40 (fragment of WSetGameInfo @ 0x02305C24 (old analysis split it))
+  thunk_wifi_set_13 @ 0x02305CAC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02305CB0 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02305CF4 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x02305CF8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  wifi_get_3 @ 0x02305D14 -> WEnableTmpttPowerSave_part_14 (fragment of WEnableTmpttPowerSave @ 0x02305D00 (old analysis split it))
+  thunk_sound_set_3 @ 0x02305DBC -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x02305DC0 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  wifi_proc_17 @ 0x023060E0 -> WSetChannel_part_154 (fragment of WSetChannel @ 0x02305F8C (old analysis split it))
+  thunk_wifi_helper_28 @ 0x02306154 -> thunk___call_via_r5 (veneer to 0x03805099 decoded)
+  wifi_helper_28 @ 0x02306158 -> thunk___call_via_r5 (veneer to 0x03805099 decoded)
+  wifi_util_36 @ 0x02306488 -> WSetDiversity_part_6C (fragment of WSetDiversity @ 0x0230641C (old analysis split it))
+  wifi_util_37 @ 0x02306500 -> WSetMainAntenna_part_48 (fragment of WSetMainAntenna @ 0x023064B8 (old analysis split it))
+  wifi_helper_30 @ 0x023065E0 -> WSetPreambleType_part_8C (fragment of WSetPreambleType @ 0x02306554 (old analysis split it))
+  wifi_util_40 @ 0x023066B0 -> WSetActiveZoneTime_part_8C (fragment of WSetActiveZoneTime @ 0x02306624 (old analysis split it))
+  wifi_util_45 @ 0x02306750 -> WSetWepKey_part_18 (fragment of WSetWepKey @ 0x02306738 (old analysis split it))
+  wifi_util_46 @ 0x0230675C -> WSetWepKey_part_24 (fragment of WSetWepKey @ 0x02306738 (old analysis split it))
+  wifi_set_5 @ 0x023067B8 -> WSetWepMode_part_18 (fragment of WSetWepMode @ 0x023067A0 (old analysis split it))
+  wifi_set_6 @ 0x0230682C -> WSetWepMode_part_8C (fragment of WSetWepMode @ 0x023067A0 (old analysis split it))
+  wifi_util_48 @ 0x023068A8 -> WSetMode_part_34 (fragment of WSetMode @ 0x02306874 (old analysis split it))
+  wifi_util_49 @ 0x023068D0 -> WSetMode_part_5C (fragment of WSetMode @ 0x02306874 (old analysis split it))
+  thunk_wifi_helper_32 @ 0x023069FC -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_32 @ 0x02306A00 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_33 @ 0x02306A08 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_33 @ 0x02306A0C -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_get_3 @ 0x02306D80 -> thunk_OS_SetIrqFunction (veneer to 0x037FDB15 decoded)
+  thunk_wifi_get_3 @ 0x02306D84 -> thunk_OS_SetIrqFunction (veneer to 0x037FDB15 decoded)
+  wifi_util_56 @ 0x02306E34 -> MultiPollRevicedClearSeq_part_40 (fragment of MultiPollRevicedClearSeq @ 0x02306DF4 (old analysis split it))
+  thunk_wifi_helper_36 @ 0x02306ED4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_36 @ 0x02306ED8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_37 @ 0x02306F44 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_37 @ 0x02306F48 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_38 @ 0x02306FD4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_38 @ 0x02306FD8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_39 @ 0x02306FE0 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_39 @ 0x02306FE4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_40 @ 0x023070B8 -> thunk_WSetStaState (veneer to 0x037FBE79 decoded)
+  wifi_helper_40 @ 0x023070BC -> thunk_WSetStaState (veneer to 0x037FBE79 decoded)
+  wifi_set_9 @ 0x02307304 -> CAM_AllocateAID_part_14 (fragment of CAM_AllocateAID @ 0x023072F0 (old analysis split it))
+  wifi_set_10 @ 0x02307318 -> CAM_AllocateAID_part_28 (fragment of CAM_AllocateAID @ 0x023072F0 (old analysis split it))
+  wifi_util_59 @ 0x023073D4 -> CAM_SetAwake_part_18 (fragment of CAM_SetAwake @ 0x023073BC (old analysis split it))
+  wifi_util_61 @ 0x02307444 -> CAM_SetPowerMgtMode_part_40 (fragment of CAM_SetPowerMgtMode @ 0x02307404 (old analysis split it))
+  wifi_set_14 @ 0x0230757C -> CAM_IncFrameCount_part_48 (fragment of CAM_IncFrameCount @ 0x02307534 (old analysis split it))
+  thunk_wifi_helper_53 @ 0x023075CC -> thunk_MoveHeapBuf (veneer to 0x037FB6A1 decoded)
+  wifi_helper_53 @ 0x023075D0 -> thunk_MoveHeapBuf (veneer to 0x037FB6A1 decoded)
+  wifi_set_15 @ 0x023075E0 -> CAM_SearchAdd_part_4 (fragment of CAM_SearchAdd @ 0x023075DC (old analysis split it))
+  wifi_proc_33 @ 0x02307678 -> CAM_SearchAdd_part_9C (fragment of CAM_SearchAdd @ 0x023075DC (old analysis split it))
+  thunk_sound_set_3 @ 0x02307804 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x02307808 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sys_helper_7 @ 0x0230788C -> thunk_DeleteHeapBuf (veneer to 0x037FB551 decoded)
+  thunk_sys_helper_7 @ 0x02307890 -> thunk_DeleteHeapBuf (veneer to 0x037FB551 decoded)
+  thunk_wifi_helper_54 @ 0x023078C8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  wifi_helper_54 @ 0x023078CC -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_wifi_helper_55 @ 0x023079BC -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  wifi_helper_55 @ 0x023079C0 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_set_13 @ 0x023079C8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x023079CC -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sound_set_3 @ 0x02309594 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x02309598 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_wifi_set_9 @ 0x023095A0 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x023095A4 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x023095AC -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023095B0 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_9 @ 0x023095B8 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x023095BC -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_sound_set_3 @ 0x023095C4 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x023095C8 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_wifi_set_10 @ 0x023095D0 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023095D4 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023095DC -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x023095E0 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_spi_helper_2 @ 0x02309AD4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  spi_helper_2 @ 0x02309AD8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  spi_util_9 @ 0x0230A050 -> UpdateGameInfoElement_part_80 (fragment of UpdateGameInfoElement @ 0x02309FD0 (old analysis split it))
+  spi_handler_7 @ 0x0230A1B8 -> MakeBeaconFrame_part_104 (fragment of MakeBeaconFrame @ 0x0230A0B4 (old analysis split it))
+  thunk_spi_helper_3 @ 0x0230A754 -> thunk___call_via_r2 (veneer to 0x0380508D decoded)
+  spi_helper_3 @ 0x0230A758 -> thunk___call_via_r2 (veneer to 0x0380508D decoded)
+  thunk_wifi_util_13 @ 0x0230A820 -> thunk_WlIntrMpEndTask (veneer to 0x037FD289 decoded)
+  thunk_wifi_util_13 @ 0x0230A824 -> thunk_WlIntrMpEndTask (veneer to 0x037FD289 decoded)
+  spi_handler_11 @ 0x0230B0F0 -> DefragTimerTask_part_44 (fragment of DefragTimerTask @ 0x0230B0AC (old analysis split it))
+  spi_handler_13 @ 0x0230B138 -> MoreDefragment_part_40 (fragment of MoreDefragment @ 0x0230B0F8 (old analysis split it))
+  thunk_wifi_set_13 @ 0x0230B2B4 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B2B8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sound_helper @ 0x0230B2C0 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sound_helper @ 0x0230B2C4 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_sound_helper_2 @ 0x0230B470 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sound_helper_2 @ 0x0230B474 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_wifi_set_13 @ 0x0230B47C -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B480 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B488 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B48C -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B494 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230B498 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sound_helper_3 @ 0x0230B4A0 -> thunk_MI_WaitDma (veneer to 0x037FF225 decoded)
+  sound_helper_3 @ 0x0230B4A4 -> thunk_MI_WaitDma (veneer to 0x037FF225 decoded)
+  thunk_sound_helper_4 @ 0x0230B4B0 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sound_helper_4 @ 0x0230B4B4 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  thunk_sound_set_3 @ 0x0230B4BC -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_set_3 @ 0x0230B4C0 -> thunk__u32_div_f (veneer to 0x03804DB0 decoded)
+  thunk_sound_helper_5 @ 0x0230B8B4 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sound_helper_5 @ 0x0230B8B8 -> thunk__s32_div_f (veneer to 0x03804BA4 decoded)
+  sound_proc_5 @ 0x0230BE3C -> RxAuthFrame_part_268 (fragment of RxAuthFrame @ 0x0230BBD4 (old analysis split it))
+  thunk_wifi_set_13 @ 0x0230BF5C -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230BF60 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  sound_util_2 @ 0x0230C154 -> RxProbeResFrame_part_1EC (fragment of RxProbeResFrame @ 0x0230BF68 (old analysis split it))
+  thunk_sound_helper_6 @ 0x0230C1AC -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  sound_helper_6 @ 0x0230C1B0 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_sound_helper_7 @ 0x0230C1B8 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_helper_7 @ 0x0230C1BC -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  thunk_sound_set @ 0x0230C248 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_set @ 0x0230C24C -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_proc_7 @ 0x0230C250 -> thunk_MIi_CpuClear32_part_4 (fragment of thunk_MIi_CpuClear32 @ 0x0230C24C (old analysis split it))
+  thunk_sound_helper_8 @ 0x0230C428 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_helper_8 @ 0x0230C42C -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  thunk_sound_helper_9 @ 0x0230C620 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_helper_9 @ 0x0230C624 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_handler_7 @ 0x0230C9BC -> RxBeaconFrame_part_2EC (fragment of RxBeaconFrame @ 0x0230C6D0 (old analysis split it))
+  sound_proc_11 @ 0x0230CB18 -> RxBeaconFrame_part_448 (fragment of RxBeaconFrame @ 0x0230C6D0 (old analysis split it))
+  thunk_sound_helper_10 @ 0x0230CBD8 -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  sound_helper_10 @ 0x0230CBDC -> thunk_MIi_CpuClear32 (veneer to 0x037FF350 decoded)
+  thunk_wifi_set_13 @ 0x0230CBE4 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230CBE8 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230CBF0 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_wifi_set_13 @ 0x0230CBF4 -> thunk_MIi_CpuCopy16 (veneer to 0x037FF334 decoded)
+  thunk_sound_helper_11 @ 0x0230CBFC -> thunk__ll_udiv (veneer to 0x0380494C decoded)
+  sound_helper_11 @ 0x0230CC00 -> thunk__ll_udiv (veneer to 0x0380494C decoded)
+  thunk_sound_set_2 @ 0x0230CC08 -> thunk__ll_mul (veneer to 0x03804B54 decoded)
+  thunk_sound_set_2 @ 0x0230CC0C -> thunk__ll_mul (veneer to 0x03804B54 decoded)
+  thunk_wifi_set_9 @ 0x0230CC14 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_9 @ 0x0230CC18 -> thunk_OS_DisableInterrupts (veneer to 0x037FF104 decoded)
+  thunk_wifi_set_10 @ 0x0230CC20 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  thunk_wifi_set_10 @ 0x0230CC24 -> thunk_OS_RestoreInterrupts (veneer to 0x037FF118 decoded)
+  sound_set_2 @ 0x0230CD54 -> RxKeyDataFrame_part_80 (fragment of RxKeyDataFrame @ 0x0230CCD4 (old analysis split it))
+  sound_set_3 @ 0x0230CFB0 -> RxDataFrameTask_part_5C (fragment of RxDataFrameTask @ 0x0230CF54 (old analysis split it))
+  sound_proc_14 @ 0x0230D288 -> UpdateApList_part_8C (fragment of UpdateApList @ 0x0230D1FC (old analysis split it))
+  thunk_sound_helper_12 @ 0x0230D2E4 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  sound_helper_12 @ 0x0230D2E8 -> thunk_MIi_CpuClear16 (veneer to 0x037FF31C decoded)
+  thunk_spi_handler_13 @ 0x0230D3A0 -> thunk_SPI_Lock (veneer to 0x03802F39 decoded)
+  thunk_spi_handler_13 @ 0x0230D3A4 -> thunk_SPI_Lock (veneer to 0x03802F39 decoded)
+  thunk_sound_util_2 @ 0x0230D3B0 -> thunk_NVRAM_ReadDataBytes (veneer to 0x03803F55 decoded)
+  thunk_sound_util_2 @ 0x0230D3B4 -> thunk_NVRAM_ReadDataBytes (veneer to 0x03803F55 decoded)
+  thunk_spi_handler_11 @ 0x0230D3C0 -> thunk_SPI_Unlock (veneer to 0x03802EF1 decoded)
+  thunk_spi_handler_11 @ 0x0230D3C4 -> thunk_SPI_Unlock (veneer to 0x03802EF1 decoded)
+  thunk_sound_proc_7 @ 0x0230D47C -> thunk_NVRAM_ReadStatusRegister (veneer to 0x03804051 decoded)
+  thunk_sound_proc_7 @ 0x0230D480 -> thunk_NVRAM_ReadStatusRegister (veneer to 0x03804051 decoded)
+  thunk_sound_proc_5 @ 0x0230D48C -> thunk_NVRAM_SoftwareReset (veneer to 0x03803C3D decoded)
+  thunk_sound_proc_5 @ 0x0230D490 -> thunk_NVRAM_SoftwareReset (veneer to 0x03803C3D decoded)
+  anim_advance_frame @ 0x0200A408 -> repeat_counter_step @ 0x02362F28
+  anim_reset @ 0x0200A400 -> repeat_counter_reset @ 0x02362F20
+  anim_is_at_target @ 0x0200A3E8 -> repeat_counter_is_firing @ 0x02362F08
+  touch_in_bounds @ 0x0200A530 -> board_in_draw_area @ 0x02363050
+== src\legacy\arm9\source\anim.c: 0 names changed
+  queue_event @ 0x0200F068 -> queue_event @ 0x02367B88
+  event_queue_peek @ 0x0200F000 -> event_queue_peek @ 0x02367B20
+  event_queue_dequeue @ 0x0200F020 -> event_queue_dequeue @ 0x02367B40
+  event_queue_reset @ 0x0200F0B4 -> event_queue_reset @ 0x02367BD4
+== src\legacy\arm9\source\event_queue.c: 0 names changed
+  gui_hw_init @ 0x0200035C -> gui_hw_init @ 0x02358E7C
+== src\legacy\arm9\source\gui_hw.c: 0 names changed
+  FUN_02000000 @ 0x02000000 -> gui_main @ 0x02358B20
+  FUN_02000080 @ 0x02000080 -> gui_screen_dispatch @ 0x02358BA0
+  FUN_020038c8 @ 0x020038C8 -> gui_screen_common_init @ 0x0235C3E8
+== src\legacy\arm9\source\gui_main.c: 0 names changed
+  keyboard_build_tilemap @ 0x020092E0 -> kbd_build_screen @ 0x02361E00
+  keyboard_set_cursor_pos @ 0x0200915C -> kbd_setup @ 0x02361C7C
+  keyboard_init_layout @ 0x02009060 -> kbd_select_tab @ 0x02361B80
+  keyboard_get_state @ 0x02009000 -> kbd_get_page @ 0x02361B20
+  keyboard_render @ 0x02008CD4 -> kbd_update @ 0x023617F4
+  keyboard_handle_cursor_blink @ 0x020089AC -> kbd_press_cursor_key @ 0x023614CC
+  keyboard_handle_page_switch @ 0x0200900C -> kbd_next_page @ 0x02361B2C
+== src\legacy\arm9\source\keyboard.c: 0 names changed
+  palette_anim_update @ 0x0200F5E4 -> gamelist_vblank @ 0x02368104
+  palette_blend_step @ 0x0200F63C -> gamelist_remove_step @ 0x0236815C
+  color_lerp_step @ 0x0200F6B4 -> gamelist_scroll_step @ 0x023681D4
+== src\legacy\arm9\source\palette_anim.c: 0 names changed
+  screen9_alarm_init @ 0x02004EB8 -> screen9_alarm_init @ 0x0235D9D8
+  screen9_alarm_update @ 0x02004E60 -> screen9_alarm_enter @ 0x0235D980
+  alarm_draw @ 0x020052E0 -> alarm_draw_screen @ 0x0235DE00
+  screen9_alarm_get_next @ 0x02004D5C -> screen9_alarm_run @ 0x0235D87C
+  alarm_fade_01 @ 0x02004FEC -> alarm_message_closed @ 0x0235DB0C
+  screen9_alarm_teardown @ 0x02004D2C -> screen9_alarm_leave @ 0x0235D84C
+  screen10_alarm_init @ 0x02005714 -> screen10_time_init @ 0x0235E234
+  screen10_alarm_update @ 0x020056C4 -> screen10_time_enter @ 0x0235E1E4
+  screen10_alarm_get_next @ 0x02005678 -> screen10_time_run @ 0x0235E198
+  alarm2_save_settings_01 @ 0x02005A5C -> time_draw @ 0x0235E57C
+  screen10_alarm_teardown @ 0x02005658 -> screen10_time_leave @ 0x0235E178
+== src\legacy\arm9\source\screen_alarm.c: 0 names changed
+  screen12_birthday_init @ 0x02006810 -> screen12_birthday_init @ 0x0235F330
+  screen12_birthday_update @ 0x020067C0 -> screen12_birthday_enter @ 0x0235F2E0
+  screen12_birthday_get_next @ 0x02006758 -> screen12_birthday_run @ 0x0235F278
+  birthday_save_settings_02 @ 0x02006E50 -> birthday_draw @ 0x0235F970
+  screen12_birthday_teardown @ 0x02006738 -> screen12_birthday_leave @ 0x0235F258
+  birthday_render @ 0x02006E50 -> birthday_draw @ 0x0235F970
+== src\legacy\arm9\source\screen_birthday.c: 0 names changed
+  screen6_confirm_init @ 0x02003138 -> screen6_touch_calib_init @ 0x0235BC58
+  calib_helper_2 @ 0x02003860 -> calib_reset @ 0x0235C380
+  screen6_confirm_update @ 0x02003128 -> screen6_touch_calib_enter @ 0x0235BC48
+  calib_draw_text_01 @ 0x020031E8 -> calib_draw @ 0x0235BD08
+  screen6_confirm_get_next @ 0x02002F68 -> screen6_touch_calib_run @ 0x0235BA88
+  calib_on_event_3 @ 0x0200375C -> calib_cross_fade @ 0x0235C27C
+  screen6_confirm_teardown @ 0x02002ED0 -> screen6_touch_calib_leave @ 0x0235B9F0
+== src\legacy\arm9\source\screen_calib.c: 0 names changed
+  screen11_clock_init @ 0x02005D64 -> screen11_date_init @ 0x0235E884
+  screen11_clock_update @ 0x02005D10 -> screen11_date_enter @ 0x0235E830
+  screen11_clock_get_next @ 0x02005CC4 -> screen11_date_run @ 0x0235E7E4
+  clock_save_settings_01 @ 0x02005A5C -> time_draw @ 0x0235E57C
+  screen11_clock_teardown @ 0x02005CA4 -> screen11_date_leave @ 0x0235E7C4
+== src\legacy\arm9\source\screen_clock.c: 0 names changed
+  dslite_per_frame_handler @ 0x02007DC8 -> guide_update @ 0x023608E8
+  dslite_clock_ctrl_01 @ 0x02007D64 -> guide_page_fade_in @ 0x02360884
+  dslite_draw @ 0x02007CF8 -> guide_draw_page @ 0x02360818
+  dslite_draw_2 @ 0x02007BC8 -> guide_page_fade_out @ 0x023606E8
+  dslite_set_backlight @ 0x02007DB0 -> guide_go_to_step @ 0x023608D0
+  dslite_brightness_update @ 0x02007E54 -> guide_complete_step @ 0x02360974
+  dslite_draw_3 @ 0x02007830 -> guide_gauge_start @ 0x02360350
+== src\legacy\arm9\source\screen_dslite.c: 0 names changed
+  screen13_gba_screen_init @ 0x02007164 -> screen13_startup_mode_init @ 0x0235FC84
+  screen13_gba_screen_update @ 0x020070D0 -> screen13_startup_mode_enter @ 0x0235FBF0
+  screen13_gba_screen_get_next @ 0x02007078 -> screen13_startup_mode_run @ 0x0235FB98
+  gba_save_settings_01 @ 0x020071F0 -> screen13_startup_mode_init_part_8C @ 0x0235FD10
+  screen13_gba_screen_teardown @ 0x02007034 -> screen13_startup_mode_leave @ 0x0235FB54
+  birthday_fade_in @ 0x020074F8 -> slide_enter @ 0x02360018
+  birthday_fade_out @ 0x020074E4 -> slide_arrows_in @ 0x02360004
+  check_input_or_touch @ 0x020075A0 -> arrow_pushed @ 0x023600C0
+  handle_touch_input @ 0x02007568 -> arrow_pltt @ 0x02360088
+== src\legacy\arm9\source\screen_gba.c: 0 names changed
+  screen4_language_init @ 0x02002168 -> screen4_language_init @ 0x0235AC88
+  screen4_language_update @ 0x020020CC -> screen4_language_enter @ 0x0235ABEC
+  screen4_language_get_next @ 0x0200201C -> screen4_language_run @ 0x0235AB3C
+  language_save_settings_01 @ 0x02002264 -> language_input @ 0x0235AD84
+  screen4_language_teardown @ 0x02001FC0 -> screen4_language_leave @ 0x0235AAE0
+== src\legacy\arm9\source\screen_language.c: 0 names changed
+  screen1_main_menu_init @ 0x02000684 -> screen1_menu_init @ 0x023591A4
+  screen1_main_menu_update @ 0x02000624 -> screen1_menu_enter @ 0x02359144
+  menu_slide_in_anim @ 0x02000B98 -> menu_enter_slide @ 0x023596B8
+  menu_fade_in_anim @ 0x02000AD4 -> menu_enter_from_screen @ 0x023595F4
+  menu_fade_out_anim @ 0x02000A28 -> menu_enter_scroll @ 0x02359548
+== src\legacy\arm9\source\screen_menu.c: 0 names changed
+  screen8_message_init @ 0x02004A00 -> screen8_message_init @ 0x0235D520
+  screen8_message_update @ 0x020047B8 -> screen8_message_enter @ 0x0235D2D8
+  screen8_message_get_next @ 0x02004858 -> screen8_message_run @ 0x0235D378
+  screen8_message_teardown @ 0x02004714 -> screen8_message_leave @ 0x0235D234
+== src\legacy\arm9\source\screen_message.c: 0 names changed
+  screen7_nickname_init @ 0x02004170 -> screen7_nickname_init @ 0x0235CC90
+  nickname_setup_sprites_01 @ 0x020043E4 -> message_setup_part_80 @ 0x0235CF04
+  screen7_nickname_update @ 0x02003EF0 -> screen7_nickname_enter @ 0x0235CA10
+  screen7_nickname_get_next @ 0x02003F90 -> screen7_nickname_run @ 0x0235CAB0
+  nickname_render_text @ 0x02003D44 -> nickname_update_labels @ 0x0235C864
+  nickname_save_settings_01 @ 0x02003E28 -> nickname_next_screen @ 0x0235C948
+  screen7_nickname_teardown @ 0x02003E48 -> screen7_nickname_leave @ 0x0235C968
+== src\legacy\arm9\source\screen_nickname.c: 0 names changed
+  screen2_settings_list_init @ 0x02001AC0 -> screen2_agb_lcd_init @ 0x0235A5E0
+  screen2_settings_list_update @ 0x02001A88 -> screen2_agb_lcd_enter @ 0x0235A5A8
+  settings_fade_01 @ 0x02001BD4 -> agblcd_leave_slide @ 0x0235A6F4
+  settings_fade_02 @ 0x02001C1C -> agblcd_leave_fade @ 0x0235A73C
+  settings_setup_sprites_01 @ 0x02001E98 -> agblcd_draw @ 0x0235A9B8
+  screen2_settings_list_get_next @ 0x02001A30 -> screen2_agb_lcd_run @ 0x0235A550
+  settings_save_settings_01 @ 0x02001CA8 -> agblcd_input @ 0x0235A7C8
+  screen2_settings_list_teardown @ 0x020019E4 -> screen2_agb_lcd_leave @ 0x0235A504
+== src\legacy\arm9\source\screen_settings.c: 0 names changed
+  screen14_boot_splash_init @ 0x02007670 -> screen14_setup_start_init @ 0x02360190
+  screen14_boot_splash_update @ 0x0200762C -> screen14_setup_start_enter @ 0x0236014C
+  screen14_boot_splash_get_next @ 0x020075DC -> screen14_setup_start_run @ 0x023600FC
+  screen14_boot_splash_teardown @ 0x020075CC -> screen14_setup_start_leave @ 0x023600EC
+  screen15_power_off_init @ 0x020077B4 -> screen15_setup_intro_init @ 0x023602D4
+  screen15_power_off_update @ 0x020077B0 -> screen15_setup_intro_enter @ 0x023602D0
+  screen15_power_off_get_next @ 0x02007770 -> screen15_setup_intro_run @ 0x02360290
+  screen15_power_off_teardown @ 0x0200776C -> screen15_setup_intro_leave @ 0x0236028C
+== src\legacy\arm9\source\screen_splash.c: 0 names changed
+  screen5_theme_select_init @ 0x020029D4 -> screen5_color_init @ 0x0235B4F4
+  screen5_theme_select_update @ 0x02002768 -> screen5_color_enter @ 0x0235B288
+  screen5_theme_select_get_next @ 0x0200272C -> screen5_color_run @ 0x0235B24C
+  screen5_theme_select_teardown @ 0x0200267C -> screen5_color_leave @ 0x0235B19C
+  theme_handle_input @ 0x02002B54 -> color_input @ 0x0235B674
+  theme_blend_anim_step @ 0x0200299C -> color_fade_in @ 0x0235B4BC
+  theme_scroll_decel @ 0x0200293C -> color_scroll_in @ 0x0235B45C
+== src\legacy\arm9\source\screen_theme.c: 0 names changed
+  font_load_and_decompress @ 0x020080C4 -> melody_update @ 0x02360BE4
+  font_get_char_width @ 0x02008074 -> melody_set_note_length @ 0x02360B94
+  draw_tile_rect @ 0x02008814 -> kbd_tint_rect @ 0x02361334
+  tilemap_flush @ 0x02008C10 -> kbd_get_chr @ 0x02361730
+  get_tile_buffer @ 0x02008C08 -> kbd_chr_size @ 0x02361728
+  text_measure_string @ 0x02008204 -> melody_start_requested @ 0x02360D24
+  text_word_wrap @ 0x020082E0 -> melody_request @ 0x02360E00
+  text_buffer_insert @ 0x02008AE0 -> kbd_toggle_semi_voiced @ 0x02361600
+  text_buffer_delete @ 0x02008B24 -> kbd_toggle_voiced @ 0x02361644
+  tilemap_write_entry @ 0x020089B8 -> kbd_is_small @ 0x023614D8
+== src\legacy\arm9\source\text.c: 0 names changed
+== src\arm7\gui\gui_boot.c: 56 names changed
+  boot_handler_2 -> WmspIndicateMaMultiPollAck
+  boot_handler_3 -> WmspIndicateMaMultiPoll
+  boot_helper_2 -> WMSP_AddRssiToList
+  boot_helper_3 -> WMSP_GetRssi8
+  boot_proc_10 -> WmspIndicateMaData
+  boot_proc_2 -> WMSP_GetAllowedChannel
+  boot_proc_3 -> WMSP_SetAllParams
+  boot_proc_4 -> WMSP_SetAllParams_part_4
+  boot_proc_5 -> WMSP_SetAllParams_part_3C
+  boot_proc_6 -> WMSP_CopyParentParam
+  boot_proc_7 -> WM_sp_init
+  boot_proc_8 -> WmspIndicateMlmeAssociate
+  boot_proc_9 -> WmspIndicateMaFatalErr
+  boot_util_10 -> WmspIndicateMlmeDisAssociate
+  boot_util_2 -> WmspError
+  boot_util_3 -> WMSP_GetLinkLevel
+  boot_util_4 -> WMSP_GetAverageLinkLevel
+  boot_util_5 -> WMSP_CheckMacAddress
+  boot_util_6 -> WMSP_CopyMacAddressSwap
+  boot_util_7 -> WMSP_WlRequest
+  boot_util_8 -> WmspIndicateMlmeAuthenticate
+  boot_util_9 -> WmspIndicateMlmeReAssociate
+  sub_037F8370 -> WMSP_GetBuffer4Callback2Wm9
+  sub_037FAD40 -> boot_SetStatusFlag
+  sub_037FDEE0 -> OS_WakeupThreadDirect
+  sub_037FDFCC -> OS_CreateThread
+  sub_037FE288 -> OS_ReceiveMessage
+  sub_037FE300 -> OS_SendMessage
+  sub_037FE35C -> OS_InitMessageQueue
+  sub_037FE478 -> OS_InitMutex
+  sub_037FE4B0 -> OS_SetArenaLo
+  sub_037FE550 -> OS_GetArenaLo
+  sub_037FE55C -> OS_GetArenaHi
+  sub_037FE5B8 -> OS_CreateHeap
+  sub_037FE62C -> OS_InitAlloc
+  sub_037FE6A8 -> OS_SetCurrentHeap
+  sub_037FEA5C -> OS_CancelAlarm
+  sub_037FEB08 -> OS_SetAlarm
+  sub_037FF104 -> OS_DisableInterrupts
+  sub_037FF118 -> OS_RestoreInterrupts
+  sub_037FF1D4 -> OS_Terminate
+  sub_037FF244 -> MI_DmaCopy16
+  sub_037FF31C -> MIi_CpuClear16
+  sub_037FF334 -> MIi_CpuCopy16
+  sub_037FF3E0 -> MI_CpuCopy8
+  sub_037FF478 -> SND_BeginSleep
+  sub_03801E50 -> PXI_InitFifo
+  sub_03801FB8 -> PXI_SetFifoRecvCallback
+  sub_03804918 -> SVC_CpuSetFast
+  sub_03804BA4 -> _s32_div_f
+  sys_handler_2 -> WMSP_ParsePortPacket
+  sys_handler_3 -> WMSP_FlushSendQueue
+  sys_util_5 -> WMSP_WL_ParamSetAll
+  thunk_boot_proc_5 -> thunk_WMSP_ReturnResult2Wm9
+  thunk_wifi_util_37 -> thunk_OS_SendMessage
+  wifi_handler_2 -> WL_InitDriver
+  sys_helper_2 @ 0x037F90CC -> thunk__s32_div_f @ 0x023012CC
+== src\arm7\gui\gui_sys_a.c: 68 names changed
+  boot_handler_2 -> WmspIndicateMaMultiPollAck
+  boot_handler_3 -> WmspIndicateMaMultiPoll
+  boot_helper_2 -> WMSP_AddRssiToList
+  boot_helper_3 -> WMSP_GetRssi8
+  boot_proc_10 -> WmspIndicateMaData
+  boot_proc_8 -> WmspIndicateMlmeAssociate
+  boot_proc_9 -> WmspIndicateMaFatalErr
+  boot_util_10 -> WmspIndicateMlmeDisAssociate
+  boot_util_4 -> WMSP_GetAverageLinkLevel
+  boot_util_7 -> WMSP_WlRequest
+  boot_util_8 -> WmspIndicateMlmeAuthenticate
+  boot_util_9 -> WmspIndicateMlmeReAssociate
+  sound_proc_14 -> UpdateApList_part_8C
+  sub_037FE288 -> OS_ReceiveMessage
+  sub_037FE300 -> OS_SendMessage
+  sub_037FE6D0 -> OS_FreeToHeap
+  sub_037FEB08 -> OS_SetAlarm
+  sub_037FEF9C -> OS_SetVAlarm
+  sub_037FF104 -> OS_DisableInterrupts
+  sub_037FF118 -> OS_RestoreInterrupts
+  sub_037FF244 -> MI_DmaCopy16
+  sub_037FF334 -> MIi_CpuCopy16
+  sub_03804BA4 -> _s32_div_f
+  sub_03805088 -> __call_via_r1
+  sys_get_2 -> WmspVAlarmHook
+  sys_handler_2 -> WMSP_ParsePortPacket
+  sys_handler_3 -> WMSP_FlushSendQueue
+  sys_helper_2 -> thunk__s32_div_f
+  sys_helper_3 -> thunk_OS_SetAlarm
+  sys_helper_4 -> thunk__s32_div_f
+  sys_helper_5 -> thunk__s32_div_f
+  sys_helper_6 -> thunk_OS_SetVAlarm
+  sys_proc_10 -> WMSP_WL_MlmeAuthenticate
+  sys_proc_11 -> WMSP_WL_MlmeScan
+  sys_proc_12 -> WMSP_WL_MlmePowerManagement
+  sys_proc_2 -> WmspIndicateMlmeBeaconRecv
+  sys_proc_3 -> WMSP_RequestThread
+  sys_proc_4 -> WMSP_WL_ParamSetGameInfo
+  sys_proc_5 -> WMSP_WL_MaMp
+  sys_proc_6 -> WMSP_WL_MaKeyData
+  sys_proc_7 -> WMSP_WL_MlmeMeasureChannel
+  sys_proc_8 -> WMSP_WL_MlmeStart
+  sys_proc_9 -> WMSP_WL_MlmeAssociate
+  sys_util_10 -> WmspFromVAlarmToWmspThread
+  sys_util_11 -> WmspParentVAlarmMP
+  sys_util_2 -> WmspIndicateMlmeBeaconSend
+  sys_util_3 -> WmspFreeBufOfWL
+  sys_util_4 -> WMSP_IndicateThread
+  sys_util_5 -> WMSP_WL_ParamSetAll
+  sys_util_6 -> WMSP_WL_MlmeDeAuthenticate
+  sys_util_7 -> WMSP_WL_MlmeJoin
+  sys_util_8 -> WmspError
+  sys_util_9 -> WMSP_EndMP_part_20
+  thunk_boot_proc_4 -> thunk_WMSP_Wait4Wm9
+  thunk_boot_proc_5 -> WMSP_SetAllParams_part_3C
+  thunk_sound_proc_14 -> thunk___call_via_r1
+  thunk_sys_helper_2 -> thunk__s32_div_f
+  thunk_sys_helper_3 -> thunk_OS_SetAlarm
+  thunk_sys_helper_4 -> thunk__s32_div_f
+  thunk_sys_helper_5 -> thunk__s32_div_f
+  thunk_sys_helper_6 -> thunk_OS_SetVAlarm
+  wifi_set_10 -> CAM_AllocateAID_part_28
+  wifi_set_13 -> CAM_IncFrameCount
+  wifi_set_9 -> CAM_AllocateAID_part_14
+  wifi_util_36 -> WSetDiversity_part_6C
+  wifi_util_37 -> WSetMainAntenna_part_48
+  wifi_util_49 -> WSetMode_part_5C
+  wifi_util_61 -> CAM_SetPowerMgtMode_part_40
+== src\arm7\gui\gui_sys_b.c: 66 names changed
+  boot_proc_5 -> WMSP_SetAllParams_part_3C
+  sub_037FE3E1 -> OS_UnlockMutex
+  sub_037FE425 -> OS_LockMutex
+  sub_037FEF9D -> OS_SetVAlarm
+  sub_037FEFFD -> OS_CreateVAlarm
+  sub_037FF104 -> OS_DisableInterrupts
+  sub_037FF118 -> OS_RestoreInterrupts
+  sub_037FF244 -> MI_DmaCopy16
+  sub_03804BA4 -> _s32_div_f
+  sys_get_2 -> WmspVAlarmHook
+  sys_get_3 -> WMSP_KickNextMP_Child_part_14
+  sys_handler_2 -> WMSP_ParsePortPacket
+  sys_handler_3 -> WMSP_FlushSendQueue
+  sys_handler_4 -> WMSP_PutSendQueue
+  sys_handler_5 -> WmspMakePortPacket
+  sys_helper_10 -> thunk__s32_div_f
+  sys_helper_2 -> thunk__s32_div_f
+  sys_helper_3 -> thunk_OS_SetAlarm
+  sys_helper_4 -> thunk__s32_div_f
+  sys_helper_5 -> thunk__s32_div_f
+  sys_helper_6 -> thunk_OS_SetVAlarm
+  sys_helper_7 -> WMSP_SetVAlarm_part_38
+  sys_helper_8 -> WMSP_InitVAlarm
+  sys_helper_9 -> thunk_OS_CreateVAlarm
+  sys_proc_13 -> WmspChildAdjustVSync1
+  sys_proc_14 -> WmspExpendVRemain
+  sys_proc_15 -> WmspCalcVRemain
+  sys_proc_16 -> WmspCalcVRemain_part_C
+  sys_proc_17 -> WMSP_VAlarmIntr
+  sys_proc_18 -> WMSP_VAlarmSetMPData
+  sys_proc_19 -> WMSP_VAlarmSetMPData_part_34
+  sys_proc_2 -> WmspIndicateMlmeBeaconRecv
+  sys_proc_20 -> WmspGetTmptt
+  sys_proc_3 -> WMSP_RequestThread
+  sys_proc_4 -> WMSP_WL_ParamSetGameInfo
+  sys_proc_5 -> WMSP_WL_MaMp
+  sys_proc_6 -> WMSP_WL_MaKeyData
+  sys_proc_7 -> WMSP_WL_MlmeMeasureChannel
+  sys_proc_8 -> WMSP_WL_MlmeStart
+  sys_util_10 -> WmspFromVAlarmToWmspThread
+  sys_util_11 -> WmspParentVAlarmMP
+  sys_util_12 -> WmspParentAdjustVSync
+  sys_util_13 -> WmspChildVAlarmMP
+  sys_util_14 -> WmspChildAdjustVSync2
+  sys_util_15 -> WmspSetVTSF
+  sys_util_16 -> WMSP_SetVAlarm
+  sys_util_17 -> WMSP_KickNextMP_Resume
+  sys_util_18 -> WMSP_KickNextMP_Child
+  sys_util_19 -> WMSP_KickNextMP_Parent
+  sys_util_2 -> WmspIndicateMlmeBeaconSend
+  sys_util_20 -> WmspGetTmptt_part_40
+  sys_util_3 -> WmspFreeBufOfWL
+  sys_util_4 -> WMSP_IndicateThread
+  sys_util_5 -> WMSP_WL_ParamSetAll
+  sys_util_6 -> WMSP_WL_MlmeDeAuthenticate
+  sys_util_7 -> WMSP_WL_MlmeJoin
+  sys_util_8 -> WmspError
+  sys_util_9 -> WMSP_EndMP_part_20
+  thunk_sys_helper_10 -> thunk__s32_div_f
+  thunk_sys_helper_6 -> thunk_OS_SetVAlarm
+  thunk_sys_helper_9 -> thunk_OS_CreateVAlarm
+  thunk_wifi_helper_30 -> thunk_OS_UnlockMutex
+  thunk_wifi_set_10 -> thunk_OS_RestoreInterrupts
+  thunk_wifi_set_3 -> thunk_OS_LockMutex
+  thunk_wifi_set_9 -> thunk_OS_DisableInterrupts
+  thunk_wifi_util_61 -> thunk_MI_DmaCopy16
+== src\arm7\gui\gui_wifi.h: 24 names changed
+  boot_handler_2 -> WmspIndicateMaMultiPollAck
+  boot_handler_3 -> WmspIndicateMaMultiPoll
+  boot_helper_2 -> WMSP_AddRssiToList
+  boot_helper_3 -> WMSP_GetRssi8
+  boot_proc_10 -> WmspIndicateMaData
+  boot_proc_2 -> WMSP_GetAllowedChannel
+  boot_proc_3 -> WMSP_SetAllParams
+  boot_proc_4 -> WMSP_SetAllParams_part_4
+  boot_proc_5 -> WMSP_SetAllParams_part_3C
+  boot_proc_6 -> WMSP_CopyParentParam
+  boot_proc_7 -> WM_sp_init
+  boot_proc_8 -> WmspIndicateMlmeAssociate
+  boot_proc_9 -> WmspIndicateMaFatalErr
+  boot_util_10 -> WmspIndicateMlmeDisAssociate
+  boot_util_2 -> WmspError
+  boot_util_3 -> WMSP_GetLinkLevel
+  boot_util_4 -> WMSP_GetAverageLinkLevel
+  boot_util_5 -> WMSP_CheckMacAddress
+  boot_util_6 -> WMSP_CopyMacAddressSwap
+  boot_util_7 -> WMSP_WlRequest
+  boot_util_8 -> WmspIndicateMlmeAuthenticate
+  boot_util_9 -> WmspIndicateMlmeReAssociate
+  sub_037FEA5C -> OS_CancelAlarm
+  sub_037FEB08 -> OS_SetAlarm

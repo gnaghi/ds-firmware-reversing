@@ -1,0 +1,17 @@
+# Misleading names found by the behaviour spec review (docs/analysis/spec_work/review_2026-10-06.md #14, #27, #28; spec 09 9.4.5)
+arm9boot	0232690c	led_resume	rumble_pattern_resume	Resumes the paused Rumble Pak vibration pattern.
+arm9boot	0232691c	led_pause	rumble_pattern_pause	Pauses the Rumble Pak vibration pattern (motor off).
+arm9boot	02326934	led_stop	rumble_pattern_stop	Stops the Rumble Pak vibration pattern.
+arm9boot	0232694c	led_start	rumble_pattern_start	Starts a Rumble Pak vibration pattern (32 one-bit steps, once or repeated).
+arm9boot	0232699c	led_update	rumble_pattern_update	Per-frame step of the Rumble Pak vibration pattern.
+arm9boot	02326a10	led_init	rumble_pattern_init	Initialises the vibration pattern state and the Rumble Pak access.
+arm9boot	02326458	name_obj_draw	logo_obj_draw	Draws the card's Nintendo logo OBJ on the start-up screen.
+arm9boot	023264ec	name_obj_load	logo_obj_load	Decodes the card's Nintendo logo (ROM header +0xC0) into OBJ characters.
+arm9boot	0232865c	name_decode	logo_decode	Decodes the compressed Nintendo logo of the card header (Huffman, 16-bit difference filter, bit unpacking).
+arm9boot	023286b4	name_stream_init	logo_stream_init	Stream callback of the logo Huffman decoding: open.
+arm9boot	023286b8	name_stream_read_byte	logo_stream_read_byte	Stream callback of the logo Huffman decoding: read one byte.
+arm9boot	023286bc	name_stream_close	logo_stream_close	Stream callback of the logo Huffman decoding: close.
+arm9boot	023286c0	name_stream_read_word	logo_stream_read_word	Stream callback of the logo Huffman decoding: read one word.
+arm9boot	023286dc	name_decode_chars	logo_decode_chars	Decodes the card logo bitmap into bits-per-dot OBJ characters.
+arm7boot	037fb324	Wl_InitRfRegsFromCal	Wl_WakeUpRf	Wake-up half of the WL driver WWakeUp: RF/baseband registers from the calibration data.
+arm7boot	037fb2dc	Wl_EnableRf	Wl_ShutdownRf	Shut-down half of the WL driver WShutdown: leaves the radio in its lowest-power state.

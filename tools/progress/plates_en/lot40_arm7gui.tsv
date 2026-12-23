@@ -1,0 +1,1 @@
+0230d40c	FLASH_Read	FLASH_Read	1	SDK FLASH_Read — byte-identical (BL masked, code part) to libwl_sp flash.o (NitroSDK-3_2 NitroWireless, Marionea WL Flash.c) [previous Ghidra name: FLASH_ReadBytes] [sdkmatch 2026-10-02]

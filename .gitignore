@@ -1,0 +1,50 @@
+# Firmware, BIOS and game images: never in this repository, even private
+/dump/*
+!/dump/README.md
+*.bin
+*.BIN
+*.rom
+*.ROM
+*.nds
+*.NDS
+*.gba
+*.sav
+*.img
+*.sbin
+
+# Assets extracted from the firmware (made again from the dump)
+/src/match/arm9gui/data/png/
+/tools/gfx_extract/output*/
+/tools/gfx_extract/gfx_output/
+/tools/gfx_extract/screens/
+/tools/screen_render/screens*/
+*.png
+*.4bpp
+*.gbapal
+
+# Build products
+build/
+!/src/match/sdk_include/**/build/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.elf
+*.exe
+*.dll
+*.nef
+*.xMAP
+/tools/objdiff/
+/tools/nitrogfx/
+
+# Ghidra projects hold the binaries
+*.gpr
+*.rep/
+*.lock
+*.lock~
+
+# Local files
+config.env
+.claude/settings.local.json
+REPORT.TXT
+*.sync-conflict-*

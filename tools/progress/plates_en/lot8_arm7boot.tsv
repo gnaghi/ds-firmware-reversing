@@ -1,0 +1,5 @@
+037fc384	WlIntrTxErr	WlIntrTxErr	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: Wl_HandleTxEndInterrupt] [match]
+037fc99c	WlIntrMpEnd	WlIntrMpEnd	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: Wl_SendMpReply] [match]
+037fca5c	WlIntrStartTx	WlIntrStartTx	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: Wl_HandleTimingInterrupt] [match]
+037fcd9c	CheckKeyTxEnd	CheckKeyTxEnd	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntr.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: Wl_RxCheckPending] [match]
+037fcde8	WlIntrTxBeaconTask	WlIntrTxBeaconTask	1	MATCH: recompiled byte-exact from src/match/<part>/sdk/libwl_sp/WlIntrTask.c with mwccarm 1.2/base (sdk_pass 2026-09-20) [previous Ghidra name: Wl_RxNotifyArm9] [match]
